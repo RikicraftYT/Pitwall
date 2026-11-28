@@ -644,7 +644,7 @@
    ]
   },
   "Q1": {
-   "final": false,
+   "final": true,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -738,7 +738,7 @@
    ]
   },
   "Q2": {
-   "final": false,
+   "final": true,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -888,5 +888,5 @@
    ]
   }
  },
- "updatedAt": "2026-11-28T13:01:54.864Z"
+ "updatedAt": "2026-11-28T20:56:39.153Z"
 }

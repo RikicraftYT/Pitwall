@@ -15,38 +15,38 @@
     },
     {
      "pos": 2,
-     "name": "Jorge Martin",
-     "team": "Aprilia Racing",
-     "color": "#8A2BE2",
-     "points": 396
-    },
-    {
-     "pos": 3,
      "name": "Marco Bezzecchi",
      "team": "Aprilia Racing",
      "color": "#8A2BE2",
-     "points": 394
+     "points": 406
+    },
+    {
+     "pos": 3,
+     "name": "Jorge Martin",
+     "team": "Aprilia Racing",
+     "color": "#8A2BE2",
+     "points": 405
     },
     {
      "pos": 4,
      "name": "Pedro Acosta",
      "team": "Red Bull KTM Factory Racing",
      "color": "#F37021",
-     "points": 315
+     "points": 318
     },
     {
      "pos": 5,
      "name": "Ai Ogura",
      "team": "SuperFile Trackhouse MotoGP Team",
      "color": "#008DD2",
-     "points": 309
+     "points": 315
     },
     {
      "pos": 6,
      "name": "Fabio Di Giannantonio",
      "team": "Pertamina Enduro VR46 Racing Team",
      "color": "#CCFF00",
-     "points": 298
+     "points": 303
     },
     {
      "pos": 7,
@@ -60,7 +60,7 @@
      "name": "Alex Marquez",
      "team": "BK8 Gresini Racing MotoGP",
      "color": "#92A8D1",
-     "points": 204
+     "points": 208
     },
     {
      "pos": 9,
@@ -74,7 +74,7 @@
      "name": "Enea Bastianini",
      "team": "Red Bull KTM Tech3",
      "color": "#E96B1E",
-     "points": 152
+     "points": 159
     },
     {
      "pos": 11,
@@ -88,7 +88,7 @@
      "name": "Brad Binder",
      "team": "Red Bull KTM Factory Racing",
      "color": "#F37021",
-     "points": 127
+     "points": 129
     },
     {
      "pos": 13,
@@ -169,17 +169,17 @@
     },
     {
      "pos": 24,
-     "name": "Augusto Fernandez",
-     "team": "Prima Pramac Yamaha MotoGP",
-     "color": "#1A53D8",
+     "name": "Pol Espargaro",
+     "team": "Red Bull KTM Tech3",
+     "color": "#E96B1E",
      "points": 6
     },
     {
      "pos": 25,
-     "name": "Pol Espargaro",
-     "team": "Red Bull KTM Tech3",
-     "color": "#E96B1E",
-     "points": 5
+     "name": "Augusto Fernandez",
+     "team": "Prima Pramac Yamaha MotoGP",
+     "color": "#1A53D8",
+     "points": 6
     },
     {
      "pos": 26,
@@ -249,7 +249,7 @@
      "name": "Aprilia Racing",
      "team": "Aprilia",
      "color": "#8A2BE2",
-     "points": 790
+     "points": 811
     },
     {
      "pos": 2,
@@ -263,35 +263,35 @@
      "name": "SuperFile Trackhouse MotoGP Team",
      "team": "Aprilia",
      "color": "#008DD2",
-     "points": 592
+     "points": 598
     },
     {
      "pos": 4,
      "name": "Red Bull KTM Factory Racing",
      "team": "KTM",
      "color": "#F37021",
-     "points": 442
+     "points": 447
     },
     {
      "pos": 5,
      "name": "Pertamina Enduro VR46 Racing Team",
      "team": "Ducati",
      "color": "#CCFF00",
-     "points": 369
+     "points": 374
     },
     {
      "pos": 6,
      "name": "BK8 Gresini Racing MotoGP",
      "team": "Ducati",
      "color": "#92A8D1",
-     "points": 343
+     "points": 347
     },
     {
      "pos": 7,
      "name": "Red Bull KTM Tech3",
      "team": "KTM",
      "color": "#E96B1E",
-     "points": 174
+     "points": 182
     },
     {
      "pos": 8,
@@ -332,21 +332,21 @@
      "name": "Aprilia",
      "team": "",
      "color": "#8A2BE2",
-     "points": 598
+     "points": 610
     },
     {
      "pos": 2,
      "name": "Ducati",
      "team": "",
      "color": "#C51E14",
-     "points": 589
+     "points": 594
     },
     {
      "pos": 3,
      "name": "KTM",
      "team": "",
      "color": "#F37021",
-     "points": 378
+     "points": 385
     },
     {
      "pos": 4,
@@ -366,5 +366,5 @@
   }
  ],
  "source": "MotoGP.com",
- "updatedAt": "2026-11-26T12:03:57.614Z"
+ "updatedAt": "2026-11-28T20:56:35.453Z"
 }

@@ -548,7 +548,7 @@
    ]
   },
   "Q1": {
-   "final": false,
+   "final": true,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -650,7 +650,7 @@
    ]
   },
   "Q2": {
-   "final": false,
+   "final": true,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -750,7 +750,233 @@
      "out": false
     }
    ]
+  },
+  "SPR": {
+   "final": true,
+   "source": "MotoGP.com",
+   "rows": [
+    {
+     "pos": 1,
+     "name": "Marco Bezzecchi",
+     "team": "Aprilia Racing",
+     "color": "#8A2BE2",
+     "value": "18:01.139",
+     "out": false,
+     "points": 12,
+     "maker": "Aprilia"
+    },
+    {
+     "pos": 2,
+     "name": "Jorge Martin",
+     "team": "Aprilia Racing",
+     "color": "#8A2BE2",
+     "value": "+2.924",
+     "out": false,
+     "points": 9,
+     "maker": "Aprilia"
+    },
+    {
+     "pos": 3,
+     "name": "Enea Bastianini",
+     "team": "Red Bull KTM Tech3",
+     "color": "#E96B1E",
+     "value": "+3.759",
+     "out": false,
+     "points": 7,
+     "maker": "KTM"
+    },
+    {
+     "pos": 4,
+     "name": "Ai Ogura",
+     "team": "SuperFile Trackhouse MotoGP Team",
+     "color": "#008DD2",
+     "value": "+3.946",
+     "out": false,
+     "points": 6,
+     "maker": "Aprilia"
+    },
+    {
+     "pos": 5,
+     "name": "Fabio Di Giannantonio",
+     "team": "Pertamina Enduro VR46 Racing Team",
+     "color": "#CCFF00",
+     "value": "+5.062",
+     "out": false,
+     "points": 5,
+     "maker": "Ducati"
+    },
+    {
+     "pos": 6,
+     "name": "Alex Marquez",
+     "team": "BK8 Gresini Racing MotoGP",
+     "color": "#92A8D1",
+     "value": "+5.375",
+     "out": false,
+     "points": 4,
+     "maker": "Ducati"
+    },
+    {
+     "pos": 7,
+     "name": "Pedro Acosta",
+     "team": "Red Bull KTM Factory Racing",
+     "color": "#F37021",
+     "value": "+8.030",
+     "out": false,
+     "points": 3,
+     "maker": "KTM"
+    },
+    {
+     "pos": 8,
+     "name": "Brad Binder",
+     "team": "Red Bull KTM Factory Racing",
+     "color": "#F37021",
+     "value": "+9.404",
+     "out": false,
+     "points": 2,
+     "maker": "KTM"
+    },
+    {
+     "pos": 9,
+     "name": "Pol Espargaro",
+     "team": "Red Bull KTM Tech3",
+     "color": "#E96B1E",
+     "value": "+10.664",
+     "out": false,
+     "points": 1,
+     "maker": "KTM"
+    },
+    {
+     "pos": 10,
+     "name": "Joan Mir",
+     "team": "Honda HRC Castrol",
+     "color": "#D01012",
+     "value": "+11.365",
+     "out": false,
+     "points": 0,
+     "maker": "Honda"
+    },
+    {
+     "pos": 11,
+     "name": "Fabio Quartararo",
+     "team": "Monster Energy Yamaha MotoGP Team",
+     "color": "#0033A0",
+     "value": "+11.959",
+     "out": false,
+     "points": 0,
+     "maker": "Yamaha"
+    },
+    {
+     "pos": 12,
+     "name": "Diogo Moreira",
+     "team": "Pro Honda LCR",
+     "color": "#E0E0E0",
+     "value": "+12.534",
+     "out": false,
+     "points": 0,
+     "maker": "Honda"
+    },
+    {
+     "pos": 13,
+     "name": "Marc Marquez",
+     "team": "Ducati Lenovo Team",
+     "color": "#C51E14",
+     "value": "+12.697",
+     "out": false,
+     "points": 0,
+     "maker": "Ducati"
+    },
+    {
+     "pos": 14,
+     "name": "Luca Marini",
+     "team": "Honda HRC Castrol",
+     "color": "#D01012",
+     "value": "+13.081",
+     "out": false,
+     "points": 0,
+     "maker": "Honda"
+    },
+    {
+     "pos": 15,
+     "name": "Johann Zarco",
+     "team": "Castrol Honda LCR",
+     "color": "#E0E0E0",
+     "value": "+13.210",
+     "out": false,
+     "points": 0,
+     "maker": "Honda"
+    },
+    {
+     "pos": 16,
+     "name": "Jack Miller",
+     "team": "Prima Pramac Yamaha MotoGP",
+     "color": "#1A53D8",
+     "value": "+15.026",
+     "out": false,
+     "points": 0,
+     "maker": "Yamaha"
+    },
+    {
+     "pos": 17,
+     "name": "Alex Rins",
+     "team": "Monster Energy Yamaha MotoGP Team",
+     "color": "#0033A0",
+     "value": "+15.158",
+     "out": false,
+     "points": 0,
+     "maker": "Yamaha"
+    },
+    {
+     "pos": 18,
+     "name": "Iker Lecuona",
+     "team": "Ducati Lenovo Team",
+     "color": "#C51E14",
+     "value": "+15.401",
+     "out": false,
+     "points": 0,
+     "maker": "Ducati"
+    },
+    {
+     "pos": 19,
+     "name": "Franco Morbidelli",
+     "team": "Pertamina Enduro VR46 Racing Team",
+     "color": "#CCFF00",
+     "value": "+18.456",
+     "out": false,
+     "points": 0,
+     "maker": "Ducati"
+    },
+    {
+     "pos": 20,
+     "name": "Augusto Fernandez",
+     "team": "Prima Pramac Yamaha MotoGP",
+     "color": "#1A53D8",
+     "value": "+22.645",
+     "out": false,
+     "points": 0,
+     "maker": "Yamaha"
+    },
+    {
+     "pos": 21,
+     "name": "Raul Fernandez",
+     "team": "SuperFile Trackhouse MotoGP Team",
+     "color": "#008DD2",
+     "value": "+22.753",
+     "out": false,
+     "points": 0,
+     "maker": "Aprilia"
+    },
+    {
+     "pos": "–",
+     "name": "Fermin Aldeguer",
+     "team": "BK8 Gresini Racing MotoGP",
+     "color": "#92A8D1",
+     "value": "Ritirato",
+     "out": true,
+     "points": 0,
+     "maker": "Ducati"
+    }
+   ]
   }
  },
- "updatedAt": "2026-11-28T13:01:52.076Z"
+ "updatedAt": "2026-11-28T20:56:34.783Z"
 }

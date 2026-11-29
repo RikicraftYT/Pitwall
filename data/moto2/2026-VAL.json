@@ -960,7 +960,7 @@
    ]
   },
   "RAC": {
-   "final": false,
+   "final": true,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -1246,5 +1246,5 @@
    ]
   }
  },
- "updatedAt": "2026-11-29T12:52:37.405Z"
+ "updatedAt": "2026-11-29T15:01:19.252Z"
 }

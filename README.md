@@ -39,19 +39,34 @@ js/api/               Client dei servizi dati
 js/series/            Un file per campionato
 js/ui/views.js        Schermate
 js/app.js             Avvio e navigazione
-scripts/              Il robot (Node 18+)
+scripts/              Il robot (Node 18+) e i test (scripts/tests)
 data/                 Creata dal robot, non modificarla a mano
 ```
 
 ## Usarla in locale
 
-Doppio clic su `index.html`. La F1 funziona subito; per MotoGP e SBK serve la cartella `data/`, che arriva con `git pull`.
+Serve un piccolo server locale (i browser non leggono i file di dati da una pagina aperta con doppio clic). Dalla cartella del progetto:
+
+```bash
+python3 -m http.server 8000      # poi apri http://localhost:8000
+```
+
+La cartella `data/` arriva con `git pull`.
 
 Il robot si può lanciare anche dal computer con Node 18 o più recente:
 
 ```bash
 node scripts/update-data.mjs
 ```
+
+## Test
+
+```bash
+node --test scripts/tests/*.test.mjs
+```
+
+Controllano le funzioni del robot, la scelta della stagione, il calcolo dei campioni e il formato dei file in `data/`.
+Su GitHub partono da soli a ogni modifica del codice; il controllo dei dati gira anche nel robot prima di ogni commit.
 
 ## Note
 

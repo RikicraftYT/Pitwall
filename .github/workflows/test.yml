@@ -1,0 +1,28 @@
+# Test automatici: robot (formati, scelta della stagione), calcolo dei campioni
+# e formato dei dati in data/. Partono a ogni modifica del codice e nelle pull request.
+
+name: Test
+
+on:
+  push:
+    paths:
+      - 'scripts/**'
+      - 'js/**'
+      - '.github/workflows/test.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Test
+        run: node --test scripts/tests/*.test.mjs

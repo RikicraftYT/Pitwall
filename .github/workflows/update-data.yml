@@ -38,6 +38,11 @@ jobs:
       - name: Scarica i dati
         run: node scripts/update-data.mjs
 
+      # Se una fonte è cambiata e i dati scritti sono rotti, qui si ferma: niente commit,
+      # il sito tiene gli ultimi dati buoni e l'app avvisa che il robot è fermo
+      - name: Controlla i dati
+        run: node --test scripts/tests/data.test.mjs
+
       - name: Salva le modifiche
         run: |
           git config user.name "paddock-bot"

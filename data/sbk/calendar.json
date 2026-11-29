@@ -9,6 +9,8 @@
    "country": "AU",
    "city": "Phillip Island",
    "circuit": "Phillip Island",
+   "dateStart": "2026-02-20",
+   "dateEnd": "2026-02-22",
    "sessions": [
     {
      "id": "FP1",
@@ -78,6 +80,8 @@
    "country": "PT",
    "city": "Portimão",
    "circuit": "Portimão",
+   "dateStart": "2026-03-27",
+   "dateEnd": "2026-03-29",
    "sessions": [
     {
      "id": "FP1",
@@ -147,6 +151,8 @@
    "country": "NL",
    "city": "Assen",
    "circuit": "TT Assen",
+   "dateStart": "2026-04-17",
+   "dateEnd": "2026-04-19",
    "sessions": [
     {
      "id": "FP1",
@@ -216,6 +222,8 @@
    "country": "HU",
    "city": "Balatonfokajar",
    "circuit": "Balaton Park Circuit",
+   "dateStart": "2026-05-01",
+   "dateEnd": "2026-05-03",
    "sessions": [
     {
      "id": "FP1",
@@ -285,6 +293,8 @@
    "country": "CZ",
    "city": "Most",
    "circuit": "Most",
+   "dateStart": "2026-05-15",
+   "dateEnd": "2026-05-17",
    "sessions": [
     {
      "id": "FP1",
@@ -354,6 +364,8 @@
    "country": "ES",
    "city": "Alcañiz",
    "circuit": "Aragón",
+   "dateStart": "2026-05-29",
+   "dateEnd": "2026-05-31",
    "sessions": [
     {
      "id": "FP1",
@@ -423,6 +435,8 @@
    "country": "IT",
    "city": "Misano Adriatico",
    "circuit": "Misano",
+   "dateStart": "2026-06-12",
+   "dateEnd": "2026-06-14",
    "sessions": [
     {
      "id": "FP1",
@@ -492,6 +506,8 @@
    "country": "GB",
    "city": "Leicestershire",
    "circuit": "Donington Park",
+   "dateStart": "2026-07-10",
+   "dateEnd": "2026-07-12",
    "sessions": [
     {
      "id": "FP1",
@@ -561,6 +577,8 @@
    "country": "FR",
    "city": "Nièvre",
    "circuit": "Magny-Cours",
+   "dateStart": "2026-09-04",
+   "dateEnd": "2026-09-06",
    "sessions": [
     {
      "id": "FP1",
@@ -630,6 +648,8 @@
    "country": "IT",
    "city": "Cremona",
    "circuit": "Cremona",
+   "dateStart": "2026-09-25",
+   "dateEnd": "2026-09-27",
    "sessions": [
     {
      "id": "FP1",
@@ -699,6 +719,8 @@
    "country": "PT",
    "city": "Alcabideche",
    "circuit": "Estoril",
+   "dateStart": "2026-10-09",
+   "dateEnd": "2026-10-11",
    "sessions": [
     {
      "id": "FP1",
@@ -768,6 +790,8 @@
    "country": "ES",
    "city": "Jerez de la Frontera",
    "circuit": "Circuito de Jerez - Ángel Nieto, Andalucía",
+   "dateStart": "2026-10-16",
+   "dateEnd": "2026-10-18",
    "sessions": [
     {
      "id": "FP1",
@@ -831,5 +855,16 @@
    ]
   }
  ],
- "updatedAt": "2026-11-03T17:08:41.382Z"
+ "next": {
+  "season": "2027",
+  "rounds": 12,
+  "start": "2027-02-19T00:00:00Z",
+  "first": {
+   "name": "Australian Round",
+   "country": "AU",
+   "dateStart": "2027-02-19",
+   "dateEnd": "2027-02-21"
+  }
+ },
+ "updatedAt": "2026-11-29T13:00:54.069Z"
 }

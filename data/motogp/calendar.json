@@ -9,6 +9,8 @@
    "country": "TH",
    "city": "Tambon Isan",
    "circuit": "Chang International Circuit",
+   "dateStart": "2026-02-27",
+   "dateEnd": "2026-03-01",
    "sessions": [
     {
      "id": "FP1",
@@ -74,6 +76,8 @@
    "country": "BR",
    "city": "",
    "circuit": "Autódromo Internacional de Goiânia – Ayrton Senna",
+   "dateStart": "2026-03-20",
+   "dateEnd": "2026-03-22",
    "sessions": [
     {
      "id": "FP1",
@@ -139,6 +143,8 @@
    "country": "US",
    "city": "",
    "circuit": "Circuit Of The Americas",
+   "dateStart": "2026-03-27",
+   "dateEnd": "2026-03-29",
    "sessions": [
     {
      "id": "FP1",
@@ -204,6 +210,8 @@
    "country": "ES",
    "city": "Jerez de la Frontera",
    "circuit": "Circuito de Jerez - Ángel Nieto",
+   "dateStart": "2026-04-24",
+   "dateEnd": "2026-04-26",
    "sessions": [
     {
      "id": "FP1",
@@ -269,6 +277,8 @@
    "country": "FR",
    "city": "Le Mans",
    "circuit": "Le Mans",
+   "dateStart": "2026-05-08",
+   "dateEnd": "2026-05-10",
    "sessions": [
     {
      "id": "FP1",
@@ -334,6 +344,8 @@
    "country": "ES",
    "city": "",
    "circuit": "Circuit de Barcelona-Catalunya",
+   "dateStart": "2026-05-15",
+   "dateEnd": "2026-05-17",
    "sessions": [
     {
      "id": "FP1",
@@ -399,6 +411,8 @@
    "country": "IT",
    "city": "Scarperia e San Piero",
    "circuit": "Autodromo Internazionale del Mugello",
+   "dateStart": "2026-05-29",
+   "dateEnd": "2026-05-31",
    "sessions": [
     {
      "id": "FP1",
@@ -464,6 +478,8 @@
    "country": "HU",
    "city": "Balaton",
    "circuit": "Balaton Park",
+   "dateStart": "2026-06-05",
+   "dateEnd": "2026-06-07",
    "sessions": [
     {
      "id": "FP1",
@@ -529,6 +545,8 @@
    "country": "CZ",
    "city": "",
    "circuit": "CREDITAS Autodrom Brno",
+   "dateStart": "2026-06-19",
+   "dateEnd": "2026-06-21",
    "sessions": [
     {
      "id": "FP1",
@@ -594,6 +612,8 @@
    "country": "NL",
    "city": "Assen",
    "circuit": "TT Circuit Assen",
+   "dateStart": "2026-06-26",
+   "dateEnd": "2026-06-28",
    "sessions": [
     {
      "id": "FP1",
@@ -659,6 +679,8 @@
    "country": "DE",
    "city": "Oberlungwitz",
    "circuit": "Sachsenring",
+   "dateStart": "2026-07-10",
+   "dateEnd": "2026-07-12",
    "sessions": [
     {
      "id": "FP1",
@@ -724,6 +746,8 @@
    "country": "GB",
    "city": "",
    "circuit": "Silverstone Circuit",
+   "dateStart": "2026-08-07",
+   "dateEnd": "2026-08-09",
    "sessions": [
     {
      "id": "FP1",
@@ -789,6 +813,8 @@
    "country": "ES",
    "city": "",
    "circuit": "MotorLand Aragón",
+   "dateStart": "2026-08-28",
+   "dateEnd": "2026-08-30",
    "sessions": [
     {
      "id": "FP1",
@@ -854,6 +880,8 @@
    "country": "SM",
    "city": "Santa Monica-Cella",
    "circuit": "Misano World Circuit Marco Simoncelli",
+   "dateStart": "2026-09-11",
+   "dateEnd": "2026-09-13",
    "sessions": [
     {
      "id": "FP1",
@@ -919,6 +947,8 @@
    "country": "AT",
    "city": "Spielberg",
    "circuit": "Red Bull Ring - Spielberg",
+   "dateStart": "2026-09-18",
+   "dateEnd": "2026-09-20",
    "sessions": [
     {
      "id": "FP1",
@@ -984,6 +1014,8 @@
    "country": "JP",
    "city": "Motegi",
    "circuit": "Mobility Resort Motegi",
+   "dateStart": "2026-10-02",
+   "dateEnd": "2026-10-04",
    "sessions": [
     {
      "id": "FP1",
@@ -1049,6 +1081,8 @@
    "country": "ID",
    "city": "",
    "circuit": "Pertamina Mandalika International Circuit",
+   "dateStart": "2026-10-09",
+   "dateEnd": "2026-10-11",
    "sessions": [
     {
      "id": "FP1",
@@ -1114,6 +1148,8 @@
    "country": "AU",
    "city": "",
    "circuit": "Phillip Island",
+   "dateStart": "2026-10-23",
+   "dateEnd": "2026-10-25",
    "sessions": [
     {
      "id": "FP1",
@@ -1173,6 +1209,8 @@
    "country": "MY",
    "city": "Sepang",
    "circuit": "Petronas Sepang International Circuit",
+   "dateStart": "2026-10-30",
+   "dateEnd": "2026-11-01",
    "sessions": [
     {
      "id": "FP1",
@@ -1238,6 +1276,8 @@
    "country": "QA",
    "city": "Doha",
    "circuit": "Lusail International Circuit",
+   "dateStart": "2026-11-06",
+   "dateEnd": "2026-11-08",
    "sessions": [
     {
      "id": "FP1",
@@ -1303,6 +1343,8 @@
    "country": "PT",
    "city": "Portimão",
    "circuit": "Autódromo Internacional do Algarve",
+   "dateStart": "2026-11-20",
+   "dateEnd": "2026-11-22",
    "sessions": [
     {
      "id": "FP1",
@@ -1368,6 +1410,8 @@
    "country": "ES",
    "city": "Cheste",
    "circuit": "Circuit Ricardo Tormo",
+   "dateStart": "2026-11-27",
+   "dateEnd": "2026-11-29",
    "sessions": [
     {
      "id": "FP1",
@@ -1421,5 +1465,16 @@
    ]
   }
  ],
- "updatedAt": "2026-11-22T14:49:31.084Z"
+ "next": {
+  "season": "2027",
+  "rounds": 22,
+  "start": "2027-03-05T00:00:00Z",
+  "first": {
+   "name": "Grand Prix of Thailand",
+   "country": "TH",
+   "dateStart": "2027-03-05",
+   "dateEnd": "2027-03-07"
+  }
+ },
+ "updatedAt": "2026-11-29T13:00:43.326Z"
 }

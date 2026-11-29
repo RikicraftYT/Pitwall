@@ -38,6 +38,10 @@ const F1_GEOJSON = 'https://raw.githubusercontent.com/bacinger/f1-circuits/maste
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 const WIKIDATA = 'https://query.wikidata.org/sparql';
 const RACE_TRACK = 'Q2338524';   // Wikidata: "autodromo"
+// Tempo massimo per le richieste esterne: poi si salva quello che c'è
+// (i circuiti mancanti si completano al giro successivo, quelli fatti si riusano)
+const DEADLINE = Date.now() + 20 * 60e3;
+const late = () => Date.now() > DEADLINE;
 
 /* ---------------- Rete ---------------- */
 
@@ -51,7 +55,8 @@ async function fetchJSON(url, opts = {}) {
   for (let i = 1; i <= 3; i++) {
     try {
       await sleep(opts.delay ?? 300);
-      const res = await fetch(url, { ...opts, headers: { 'User-Agent': UA, Accept: 'application/json', ...(opts.headers || {}) } });
+      const res = await fetch(url, { ...opts, signal: AbortSignal.timeout(opts.timeout ?? 60e3),
+        headers: { 'User-Agent': UA, Accept: 'application/json', ...(opts.headers || {}) } });
       if (res.status === 429) throw new Error('HTTP 429 (troppe richieste)');
       if (!res.ok) throw new Error(`HTTP ${res.status} ${url.slice(0, 80)}`);
       const data = await res.json();
@@ -168,20 +173,36 @@ async function f1Outline(g) {
   return null;
 }
 
-async function osmOutline(g, target) {
-  const q = `[out:json][timeout:60];way["highway"="raceway"](around:2500,${g.lat},${g.lng});out body geom;`;
+/**
+ * Sagome da OpenStreetMap per più circuiti con una richiesta sola (i server sono spesso
+ * carichi: meglio una richiesta grande che tante piccole).
+ * @param list [{ g, target }]
+ * @returns Map g -> giro trovato | null (nessun giro adatto); assente se OpenStreetMap non ha risposto
+ */
+async function osmOutlines(list) {
+  const out = new Map();
+  if (!list.length) return out;
+  const areas = list.map(({ g }) => `way["highway"="raceway"](around:2500,${g.lat},${g.lng});`).join('');
+  const q = `[out:json][timeout:180];(${areas});out body geom;`;
+  let ways = null;
   for (const url of OVERPASS) {
+    if (late()) break;
     try {
-      const data = await fetchJSON(url, { method: 'POST', body: 'data=' + encodeURIComponent(q),
+      const data = await fetchJSON(url, { method: 'POST', body: 'data=' + encodeURIComponent(q), timeout: 200e3,
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, delay: 1500 });
-      const loop = bestLoop(buildGraph(data.elements || []), target);
-      if (loop) return loop;
-      return null;
+      ways = data.elements || [];
+      break;
     } catch (err) {
       console.log(`[overpass] ${url}: ${err.message}`);
     }
   }
-  return undefined;     // OpenStreetMap non raggiungibile: si riprova la prossima volta
+  if (!ways) return out;
+  for (const { g, target } of list) {
+    // I tratti di questo circuito: almeno un punto entro 2,5 km dal centro
+    const near = ways.filter(w => w.geometry?.some(p => distance(p, { lat: g.lat, lon: g.lng }) < 2600));
+    out.set(g, bestLoop(buildGraph(near), target));
+  }
+  return out;
 }
 
 /* ---------------- Wikidata e Wikipedia ---------------- */
@@ -263,6 +284,7 @@ const groups = group(entries);
 console.log(`${entries.length} nomi, ${groups.length} circuiti`);
 
 const circuits = [];
+const needOsm = [];       // circuiti a cui cercare la sagoma su OpenStreetMap (tutti insieme, alla fine)
 for (const g of groups) {
   const main = g.entries[0];
   const id = slug(main.name);
@@ -272,9 +294,9 @@ for (const g of groups) {
   const length = mgp?.length || g.entries.find(e => e.length)?.length || null;
   const c = { id, name: main.name, names, country: g.entries.find(e => e.country)?.country || null };
 
-  // Dati tecnici: MotoGP.com, altrimenti Wikidata (più la lunghezza da SBK o f1-circuits)
+  // Wikidata: autodromo vicino (e coordinate corrette se erano quelle della città)
   let wd = null;
-  if (FORCE || !old.wikidata) {
+  if ((FORCE || !old.wikidata) && !late()) {
     try { wd = await wikidataInfo(g, names); } catch (err) { console.log(`[wikidata] ${c.name}: ${err.message}`); }
   }
   // Coordinate: quelle corrette da Wikidata in questo giro, o quelle già corrette in passato
@@ -283,34 +305,38 @@ for (const g of groups) {
   c.wikidata = wd?.qid || old.wikidata || null;
   c.wikiPage = wd?.it || wd?.en || old.wikiPage || null;
 
-  // Sagoma
+  // Sagoma: già fatta, dall'archivio f1-circuits, o più avanti da OpenStreetMap
   let outline = !FORCE && old.outline?.v === OUTLINE_VERSION ? old.outline : null;
+  let f1len = null;
   if (!outline) {
     const f1 = await f1Outline(g);
-    if (f1) outline = { ...toSvgPath(f1.points), source: 'f1-circuits', v: OUTLINE_VERSION };
-    else if (length) {
-      const loop = await osmOutline(g, length);
-      if (loop) outline = { ...toSvgPath(loop.points), source: 'openstreetmap', v: OUTLINE_VERSION };
-      else if (loop === undefined && old.outline?.v === OUTLINE_VERSION) outline = old.outline;
-    }
+    if (f1) { outline = { ...toSvgPath(f1.points), source: 'f1-circuits', v: OUTLINE_VERSION }; f1len = f1.length; }
+    else if (length) needOsm.push({ g, target: length, c });
   }
-  const f1len = outline?.source === 'f1-circuits' ? (await f1Outline(g))?.length : null;
+  c.outline = outline;
 
+  // Dati tecnici: MotoGP.com, altrimenti Wikidata (più la lunghezza da SBK o f1-circuits)
   c.facts = mgp
     ? { ...mgp.facts, source: 'MotoGP.com' }
-    : { length: length || f1len || null, opened: wd?.opened ?? old.facts?.opened ?? null, designer: wd?.designer ?? old.facts?.designer ?? null, source: 'Wikidata' };
-  c.outline = outline;
+    : { length: length || f1len || old.facts?.length || null, opened: wd?.opened ?? old.facts?.opened ?? null, designer: wd?.designer ?? old.facts?.designer ?? null, source: 'Wikidata' };
 
   // Descrizione da Wikipedia
   let wiki = !FORCE && old.wiki ? old.wiki : null;
-  if (!wiki && c.wikiPage) {
+  if (!wiki && c.wikiPage && !late()) {
     try { wiki = await wikiSummary(c.wikiPage); } catch (err) { console.log(`[wikipedia] ${c.name}: ${err.message}`); }
   }
   c.wiki = wiki;
-
-  console.log(`${c.name}: sagoma ${c.outline ? c.outline.source : 'no'}, wikipedia ${c.wiki ? c.wiki.lang : 'no'}`);
   circuits.push(c);
 }
+
+// Sagome da OpenStreetMap, tutte con una richiesta
+const loops = await osmOutlines(needOsm);
+for (const { g, c } of needOsm) {
+  const loop = loops.get(g);
+  if (loop) c.outline = { ...toSvgPath(loop.points), source: 'openstreetmap', v: OUTLINE_VERSION };
+}
+circuits.forEach(c => console.log(`${c.name}: sagoma ${c.outline ? c.outline.source : 'no'}, wikipedia ${c.wiki ? c.wiki.lang : 'no'}`));
+if (late()) console.log('Tempo scaduto: i circuiti mancanti si completano al prossimo giro.');
 
 const out = {
   sources: {

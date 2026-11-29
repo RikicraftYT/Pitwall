@@ -11,6 +11,8 @@ Pensata per l'iPhone (si installa nella schermata Home), funziona anche su compu
 - **Gare**: il weekend in corso o il prossimo, con gli orari nel tuo fuso, la prossima sessione in evidenza e la classifica di ogni sessione. Il calendario della stagione mostra tutti i round con i vincitori.
 - **Mondiale**: piloti, costruttori e (per MotoGP, Moto2, Moto3) squadre, con il distacco dal primo. Il Mondiale costruttori MotoGP è calcolato dal robot come da regolamento: in ogni gara e sprint ogni casa prende i punti del suo pilota meglio piazzato.
 - **Filtro sessioni**: mostra solo prove libere, qualifiche, sprint e/o gare.
+- **Fine stagione**: in Gare il campione e quando riparte la stagione successiva; in Prossimi la data di ripartenza di ogni campionato. La stagione nuova prende il posto della vecchia 14 giorni prima del primo weekend.
+- **Offline**: installata sulla schermata Home si apre anche senza rete, con gli ultimi dati scaricati.
 - **Tema** chiaro, scuro o automatico.
 - **Accessibile**: buoni contrasti, testo che segue le impostazioni del telefono, supporto a VoiceOver.
 

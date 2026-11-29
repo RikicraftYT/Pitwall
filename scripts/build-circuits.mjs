@@ -209,7 +209,10 @@ async function osmOutlines(list) {
 
 /** Autodromo su Wikidata cercato per nome; se è entro 50 km dalle coordinate note, le corregge */
 async function searchTrack(g, names) {
-  const queries = [...new Set(names.flatMap(n => [n, `${n} circuit`]))];
+  // Varianti: il nome, il nome senza la prima parola (spesso lo sponsor: "Pertamina Mandalika
+  // International Circuit" non si trova, "Mandalika International Circuit" sì), con "circuit" in fondo
+  const variants = n => { const w = n.split(/\s+/); return w.length > 2 ? [n, w.slice(1).join(' ')] : [n]; };
+  const queries = [...new Set(names.flatMap(variants).flatMap(n => [n, `${n} circuit`]))];
   for (const q of queries) {
     const rows = await sparql(`SELECT ?item ?loc WHERE {
       SERVICE wikibase:mwapi { bd:serviceParam wikibase:api "EntitySearch"; wikibase:endpoint "www.wikidata.org";

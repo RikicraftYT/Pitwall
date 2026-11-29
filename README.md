@@ -71,6 +71,7 @@ Su GitHub partono da soli a ogni modifica del codice; il controllo dei dati gira
 ## Note
 
 - Il robot salva in `data/status.json` quando ha girato e se ogni campionato è a posto; l'app lo usa per avvisare se i dati sono fermi. Lo stato si salva quando cambia qualcosa, e comunque ogni ora nei weekend di gara e ogni 12 ore nel resto del tempo (questo tiene attivo il repository anche d'inverno).
+- I circuiti (sagome, dati tecnici, descrizioni) li prepara `scripts/build-circuits.mjs` in `data/circuits.json`, una volta al mese o a mano da **Actions → Aggiorna circuiti**. Le sagome vengono dall'archivio [f1-circuits](https://github.com/bacinger/f1-circuits) (MIT) o da OpenStreetMap (ODbL): tra i tratti di pista intorno al circuito lo script sceglie il giro chiuso con la lunghezza più vicina a quella ufficiale; se nessuno si avvicina, il circuito resta senza sagoma. Le descrizioni vengono da Wikipedia (CC BY-SA).
 - Il robot fa un commit solo quando i dati cambiano. Prima di fare push delle tue modifiche, esegui `git pull --rebase`.
 - GitHub sospende i workflow programmati dopo 60 giorni senza attività (succede nella pausa invernale): per riattivarlo vai su **Actions → Aggiorna dati → Enable workflow**.
 - Il service worker (`sw.js`) prende sempre dalla rete i file dell'app, se risponde: le modifiche arrivano subito. Se aggiungi un file JavaScript o CSS, aggiungilo anche all'elenco `SHELL` in `sw.js`.

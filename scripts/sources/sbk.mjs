@@ -200,3 +200,26 @@ function toRows(data, kind) {
     };
   });
 }
+
+/* ---------------- Circuiti (per scripts/build-circuits.mjs) ---------------- */
+
+/** Circuiti dei round SBK di un anno. name è lo stesso del calendario (weekend.circuit). */
+export async function sbkCircuits({ year, fetchJSON }) {
+  const rounds = await fetchJSON(`${BASE}/wsbk-events/v1/seasons/${year}/rounds`);
+  const circuits = {};
+  (rounds.included || []).filter(x => x.type === 'circuits').forEach(c => { circuits[c.id] = c.attributes; });
+  return rounds.data
+    .filter(r => r.relationships?.categories?.data?.some(c => c.id === 'SBK'))
+    .map(r => {
+      const a = r.attributes;
+      const c = circuits[r.relationships?.circuit?.data?.id] || {};
+      return {
+        name: c.description || a.name || '',
+        altNames: [c.name, a.name].filter(Boolean),
+        country: iso2(a.country_iso),
+        locality: c.locality || '',
+        length: Number(c.length) || null,
+      };
+    })
+    .filter(c => c.name);
+}

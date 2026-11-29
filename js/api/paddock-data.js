@@ -30,6 +30,11 @@
       return load(`${seriesId}/standings`, ttl);
     },
 
+    /** data/circuits.json: sagome, dati tecnici e descrizioni dei circuiti (scripts/build-circuits.mjs) */
+    async circuits(ttl) {
+      return load('circuits', ttl);
+    },
+
     /** data/status.json: quando ha girato il robot e se ogni campionato è a posto */
     async status(ttl) {
       return load('status', ttl);

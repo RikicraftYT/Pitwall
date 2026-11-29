@@ -25,6 +25,7 @@
   const $status = document.getElementById('status');
   const $dialog = document.getElementById('settings');
   const $season = document.getElementById('season');
+  const $circuit = document.getElementById('circuit');
 
   const wideMQ = window.matchMedia('(min-width: 960px)');
   const isWide = () => wideMQ.matches;
@@ -55,6 +56,7 @@
     standingsTab: {},       // tabella mondiale scelta per campionato (telefono)
     data: {},               // calendari caricati, per campionato
     status: null,           // stato del robot (data/status.json), null se non c'è
+    circuits: null,         // circuiti (data/circuits.json): Map nome normalizzato -> circuito
     statusAt: 0,            // quando è stato letto
     standings: {},          // classifiche mondiali caricate, per campionato
   };
@@ -160,6 +162,37 @@
     try { state.status = await Paddock.api.paddockData.status(5 * MIN); } catch (e) { /* niente avvisi */ }
     state.statusAt = Date.now();
   }
+
+  /* ---------------- Circuiti ---------------- */
+
+  const normName = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+  /** Circuiti: si leggono una volta (cambiano raramente). Se mancano, niente scheda */
+  async function ensureCircuits() {
+    if (state.circuits) return;
+    try {
+      const data = await Paddock.api.paddockData.circuits(DAY);
+      const map = new Map();
+      (data.circuits || []).forEach(c => c.names.forEach(n => map.set(normName(n), c)));
+      state.circuits = map;
+    } catch (e) { /* file non ancora creato */ }
+  }
+
+  /** Il circuito di un weekend, dal nome scritto nel calendario */
+  const circuitOf = w => state.circuits?.get(normName(w.circuit)) || null;
+
+  function openCircuit() {
+    const d = current();
+    const c = d && circuitOf(d.weekends[d.index]);
+    if (!c) return;
+    $circuit.innerHTML = V.circuitSheet(c);
+    $circuit.showModal();
+    $circuit.querySelector('[data-close]')?.focus();
+  }
+
+  $circuit.addEventListener('click', e => {
+    if (e.target === $circuit || e.target.closest('[data-close]')) $circuit.close();
+  });
 
   /* ---------------- Salute dei dati del robot ---------------- */
 
@@ -380,6 +413,7 @@
       selected: detailIdx,
       isCurrent: d.index === d.currentIndex,
       seasonEnd: d.index === d.currentIndex ? seasonEndInfo(d) : null,
+      circuit: circuitOf(w),
       notices: healthNotices([seriesId()]),
       source: series().source,
       // MotoGP e SBK: l'ultima volta che il robot ha controllato i siti ufficiali; F1: quando l'app ha scaricato i dati
@@ -492,7 +526,7 @@
       announce('Caricamento');
     }
     try {
-      await Promise.all([ensureCalendar(seriesId(), force), ensureStatus(force)]);
+      await Promise.all([ensureCalendar(seriesId(), force), ensureStatus(force), state.view === 'races' ? ensureCircuits() : null]);
       if (state.view === 'standings') await ensureStandings(force);
       // A stagione finita Gare mostra il campione: serve la classifica (se non arriva, pazienza)
       else if (seasonOver(current())) await ensureStandings(force).catch(err => console.warn(err));
@@ -595,6 +629,8 @@
     }
 
     if (e.target.closest('[data-open-season]')) { openSeason(); return; }
+
+    if (e.target.closest('[data-open-circuit]')) { openCircuit(); return; }
 
     if (e.target.closest('[data-retry]')) { refresh(); return; }
 

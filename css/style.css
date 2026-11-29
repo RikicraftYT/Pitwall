@@ -685,3 +685,41 @@ legend { font-weight: 700; margin-bottom: var(--s2); padding: 0; }
   display: block;
   color: var(--gold); font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
 }
+
+/* ---------- Circuito: sagoma nell'intestazione e scheda ---------- */
+.hero-text { min-width: 0; flex: 1; }
+.hero-track {
+  flex: none; align-self: center;
+  width: clamp(4.5rem, 22vw, 7rem); padding: var(--s1);
+  border-radius: var(--radius-md);
+  color: var(--series-text);
+}
+.hero-track:hover { background: var(--surface); }
+.track { display: block; width: 100%; height: auto; max-height: 6rem; }
+.track path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.hero-track .track path { stroke-width: 2.5; }
+.circuit-link {
+  display: inline; text-align: left;
+  color: var(--muted); font-size: .95rem;
+  text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px;
+}
+.circuit-link:hover { color: var(--text); }
+
+#circuit[open] { display: flex; flex-direction: column; }
+.circuit-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: var(--s4) var(--s5) var(--s5); }
+.circuit-track {
+  display: grid; place-items: center;
+  margin-bottom: var(--s4); padding: var(--s4);
+  border-radius: var(--radius-lg); background: var(--surface-2);
+  color: var(--series-text);
+}
+.circuit-track .track { max-height: 14rem; width: auto; max-width: 100%; }
+.circuit-track .track path { stroke-width: 3.5; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s3) var(--s4); margin: 0 0 var(--s4); }
+.facts div { min-width: 0; }
+.facts dt { color: var(--muted); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.facts dd { margin: .1rem 0 0; font-weight: 700; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.facts dd small { display: block; color: var(--muted); font-weight: 500; font-size: .8rem; }
+.circuit-text { margin: 0 0 var(--s2); line-height: 1.5; }
+.wiki-link { color: var(--accent-text); font-weight: 600; text-underline-offset: 3px; }
+.circuit-sources { margin: var(--s4) 0 0; color: var(--muted); font-size: .8rem; }

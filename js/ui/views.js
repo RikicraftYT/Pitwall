@@ -46,6 +46,14 @@
   const seriesBadge = s =>
     `<span class="badge-series is-${esc(s.theme.badge || 'solid')}" style="${seriesVars(s.theme)}">${esc(s.name)}</span>`;
 
+  /** Sagoma del circuito (decorativa: il nome è sempre scritto accanto) */
+  const trackSvg = o =>
+    `<svg class="track" viewBox="${esc(o.viewBox)}" aria-hidden="true"><path d="${esc(o.d)}"/></svg>`;
+
+  /** "4554" metri -> "4,55 km" */
+  const km = m => (m / 1000).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' km';
+  const meters = m => Number(m).toLocaleString(locale) + ' m';
+
   Paddock.ui.views = {
     /**
      * Messaggio centrato (errori, "in arrivo").
@@ -271,11 +279,14 @@
         ${!o.isCurrent ? `<button type="button" class="link-btn today-btn" data-go-current>Torna al weekend attuale</button>` : ''}
         <section class="hero" aria-labelledby="weekend-title">
           <div class="hero-flag" aria-hidden="true">${w.flag}</div>
-          <div>
+          <div class="hero-text">
             <h1 id="weekend-title" tabindex="-1">${esc(w.name)}</h1>
             <p class="hero-when">${esc(U.dateRange(w))}${w.city ? ' · ' + esc(w.city) : ''}</p>
-            ${w.circuit ? `<p>${esc(w.circuit)}</p>` : ''}
+            ${w.circuit ? (o.circuit
+              ? `<p><button type="button" class="circuit-link" data-open-circuit aria-haspopup="dialog">${esc(w.circuit)}<span aria-hidden="true"> ›</span><span class="sr-only">, apri la scheda del circuito</span></button></p>`
+              : `<p>${esc(w.circuit)}</p>`) : ''}
           </div>
+          ${o.circuit?.outline ? `<button type="button" class="hero-track" data-open-circuit aria-hidden="true" tabindex="-1">${trackSvg(o.circuit.outline)}</button>` : ''}
         </section>
         ${winners}
         ${nextUp}
@@ -338,6 +349,41 @@
           <button type="button" class="icon-btn" data-close aria-label="Chiudi">✕</button>
         </div>
         <ol class="list season-list" aria-labelledby="season-title">${items}</ol>`;
+    },
+
+    /* ---------------- Scheda del circuito ---------------- */
+
+    circuitSheet(c) {
+      const f = c.facts || {};
+      const corners = f.cornersLeft != null && f.cornersRight != null
+        ? `${f.cornersLeft + f.cornersRight} <small>(${f.cornersLeft} a sinistra, ${f.cornersRight} a destra)</small>` : null;
+      const facts = [
+        ['Lunghezza', f.length ? km(f.length) : null],
+        ['Curve', corners],
+        ['Rettilineo più lungo', f.longestStraight ? meters(f.longestStraight) : null],
+        ['Larghezza', f.width ? meters(f.width) : null],
+        ['Costruito nel', f.opened || null],
+        ['Progettista', f.designer ? esc(f.designer) : null],
+      ].filter(([, v]) => v != null && v !== '');
+
+      const sources = [
+        c.outline ? `Tracciato: ${c.outline.source === 'openstreetmap' ? '© OpenStreetMap contributors' : 'f1-circuits'}` : '',
+        facts.length ? `Dati: ${esc(f.source || '')}` : '',
+        c.wiki ? `Testo: Wikipedia, licenza CC BY-SA` : '',
+      ].filter(Boolean).join(' · ');
+
+      return `
+        <div class="sheet-head">
+          <h2 id="circuit-title">${esc(c.name)}</h2>
+          <button type="button" class="icon-btn" data-close aria-label="Chiudi">✕</button>
+        </div>
+        <div class="circuit-body">
+          ${c.outline ? `<div class="circuit-track">${trackSvg(c.outline)}</div>` : ''}
+          ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+          ${c.wiki ? `<p class="circuit-text" lang="${esc(c.wiki.lang)}">${esc(c.wiki.extract)}</p>
+            <p><a class="wiki-link" href="${esc(c.wiki.url)}" target="_blank" rel="noopener">Leggi su Wikipedia${c.wiki.lang === 'en' ? ' (in inglese)' : ''}</a></p>` : ''}
+          ${sources ? `<p class="circuit-sources">${sources}</p>` : ''}
+        </div>`;
     },
 
     /* ---------------- Dettaglio sessione ---------------- */

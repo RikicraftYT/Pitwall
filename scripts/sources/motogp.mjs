@@ -338,3 +338,35 @@ export async function motogpStandings({ year, fetchJSON, classId = 'motogp' }) {
     source: 'MotoGP.com',
   };
 }
+
+/* ---------------- Circuiti (per scripts/build-circuits.mjs) ---------------- */
+
+/**
+ * Circuiti dei GP di un anno, con i dati tecnici del tracciato in uso.
+ * name è lo stesso del calendario (weekend.circuit), così l'app li abbina.
+ */
+export async function motogpCircuits({ year, fetchJSON }) {
+  const events = await fetchJSON(`${BROADCAST}/events?seasonYear=${year}`);
+  const num = v => (v == null || v === '' || isNaN(Number(v)) ? null : Number(v));
+  return events
+    .filter(e => e.kind === 'GP' && e.circuit?.name)
+    .map(e => {
+      const c = e.circuit;
+      const t = (c.tracks || []).find(x => x.is_active) || c.track || {};
+      return {
+        name: c.name,
+        country: iso2(e.country || c.iso_code),
+        lat: num(c.lat), lng: num(c.lng),
+        length: num(t.lenght_units?.meters ?? t.lenght),
+        facts: {
+          length: num(t.lenght_units?.meters ?? t.lenght),
+          width: num(t.width_units?.meters ?? t.width),
+          longestStraight: num(t.longest_straight_units?.meters ?? t.longest_straight),
+          cornersLeft: num(t.left_corners),
+          cornersRight: num(t.right_corners),
+          opened: num(c.constructed),
+          designer: c.designer || null,
+        },
+      };
+    });
+}

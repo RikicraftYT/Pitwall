@@ -69,3 +69,22 @@ test('stato del robot', () => {
     assert.ok(s.error == null || isIso(s.failingSince), `${id}: errore senza data`);
   }
 });
+
+test('circuiti', () => {
+  const p = join(DATA, 'circuits.json');
+  if (!existsSync(p)) return;
+  const { circuits } = read(p);
+  assert.ok(Array.isArray(circuits) && circuits.length > 0, 'nessun circuito');
+  const ids = new Set();
+  for (const c of circuits) {
+    assert.ok(c.id && !ids.has(c.id), `id mancante o doppio: ${c.id}`);
+    ids.add(c.id);
+    assert.ok(c.name && Array.isArray(c.names) && c.names.length, `${c.id}: nomi mancanti`);
+    assert.ok(Number.isFinite(c.lat) && Number.isFinite(c.lng), `${c.id}: coordinate`);
+    if (c.outline) {
+      assert.match(c.outline.viewBox, /^0 0 \d+ \d+$/, `${c.id}: viewBox`);
+      assert.match(c.outline.d, /^M[\d. L]+Z$/, `${c.id}: sagoma`);
+    }
+    if (c.wiki) assert.match(c.wiki.url, /^https:\/\/(it|en)\.wikipedia\.org\//, `${c.id}: link Wikipedia`);
+  }
+});

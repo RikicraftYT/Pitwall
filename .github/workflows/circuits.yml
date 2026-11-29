@@ -1,0 +1,63 @@
+# Circuiti: sagome, dati tecnici e descrizioni (scripts/build-circuits.mjs)
+# Una volta al mese, per prendere i circuiti nuovi del calendario.
+# Si può lanciare anche a mano: scheda "Actions" > "Aggiorna circuiti" > "Run workflow"
+# (con "force" riscarica tutto, anche i circuiti già noti).
+
+name: Aggiorna circuiti
+
+on:
+  schedule:
+    - cron: '23 4 3 * *'
+  # Parte da solo anche quando cambia il codice dei circuiti, su qualunque branch
+  push:
+    paths:
+      - 'scripts/build-circuits.mjs'
+      - 'scripts/lib/outline.mjs'
+      - '.github/workflows/circuits.yml'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Riscarica tutto (anche i circuiti già noti)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# Gruppo a parte dal robot: nello stesso gruppo un'esecuzione in attesa verrebbe annullata
+# dalla successiva del robot. I file sono diversi, e il push fa prima pull --rebase.
+concurrency:
+  group: circuits
+  cancel-in-progress: false
+
+jobs:
+  circuits:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Scarica i circuiti
+        run: node scripts/build-circuits.mjs
+        env:
+          FORCE: ${{ inputs.force && '1' || '' }}
+
+      - name: Controlla i dati
+        run: node --test scripts/tests/data.test.mjs
+
+      - name: Salva le modifiche
+        run: |
+          git config user.name "paddock-bot"
+          git config user.email "paddock-bot@users.noreply.github.com"
+          git add data/circuits.json
+          if git diff --cached --quiet; then
+            echo "Nessuna novità."
+          else
+            git commit -m "Aggiorna circuiti $(date -u +'%Y-%m-%d')"
+            git pull --rebase
+            git push
+          fi

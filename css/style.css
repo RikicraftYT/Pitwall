@@ -7,14 +7,22 @@
    - Da 960 px in su (computer, iPad orizzontale) layout a due colonne.
    - Interfaccia neutra: il colore dei campionati compare solo nelle
      etichette (.badge-series) e in pochi segni (--series, impostato da js/app.js).
-   - Font: Inter (licenza SIL OFL, file in assets/fonts), ospitato qui:
+   - Font: Geist per il testo, Unbounded per i titoli (licenza SIL OFL,
+     file in assets/fonts), ospitati qui:
      nessun collegamento a servizi esterni.
    ========================================================== */
 
 @font-face {
-  font-family: "Inter";
-  src: url("../assets/fonts/inter-latin-var.woff2") format("woff2");
+  font-family: "Geist";
+  src: url("../assets/fonts/geist-latin-var.woff2") format("woff2");
   font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Unbounded";
+  src: url("../assets/fonts/unbounded-latin-var.woff2") format("woff2");
+  font-weight: 200 900;
   font-style: normal;
   font-display: swap;
 }
@@ -50,9 +58,9 @@
   --tap: 44px;                /* area minima da toccare (Apple HIG) */
 
   /* Font: uno per il testo e le classifiche, uno per i titoli (ospitati in assets/fonts) */
-  --font-text: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
-  --font-display: var(--font-text);
-  --font-features: "cv11", "ss01";        /* Inter: "a" a un piano e cifre più leggibili */
+  --font-text: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --font-display: "Unbounded", var(--font-text);
+  --font-features: normal;
   --display-stretch: normal;
   --header-h: 7rem;           /* aggiornata da js/app.js */
 }
@@ -843,8 +851,11 @@ h2.sec { margin: var(--s5) 0 var(--s2) var(--s1); font-size: 1rem; font-weight: 
 .board .who b .crown { display: inline-block; vertical-align: -.15em; margin-right: .3rem; }
 .board .go { width: 1.25rem; }
 
-/* ---------- Font dei titoli ---------- */
+/* ---------- Font dei titoli (Unbounded: largo, va usato un po' più leggero e stretto) ---------- */
 .brand, .page-head h1, .hero h1, .detail-head h1, .detail-head h2, .now-t, .now-pts, .now-big, h2.sec, .feat-count {
   font-family: var(--font-display);
   font-stretch: var(--display-stretch);
 }
+.page-head h1, .hero h1, .detail-head h1, .detail-head h2 { font-weight: 700; letter-spacing: -0.03em; }
+.now-t, .brand, .now-pts, .now-big { font-weight: 700; letter-spacing: -0.02em; }
+h2.sec { font-weight: 600; }

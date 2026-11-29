@@ -1177,11 +1177,16 @@
     "Pertamina Mandalika International Circuit"
    ],
    "country": "ID",
-   "lat": -8.650979,
-   "lng": 116.3249438,
-   "wikidata": null,
-   "wikiPage": null,
-   "outline": null,
+   "lat": -8.895423,
+   "lng": 116.304182,
+   "wikidata": "Q105061873",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Mandalika",
+   "outline": {
+    "viewBox": "0 0 79 100",
+    "d": "M17.4 92.6L18.3 75.3L18.7 74L19.6 72.9L21 72.2L30.3 68.6L31.8 67.4L33.4 64.3L33.5 62.7L31.8 44.3L30.6 41.8L29.3 40.8L21.3 39.5L17.5 37.4L14.9 34.6L5 19.5L4.3 17.3L4.1 12.8L5 9.1L5.8 7.4L7.3 5.2L8.2 4.6L10.1 4.9L10.9 5.9L11.3 8.6L10.3 17.3L10.9 18.4L12.9 19.1L66.6 4L69.1 4.6L70.7 6.4L71 7.6L71.4 22.5L70.4 24.6L69.4 25.3L65.8 25.4L64.9 26L63.1 29.3L63.1 30.4L63.5 31.6L66.7 35.6L74.6 42.3L75 43.5L75.3 57.3L74.8 59.8L64.3 71.8L61.7 72.6L57.4 72.7L54 73.7L50.7 76L46.4 81.5L42.9 84.1L21.6 95.7L20.3 96L18.2 95.1L17.5 94L17.4 92.6Z",
+    "source": "openstreetmap",
+    "v": 2
+   },
    "facts": {
     "length": 4301,
     "width": 15,
@@ -1192,7 +1197,12 @@
     "designer": null,
     "source": "MotoGP.com"
    },
-   "wiki": null
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Mandalika",
+    "extract": "Il circuito di Mandalika è un circuito indonesiano utilizzato per gli sport motoristici. Situato nel distretto di Kuta, nella Reggenza di Lombok Centrale, provincia del Nusa Tenggara Occidentale.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Mandalika"
+   }
   },
   {
    "id": "petronas-sepang-international-circuit",
@@ -1495,5 +1505,5 @@
    }
   }
  ],
- "updatedAt": "2026-11-29T14:41:59.666Z"
+ "updatedAt": "2026-11-29T14:44:00.642Z"
 }

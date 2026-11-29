@@ -12,7 +12,7 @@
    Cambiando VERSION si buttano le copie salvate dalla versione precedente.
    ========================================================== */
 
-const VERSION = 'pitwall-v1';
+const VERSION = 'pitwall-v2';
 const NETWORK_TIMEOUT = 4000;
 
 // Tutto ciò che serve per aprire l'app; le bandiere si salvano quando servono
@@ -21,7 +21,8 @@ const SHELL = [
   'index.html',
   'manifest.webmanifest',
   'css/style.css',
-  'assets/fonts/inter-latin-var.woff2',
+  'assets/fonts/geist-latin-var.woff2',
+  'assets/fonts/unbounded-latin-var.woff2',
   'assets/icon-180.png',
   'assets/icon-512.png',
   'js/core/config.js',

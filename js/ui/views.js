@@ -104,12 +104,15 @@
       }).join('');
     },
 
-    /** "Dati: Jolpica · aggiornati alle 17:42" (verb: "aggiornati", "scaricati") */
-    source(source, updatedAt, verb = 'aggiornati') {
-      if (!source && !updatedAt) return '';
+    /**
+     * Freschezza dei dati, una dicitura sola in tutta l'app:
+     * "Aggiornato alle 15:56 · MotoGP.com", "Aggiornato il 28 novembre alle 20:56", "Fonte: OpenF1".
+     */
+    fresh(at, source) {
+      if (!at && !source) return '';
       const parts = [];
-      if (source) parts.push(`Dati: ${esc(source)}`);
-      if (updatedAt) parts.push(`${verb} ${updatedAt.toDateString() === new Date().toDateString() ? 'alle' : 'il ' + esc(U.fmtDayMonth(updatedAt)) + ' alle'} ${U.fmtTime(updatedAt)}`);
+      if (at) parts.push(`Aggiornato ${U.fmtWhen(at)}`);
+      if (source) parts.push(at ? esc(source) : `Fonte: ${esc(source)}`);
       return `<p class="source">${parts.join(' · ')}</p>`;
     },
 
@@ -128,26 +131,50 @@
         const s = it.session;
         const st = U.sessionStatus(s, now);
         const live = st === 'live', done = st === 'done';
-        const when = live ? 'in corso' : `${U.fmtLong(s.start)}, ore ${U.fmtTime(s.start)}${done ? ', conclusa, apri la classifica' : ''}`;
+        // Sessione conclusa: il vincitore se è una gara, altrimenti il paese del weekend
+        const win = done ? (it.weekend.winners || []).find(x => x.label === s.label) : null;
+        const sub = `${it.weekend.country || it.weekend.name}${win ? ` · vince ${win.name}` : ''}`;
+        const when = live ? 'in corso' : `${U.fmtLong(s.start)}, ore ${U.fmtTime(s.start)}${done ? ', conclusa' : ''}`;
         return `<li>
-          <button type="button" class="up-row${s.kind === 'race' ? ' is-race' : ''}${live ? ' live' : ''}${done ? ' done' : ''}" data-up="${esc(it.key)}"
-            aria-label="${esc(`${it.series.fullName}, ${s.label}, ${it.weekend.name}, ${when}`)}">
+          <a class="up-row${s.kind === 'race' ? ' is-race' : ''}${live ? ' live' : ''}${done ? ' done' : ''}" href="${esc(it.href)}" data-nav
+            aria-label="${esc(`${it.series.fullName}, ${s.label}, ${it.weekend.name}, ${when}${win ? ', vince ' + win.name : ''}`)}">
             <span class="time" aria-hidden="true">${live ? 'Live' : s.tbc ? 'da def.' : U.fmtTime(s.start)}</span>
             <span class="up-main" aria-hidden="true">
               <span class="up-title">${seriesBadge(it.series)}<span class="name">${esc(s.label)}</span></span>
-              <span class="up-sub">${esc(it.weekend.name)}</span>
+              <span class="up-sub">${esc(sub)}</span>
             </span>
-            ${done ? '<span class="done-mark" aria-hidden="true">Risultati</span>' : ''}
             <span class="chev" aria-hidden="true">›</span>
-          </button>
+          </a>
         </li>`;
       };
 
-      const live = o.live.length ? `
-        <section class="group" aria-labelledby="up-live">
-          <h2 class="group-head live-head" id="up-live">In corso ora</h2>
-          <ul class="list card">${o.live.map(row).join('')}</ul>
-        </section>` : '';
+      // Un solo riquadro "adesso": le sessioni in corso, altrimenti la prossima gara
+      let now_ = '';
+      if (o.live.length) {
+        now_ = `
+          <section class="now live" aria-labelledby="now-title">
+            <h2 class="now-k" id="now-title"><span aria-hidden="true">● </span>In corso ora</h2>
+            ${o.live.map(it => `
+              <a class="now-link" href="${esc(it.href)}" data-nav>
+                <span class="now-row">${seriesBadge(it.series)}<b class="now-t">${esc(it.session.label)}</b></span>
+                <span class="now-row"><span class="feat-flag" aria-hidden="true">${it.weekend.flag}</span><span>${esc(it.weekend.name)}</span></span>
+                <span class="now-sub">Iniziata alle ${U.fmtTime(it.session.start)}</span>
+              </a>`).join('')}
+          </section>`;
+      } else if (o.featured) {
+        const f = o.featured;
+        now_ = `
+          <section class="now" style="--bar:var(--c, var(--line));${seriesVars(f.series.theme)}" aria-labelledby="now-title">
+            <h2 class="now-k" id="now-title">Prossima gara</h2>
+            <a class="now-link" href="${esc(f.href)}" data-nav
+              aria-label="${esc(`${f.series.fullName}, ${f.session.label}, ${f.weekend.name}, ${U.fmtLong(f.session.start)}${f.session.tbc ? '' : ', ore ' + U.fmtTime(f.session.start)}`)}">
+              <span class="now-row" aria-hidden="true">${seriesBadge(f.series)}<b class="now-t">${esc(f.session.label)}</b></span>
+              <span class="now-row" aria-hidden="true"><span class="feat-flag">${f.weekend.flag}</span><span>${esc(f.weekend.name)}</span></span>
+              <span class="now-sub" aria-hidden="true">${esc(U.fmtLong(f.session.start))}${f.session.tbc ? '' : ' · ore ' + U.fmtTime(f.session.start)}</span>
+              <span class="now-big" data-until="${f.session.start.getTime()}">${esc(U.until(f.session.start - now))}</span>
+            </a>
+          </section>`;
+      }
 
       const days = byDay(o.items, it => it.session.start).map((d, i) => `
         <section class="group" aria-labelledby="up-d${i}">
@@ -159,16 +186,17 @@
         ? `<div class="card">${this.message('Nessuna sessione questa settimana', o.later.length ? 'Ecco quando si riparte.' : '')}</div>`
         : '';
 
+      // Più avanti: data a sinistra, come le righe dei giorni
       const later = o.later.length ? `
         <section class="group" aria-labelledby="up-later">
           <h2 class="group-head" id="up-later">Più avanti</h2>
-          <ul class="list card">${o.later.map(l => `
-            <li><div class="later-row">
-              ${seriesBadge(l.series)}
-              <span class="up-main">
-                <span class="name">${esc(l.title)}</span><span class="up-sub">${esc(l.sub)}</span>
-              </span>
-            </div></li>`).join('')}
+          <ul class="list card">${o.later.map(l => {
+            const inner = `
+              <span class="time" aria-hidden="true">${esc(l.date)}</span>
+              <span class="up-main"><span class="up-title">${seriesBadge(l.series)}<span class="name">${esc(l.title)}</span></span><span class="up-sub">${esc(l.sub)}</span></span>
+              ${l.href ? '<span class="chev" aria-hidden="true">›</span>' : ''}`;
+            return `<li>${l.href ? `<a class="up-row" href="${esc(l.href)}" data-nav>${inner}</a>` : `<div class="up-row">${inner}</div>`}</li>`;
+          }).join('')}
           </ul>
         </section>` : '';
 
@@ -177,21 +205,7 @@
            <button type="button" class="link-btn" data-retry>Riprova</button></p>`
         : '';
 
-      // Riquadro "Prossima gara": la cosa che si cerca aprendo l'app
-      const f = o.featured;
-      const featured = f ? `
-        <section class="up-feat" aria-labelledby="up-feat-title">
-          <h2 class="group-head" id="up-feat-title">Prossima gara</h2>
-          <button type="button" class="feat-card" data-up="${esc(f.key)}" style="${seriesVars(f.series.theme)}"
-            aria-label="${esc(`${f.series.fullName}, ${f.session.label}, ${f.weekend.name}, ${U.fmtLong(f.session.start)}${f.session.tbc ? '' : ', ore ' + U.fmtTime(f.session.start)}, ${U.until(f.session.start - now)}`)}">
-            <span class="feat-top" aria-hidden="true">${seriesBadge(f.series)}<span>${esc(f.session.label)}</span></span>
-            <span class="feat-name" aria-hidden="true"><span class="feat-flag">${f.weekend.flag}</span><b>${esc(f.weekend.name)}</b></span>
-            <span class="feat-when" aria-hidden="true">${esc(U.fmtLong(f.session.start))}${f.session.tbc ? '' : ' · ore ' + U.fmtTime(f.session.start)}</span>
-            <span class="feat-count" aria-hidden="true" data-until="${f.session.start.getTime()}">${esc(U.until(f.session.start - now))}</span>
-          </button>
-        </section>` : '';
-
-      // Telefono: tutto in colonna. Computer: a sinistra la prossima gara e "Più avanti", a destra i giorni
+      // Telefono: tutto in colonna. Computer: a sinistra "adesso" e "Più avanti", a destra i giorni
       return `
         <div class="page-head">
           <h1 id="page-title" tabindex="-1">Prossimi</h1>
@@ -199,10 +213,11 @@
         </div>
         ${this.notices(o.notices)}
         <div class="up-layout">
-          ${featured ? `<div class="up-feat-area">${featured}</div>` : ''}
-          <div class="up-week"><div class="up-grid">${live}${days}${empty}${failed}</div></div>
+          ${now_ ? `<div class="up-feat-area">${now_}</div>` : ''}
+          <div class="up-week"><div class="up-grid">${days}${empty}${failed}</div></div>
           ${later ? `<div class="up-later-area">${later}</div>` : ''}
-        </div>`;
+        </div>
+        ${this.fresh(o.freshAt)}`;
     },
 
     /* ---------------- Calendario del weekend ---------------- */
@@ -235,16 +250,15 @@
         const until = isNext ? ` data-until="${s.start.getTime()}"` : '';
 
         return `<li>
-          <button type="button" class="${cls}" data-session="${i}"
+          <a class="${cls}" href="${esc(o.sessionHref(s))}" data-nav data-session="${i}"
             ${o.selected === i ? 'aria-current="true"' : ''}
             ${isNext ? `data-aria-until="${s.start.getTime()}" data-aria-tpl="${esc(label)}"` : ''}
             aria-label="${esc(label.replace('{t}', badge))}">
             <span class="time" aria-hidden="true">${s.tbc ? 'da def.' : U.fmtTime(s.start)}</span>
             <span class="name" aria-hidden="true">${esc(s.label)}${st !== 'done' ? `<small class="wx" data-wx="${s.start.getTime()}"></small>` : ''}</span>
             ${badge ? `<span class="badge" aria-hidden="true"${until}>${esc(badge)}</span>` : ''}
-            ${st === 'done' ? '<span class="done-mark" aria-hidden="true">Risultati</span>' : ''}
             <span class="chev" aria-hidden="true">›</span>
-          </button>
+          </a>
         </li>`;
       };
 
@@ -264,24 +278,34 @@
            <button type="button" class="link-btn" data-open-settings>Modifica filtro</button></p>`
         : '';
 
-      // Riquadro "prossima sessione": la cosa che si cerca aprendo l'app
+      // Un solo riquadro "adesso": sessione in corso, prossima sessione o weekend concluso
       const liveIdx = o.isCurrent ? w.sessions.findIndex(s => U.sessionStatus(s, now) === 'live') : -1;
-      const focusIdx = liveIdx !== -1 ? liveIdx : nextIdx;
-      const f = focusIdx !== -1 ? w.sessions[focusIdx] : null;
-      const nextUp = f ? `
-        <div class="next-up${liveIdx !== -1 ? ' is-live' : ''}">
-          <span class="next-label">${liveIdx !== -1 ? 'In corso ora' : 'Prossima sessione'}</span>
-          <span class="next-main"><b>${esc(f.label)}</b>${liveIdx === -1 ? `<span class="count" data-until="${f.start.getTime()}">${esc(U.until(f.start - now))}</span>` : ''}</span>
-          <span class="next-when">${esc(U.fmtLong(f.start))}${f.tbc ? '' : ' · ore ' + U.fmtTime(f.start)}</span>
-        </div>` : '';
-
-      const winners = w.winners?.length
-        ? `<p class="winners">${w.winners.map(x => `<span>${w.winners.length > 1 ? esc(x.label) + ': ' : 'Vincitore: '}<b>${esc(x.name)}</b></span>`).join('')}</p>`
-        : '';
+      const f = liveIdx !== -1 ? w.sessions[liveIdx] : nextIdx !== -1 ? w.sessions[nextIdx] : null;
+      const over = w.sessions.length && w.sessions.every(s => s.end <= now);
+      let nowCard = '';
+      if (f && liveIdx !== -1) {
+        nowCard = `<section class="now live" aria-label="In corso ora">
+          <h2 class="now-k"><span aria-hidden="true">● </span>In corso ora</h2>
+          <span class="now-main"><b class="now-t">${esc(f.label)}</b><span class="now-sub">iniziata alle ${U.fmtTime(f.start)}</span></span>
+        </section>`;
+      } else if (f) {
+        nowCard = `<section class="now" aria-label="Prossima sessione">
+          <h2 class="now-k">Prossima sessione</h2>
+          <span class="now-main"><b class="now-t">${esc(f.label)}</b><span class="now-count" data-until="${f.start.getTime()}">${esc(U.until(f.start - now))}</span></span>
+          <span class="now-sub">${esc(U.fmtLong(f.start))}${f.tbc ? '' : ' · ore ' + U.fmtTime(f.start)}</span>
+        </section>`;
+      } else if (over && w.winners?.length) {
+        const one = w.winners.length === 1;
+        nowCard = `<section class="now" aria-label="Weekend concluso">
+          <h2 class="now-k">Weekend concluso</h2>
+          ${one
+            ? `<span class="now-main"><b class="now-t">${esc(w.winners[0].name)}</b><span class="now-sub">vince la gara</span></span>`
+            : w.winners.map(x => `<span class="now-main"><b class="now-t">${esc(x.name)}</b><span class="now-sub">vince ${esc(x.label.toLowerCase())}</span></span>`).join('')}
+        </section>`;
+      }
 
       return `
         ${this.notices(o.notices)}
-        ${o.seasonEnd ? this.seasonEnd(o.seasonEnd) : ''}
         <nav class="round-nav" aria-label="Weekend">
           <button type="button" class="arrow" data-go="-1" ${o.index === 0 ? 'disabled' : ''} aria-label="Weekend precedente">‹</button>
           <button type="button" class="round-btn" data-open-season aria-haspopup="dialog">
@@ -295,40 +319,26 @@
           <div class="hero-text">
             <h1 id="weekend-title" tabindex="-1">${esc(w.name)}</h1>
             <p class="hero-when">${esc(U.dateRange(w))}${w.city ? ' · ' + esc(w.city) : ''}</p>
-            ${w.circuit ? (o.circuit
-              ? `<p><button type="button" class="circuit-link" data-open-circuit aria-haspopup="dialog">${esc(w.circuit)}<span aria-hidden="true"> ›</span><span class="sr-only">, apri la scheda del circuito</span></button></p>`
+            ${w.circuit ? (o.circuitHref
+              ? `<p><a class="circuit-link" href="${esc(o.circuitHref)}" data-nav>${esc(w.circuit)}<span aria-hidden="true"> ›</span><span class="sr-only">, apri la scheda del circuito</span></a></p>`
               : `<p>${esc(w.circuit)}</p>`) : ''}
           </div>
-          ${o.circuit?.outline ? `<button type="button" class="hero-track" data-open-circuit aria-hidden="true" tabindex="-1">${trackSvg(o.circuit.outline)}</button>` : ''}
+          ${o.circuit?.outline && o.circuitHref ? `<a class="hero-track" href="${esc(o.circuitHref)}" data-nav aria-hidden="true" tabindex="-1">${trackSvg(o.circuit.outline)}</a>` : ''}
         </section>
-        ${winners}
+        ${nowCard}
         <div class="wx-days" data-weather-days hidden></div>
-        ${nextUp}
         ${list}
         ${note}
-        ${this.source(o.source, o.fetchedAt, o.fetchedVerb || 'scaricati')}`;
+        ${o.seasonLink ? this.seasonLink(o.seasonLink) : ''}
+        ${this.fresh(o.freshAt, o.source)}`;
     },
 
-    /**
-     * Riepilogo di fine stagione, in cima a Gare.
-     * @param e { season, champion?: { name, team, points }, championOf, next?: { season, start, weekendName, rounds, flag }, nextSeason }
-     */
-    seasonEnd(e) {
-      const c = e.champion;
-      const champ = c ? `
-        <p class="se-label">${esc(e.championOf === 'Piloti' || !e.championOf ? 'Campione del mondo' : `Campione del mondo · ${e.championOf}`)}</p>
-        <p class="se-champ"><b>${esc(c.name)}</b>${c.team ? `<span>${esc(c.team)}</span>` : ''}<span>${U.points(c.points)} punti</span></p>` : '';
-      const n = e.next;
-      const next = n
-        ? `<p class="se-next">${n.flag ? `<span class="se-flag" aria-hidden="true">${n.flag}</span>` : ''}<span>Stagione ${esc(n.season)}: si riparte <b>${esc(U.fmtLong(n.start))}</b>${n.weekendName ? ` · ${esc(n.weekendName)}` : ''}${n.rounds ? ` · ${n.rounds} round` : ''}</span></p>`
-        : `<p class="se-next"><span>Il calendario ${esc(e.nextSeason)} non è ancora stato pubblicato.</span></p>`;
-      return `
-        <section class="season-end" aria-labelledby="season-end-title">
-          <h2 id="season-end-title" class="se-title">Stagione ${esc(e.season)} conclusa</h2>
-          ${champ}
-          ${next}
-          <button type="button" class="link-btn" data-goto-standings>Classifica finale</button>
-        </section>`;
+    /** Riga sottile in fondo a Gare: stagione conclusa, rimando al Mondiale */
+    seasonLink(l) {
+      return `<a class="link-row" href="${esc(l.href)}" data-nav>
+        <span>Stagione ${esc(l.season)} conclusa${l.champion ? ` · <span class="muted">campione ${esc(l.champion)}</span>` : ''}</span>
+        <span class="link-row-go">Mondiale <span aria-hidden="true">›</span></span>
+      </a>`;
     },
 
     /* ---------------- Calendario della stagione ---------------- */
@@ -367,18 +377,6 @@
 
     /* ---------------- Mondiale: titolo, andamento, pilota ---------------- */
 
-    /** "In corsa per il titolo": chi può ancora raggiungere il primo */
-    titleRace(c) {
-      const what = [c.races ? `${c.races} ${c.races === 1 ? 'gara' : 'gare'}` : '', c.sprints ? `${c.sprints} ${c.sprints === 1 ? 'sprint' : 'sprint'}` : '']
-        .filter(Boolean).join(' e ');
-      const last = n => esc(String(n).split(' ').slice(-1)[0]);
-      return `
-        <div class="title-race">
-          <p class="tr-head">In corsa per il titolo</p>
-          <p class="tr-list">${c.list.map(x => `<span><b>${last(x.name)}</b> <span class="muted">a −${U.points(x.behind)}</span></span>`).join('')}</p>
-          <p class="tr-left">Restano ${U.points(c.points)} punti in palio: ${what}.</p>
-        </div>`;
-    },
 
     /**
      * Grafico dell'andamento: punti progressivi dei primi 4, gara per gara.
@@ -451,36 +449,6 @@
       svg.addEventListener('pointerleave', hide);
     },
 
-    /** Scheda del pilota: risultati gara per gara */
-    riderSheet(p, row, rounds, weekendOf) {
-      const cell = r => r.p == null ? '<span class="muted">–</span>' : r.p === 'R' ? '<span class="muted">Rit.</span>' : r.p <= 3 ? `<b>${r.p}°</b>` : `${r.p}°`;
-      const list = rounds.map((rd, i) => {
-        const res = p.res[i] || [];
-        return `<li>
-          <span class="rs-flag" aria-hidden="true">${weekendOf(rd.id)?.flag || ''}</span>
-          <span class="rs-name">${esc(weekendOf(rd.id)?.country || rd.name)}</span>
-          <span class="rs-res">${res.map(r => `<span><small>${esc(r.l)}</small> ${cell(r)}</span>`).join('')}</span>
-          <span class="rs-pts">${U.points(p.cum[i])}</span>
-        </li>`;
-      }).reverse().join('');
-      return `
-        <div class="sheet-head">
-          <h2 id="rider-title">${esc(p.name)}</h2>
-          <button type="button" class="icon-btn" data-close aria-label="Chiudi">✕</button>
-        </div>
-        <div class="circuit-body">
-          <p class="rider-team">${esc(U.shortTeam(row?.team || p.team))}</p>
-          <dl class="facts facts-4">
-            <div><dt>Posizione</dt><dd>${esc(row?.pos ?? '–')}°</dd></div>
-            <div><dt>Punti</dt><dd>${U.points(row?.points ?? p.points)}</dd></div>
-            <div><dt>Vittorie</dt><dd>${p.wins}</dd></div>
-            <div><dt>Podi</dt><dd>${p.podiums}</dd></div>
-          </dl>
-          <h3 class="group-head">Gara per gara</h3>
-          <ol class="rider-rounds" reversed>${list}</ol>
-          <p class="circuit-sources">Ultimo round in alto. A destra i punti in classifica dopo il round.</p>
-        </div>`;
-    },
 
     /* ---------------- Meteo ---------------- */
 
@@ -508,38 +476,6 @@
 
     /* ---------------- Scheda del circuito ---------------- */
 
-    circuitSheet(c) {
-      const f = c.facts || {};
-      const corners = f.cornersLeft != null && f.cornersRight != null
-        ? `${f.cornersLeft + f.cornersRight} <small>(${f.cornersLeft} a sinistra, ${f.cornersRight} a destra)</small>` : null;
-      const facts = [
-        ['Lunghezza', f.length ? km(f.length) : null],
-        ['Curve', corners],
-        ['Rettilineo più lungo', f.longestStraight ? meters(f.longestStraight) : null],
-        ['Larghezza', f.width ? meters(f.width) : null],
-        ['Costruito nel', f.opened || null],
-        ['Progettista', f.designer ? esc(f.designer) : null],
-      ].filter(([, v]) => v != null && v !== '');
-
-      const sources = [
-        c.outline ? `Tracciato: ${c.outline.source === 'openstreetmap' ? '© OpenStreetMap contributors' : 'f1-circuits'}` : '',
-        facts.length ? `Dati: ${esc(f.source || '')}` : '',
-        c.wiki ? `Testo: Wikipedia, licenza CC BY-SA` : '',
-      ].filter(Boolean).join(' · ');
-
-      return `
-        <div class="sheet-head">
-          <h2 id="circuit-title">${esc(c.name)}</h2>
-          <button type="button" class="icon-btn" data-close aria-label="Chiudi">✕</button>
-        </div>
-        <div class="circuit-body">
-          ${c.outline ? `<div class="circuit-track">${trackSvg(c.outline)}</div>` : ''}
-          ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
-          ${c.wiki ? `<p class="circuit-text" lang="${esc(c.wiki.lang)}">${esc(c.wiki.extract)}</p>
-            <p><a class="wiki-link" href="${esc(c.wiki.url)}" target="_blank" rel="noopener">Leggi su Wikipedia${c.wiki.lang === 'en' ? ' (in inglese)' : ''}</a></p>` : ''}
-          ${sources ? `<p class="circuit-sources">${sources}</p>` : ''}
-        </div>`;
-    },
 
     /* ---------------- Dettaglio sessione ---------------- */
 
@@ -622,70 +558,165 @@
         </div>
         ${lap(fastestLap, 'Giro più veloce')}
         ${lap(lapRecord, 'Record della pista')}
-        ${this.source(source)}`;
+        ${this.fresh(null, source)}`;
     },
 
     /* ---------------- Classifica mondiale ---------------- */
 
-    standings({ series, season, tables, source, updatedAt, active, notices, champions = {}, contenders = {}, progress = null }) {
-      // Vittorie e podi dei piloti (dall'andamento gara per gara), per la prima tabella
-      const stats = new Map((progress?.riders || []).map(r => [r.name, r]));
+    /**
+     * Mondiale: una classifica per volta (schede Piloti / Squadre / Costruttori).
+     * @param o.table     la classifica aperta { id, label, note?, rows }
+     * @param o.summary   in cima: { kind: 'champion', name, points, sub } o { kind: 'race', list, points, what }
+     * @param o.progress  andamento gara per gara (solo per la prima classifica: grafico, vittorie e podi)
+     * @param o.riderHref nome -> indirizzo della pagina del pilota (solo prima classifica)
+     */
+    standings(o) {
+      const { series, season, over, tables, table: t, notices, champion, progress, showAll } = o;
       const tabs = tables.length > 1
         ? `<div class="seg seg-sub standings-tabs" role="group" aria-label="Tipo di classifica">
-             ${this.seg(tables.map(t => ({ id: t.id, label: t.label })), active, 'table')}
+             ${this.seg(tables.map(x => ({ id: x.id, label: x.label })), t.id, 'table')}
            </div>`
         : '';
 
-      const sections = tables.map(t => {
-        const lead = Number(t.rows[0]?.points) || 0;
-        const body = t.rows.map((r, i) => {
-          const gap = i > 0 ? lead - (Number(r.points) || 0) : 0;
-          // Campione già matematico: riga in oro con la corona
-          const champ = i === 0 && champions[t.id];
-          const cls = [Number(r.pos) <= 3 ? 'podium' : '', champ ? 'champion' : ''].filter(Boolean).join(' ');
-          // Prima tabella (piloti): vittorie, podi e scheda del pilota
-          const p = t === tables[0] ? stats.get(r.name) : null;
-          const record = p && (p.wins || p.podiums)
-            ? `<small class="record">${p.wins ? `${p.wins} ${p.wins === 1 ? 'vittoria' : 'vittorie'}` : ''}${p.wins && p.podiums ? ' · ' : ''}${p.podiums ? `${p.podiums} ${p.podiums === 1 ? 'podio' : 'podi'}` : ''}</small>` : '';
-          const nameHtml = `${champ ? CROWN : ''}${esc(r.name)}${champ ? `<span class="sr-only">, campione del mondo ${esc(season)}</span>` : ''}`;
-          const name = p
-            ? `<button type="button" class="rider-btn" data-rider="${esc(r.name)}" aria-haspopup="dialog"><b>${nameHtml}</b></button>`
-            : `<b>${nameHtml}</b>`;
-          return `
+      const stats = new Map((progress?.riders || []).map(r => [r.name, r]));
+      const lead = Number(t.rows[0]?.points) || 0;
+      const LIMIT = 10;
+      const rows = showAll ? t.rows : t.rows.slice(0, LIMIT);
+      const hasStats = !!o.riderHref && stats.size > 0;
+
+      const body = rows.map((r, i) => {
+        const gap = i > 0 ? lead - (Number(r.points) || 0) : 0;
+        const champ = i === 0 && champion;
+        const cls = [Number(r.pos) <= 3 ? 'podium' : '', champ ? 'champion' : ''].filter(Boolean).join(' ');
+        const p = hasStats ? stats.get(r.name) : null;
+        const href = p ? o.riderHref(r.name) : null;
+        const nameHtml = `${champ ? CROWN : ''}${esc(r.name)}${champ ? `<span class="sr-only">, campione del mondo ${esc(season)}</span>` : ''}`;
+        return `
           <tr${cls ? ` class="${cls}"` : ''}>
             <td class="pos">${esc(r.pos)}</td>
-            <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}>${name}${champ ? `<span class="champ-label" aria-hidden="true">Campione del mondo</span>` : ''}${r.team ? `<small>${esc(U.shortTeam(r.team))}</small>` : ''}${record}</td>
+            <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}>${href ? `<a class="rider-link" href="${esc(href)}" data-nav><b>${nameHtml}</b></a>` : `<b>${nameHtml}</b>`}${r.team ? `<small>${esc(U.shortTeam(r.team))}</small>` : ''}</td>
+            ${hasStats ? `<td class="vp">${p ? `${p.wins}<small>V</small> ${p.podiums}<small>P</small>` : ''}</td>` : ''}
             <td class="pts">${U.points(r.points)}${gap > 0 ? `<small class="gap"><span aria-hidden="true">−</span><span class="sr-only">a </span>${U.points(gap)}<span class="sr-only"> punti dal primo</span></small>` : ''}</td>
+            ${hasStats ? `<td class="go" aria-hidden="true">${href ? '›' : ''}</td>` : ''}
           </tr>`;
-        }).join('');
-        return `
-          <section aria-labelledby="t-${esc(t.id)}" class="${t.id !== active ? 'is-off' : ''}">
-            <h2 id="t-${esc(t.id)}" class="group-head">${esc(t.label)}</h2>
-            ${contenders[t.id] ? this.titleRace(contenders[t.id]) : ''}
-            ${t === tables[0] && progress?.rounds?.length > 1 ? `
-              <figure class="card progress" aria-label="Andamento dei punti dei primi quattro, gara per gara">
-                <figcaption class="progress-title">Andamento</figcaption>
-                <div class="progress-chart" data-chart="${esc(t.id)}"></div>
-              </figure>` : ''}
-            <div class="card">
-              <table class="board">
-                <thead><tr><th scope="col" class="pos">Pos.</th><th scope="col">Nome</th><th scope="col" class="pts">Punti</th></tr></thead>
-                <tbody>${body || `<tr><td colspan="3">${this.message('Classifica non ancora disponibile')}</td></tr>`}</tbody>
-              </table>
-            </div>
-            ${t.note ? `<p class="note">${esc(t.note)}</p>` : ''}
-          </section>`;
       }).join('');
+
+      const more = t.rows.length > LIMIT
+        ? `<button type="button" class="show-all" data-show-all>${showAll ? 'Mostra solo i primi 10' : `Mostra tutti (${t.rows.length})`}</button>` : '';
+
+      const tableHtml = `
+        <div class="card">
+          <table class="board">
+            <caption class="sr-only">Classifica ${esc(t.label)}</caption>
+            <thead><tr><th scope="col" class="pos">Pos.</th><th scope="col">Nome</th>${hasStats ? '<th scope="col" class="vp"><abbr title="Vittorie e podi">V · P</abbr></th>' : ''}<th scope="col" class="pts">Punti</th>${hasStats ? '<th class="go"><span class="sr-only">Apri</span></th>' : ''}</tr></thead>
+            <tbody>${body || `<tr><td colspan="3">${this.message('Classifica non ancora disponibile')}</td></tr>`}</tbody>
+          </table>
+          ${more}
+        </div>
+        ${t.note ? `<p class="note">${esc(t.note)}</p>` : ''}`;
+
+      const chart = o.chart ? `
+        <figure class="card progress" aria-label="Andamento dei punti dei primi quattro, gara per gara">
+          <div class="progress-chart" data-chart="${esc(t.id)}"></div>
+        </figure>` : '';
 
       return `
         <div class="page-head">
           <h1 id="page-title" tabindex="-1">Mondiale ${esc(series.fullName)}</h1>
-          <p class="page-sub">${seriesBadge(series)}<span>Stagione ${esc(season)}</span></p>
+          <p>Stagione ${esc(season)}${over ? ' · conclusa' : ''}</p>
         </div>
         ${this.notices(notices)}
+        ${o.summary ? this.standingsSummary(o.summary) : ''}
         ${tabs}
-        <div class="tables">${sections}</div>
-        ${this.source(source, updatedAt)}`;
+        ${chart
+          ? `<div class="mond-grid"><section class="mond-side" aria-labelledby="h-chart"><h2 class="sec" id="h-chart">Andamento</h2>${chart}</section>
+               <section aria-labelledby="h-table"><h2 class="sec" id="h-table">Classifica</h2>${tableHtml}</section></div>`
+          : tableHtml}
+        ${this.fresh(o.freshAt, o.source)}`;
+    },
+
+    /** In cima al Mondiale: il campione (o chi è ancora in corsa per il titolo) della classifica aperta */
+    standingsSummary(s) {
+      if (s.kind === 'champion') {
+        return `<section class="now gold" aria-label="${esc(s.title)}">
+          <h2 class="now-k">${esc(s.title)}</h2>
+          <span class="now-main"><b class="now-t now-crown">${CROWN}${esc(s.name)}</b><span class="now-pts">${U.points(s.points)}</span></span>
+          ${s.sub ? `<span class="now-sub">${esc(s.sub)}</span>` : ''}
+        </section>`;
+      }
+      const last = n => esc(String(n).split(' ').slice(-1)[0]);
+      return `<section class="now" aria-label="In corsa per il titolo">
+        <h2 class="now-k">In corsa per il titolo</h2>
+        <span class="tr-list"><span><b>${last(s.leader.name)}</b> <span class="muted">${U.points(s.leader.points)} punti</span></span>${s.list.map(x => `<span><b>${last(x.name)}</b> <span class="muted">a −${U.points(x.behind)}</span></span>`).join('')}</span>
+        <span class="now-sub">Restano ${U.points(s.points)} punti in palio: ${esc(s.what)}.</span>
+      </section>`;
+    },
+
+    /* ---------------- Pagine di dettaglio: circuito e pilota ---------------- */
+
+    /** Intestazione delle pagine di dettaglio: Indietro e titolo */
+    detailHead(title, eyebrow = '') {
+      return `
+        <button type="button" class="back" data-back><span aria-hidden="true">‹</span> Indietro</button>
+        <div class="detail-head">
+          ${eyebrow ? `<p class="eyebrow">${eyebrow}</p>` : ''}
+          <h1 id="detail-title" tabindex="-1">${esc(title)}</h1>
+        </div>`;
+    },
+
+    circuitPage(c, weekend, series) {
+      const f = c.facts || {};
+      const corners = f.cornersLeft != null && f.cornersRight != null
+        ? `${f.cornersLeft + f.cornersRight} <small>(${f.cornersLeft} a sinistra, ${f.cornersRight} a destra)</small>` : null;
+      const facts = [
+        ['Lunghezza', f.length ? km(f.length) : null],
+        ['Curve', corners],
+        ['Rettilineo più lungo', f.longestStraight ? meters(f.longestStraight) : null],
+        ['Larghezza', f.width ? meters(f.width) : null],
+      ].filter(([, v]) => v != null && v !== '');
+      const sources = [
+        c.outline ? `Tracciato: ${c.outline.source === 'openstreetmap' ? '© OpenStreetMap contributors' : 'f1-circuits'}` : '',
+        facts.length ? `Dati: ${esc(f.source || '')}` : '',
+        c.wiki ? 'Testo: Wikipedia, licenza CC BY-SA' : '',
+      ].filter(Boolean).join(' · ');
+
+      return `
+        ${this.detailHead(c.name, `${seriesBadge(series)}<span>${esc(weekend.name)}</span>`)}
+        <div class="circuit-page">
+          ${c.outline ? `<div class="circuit-track">${trackSvg(c.outline)}</div>` : ''}
+          <div>
+            ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+            ${c.wiki ? `<p class="circuit-text" lang="${esc(c.wiki.lang)}">${esc(c.wiki.extract)}</p>
+              <p><a class="wiki-link" href="${esc(c.wiki.url)}" target="_blank" rel="noopener">Leggi su Wikipedia${c.wiki.lang === 'en' ? ' (in inglese)' : ''}</a></p>` : ''}
+            ${sources ? `<p class="circuit-sources">${sources}</p>` : ''}
+          </div>
+        </div>`;
+    },
+
+    /** Pagina del pilota: numeri della stagione e risultati gara per gara */
+    riderPage(p, row, rounds, weekendOf, series) {
+      const cell = r => r.p == null ? '<span class="muted">–</span>' : r.p === 'R' ? '<span class="muted">Rit.</span>' : r.p <= 3 ? `<b>${r.p}°</b>` : `${r.p}°`;
+      const list = rounds.map((rd, i) => {
+        const res = p.res[i] || [];
+        const w = weekendOf(rd.id);
+        return `<li>
+          <span class="rs-flag" aria-hidden="true">${w?.flag || ''}</span>
+          <span class="rs-name">${esc(w?.country || rd.name)}</span>
+          <span class="rs-res">${res.map(r => `<span><small>${esc(r.l)}</small> ${cell(r)}</span>`).join('')}</span>
+          <span class="rs-pts">${U.points(p.cum[i])}</span>
+        </li>`;
+      }).reverse().join('');
+      return `
+        ${this.detailHead(p.name, `${seriesBadge(series)}<span>${esc(U.shortTeam(row?.team || p.team))}</span>`)}
+        <dl class="facts facts-4 card-facts">
+          <div><dt>Posizione</dt><dd>${esc(row?.pos ?? '–')}°</dd></div>
+          <div><dt>Punti</dt><dd>${U.points(row?.points ?? p.points)}</dd></div>
+          <div><dt>Vittorie</dt><dd>${p.wins}</dd></div>
+          <div><dt>Podi</dt><dd>${p.podiums}</dd></div>
+        </dl>
+        <h2 class="sec">Gara per gara</h2>
+        <div class="card rider-card"><ol class="rider-rounds" reversed>${list}</ol></div>
+        <p class="source">Ultimo round in alto · a destra i punti in classifica dopo il round</p>`;
     },
   };
 })();

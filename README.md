@@ -20,6 +20,21 @@ Pensata per l'iPhone (si installa nella schermata Home), funziona anche su compu
 - **Tema** chiaro, scuro o automatico.
 - **Accessibile**: buoni contrasti, testo che segue le impostazioni del telefono, supporto a VoiceOver.
 
+## Indirizzi
+
+Ogni schermata ha il suo indirizzo: si può ricaricare, condividere o salvare, e il tasto indietro (anche lo swipe su iPhone) torna alla schermata prima.
+
+| Indirizzo | Schermata |
+|---|---|
+| `#/prossimi` | Prossimi |
+| `#/gare/motogp` · `#/gare/motogp/2026-VAL` | Weekend attuale o un weekend preciso |
+| `#/gare/motogp/2026-VAL/RAC` | Classifica di una sessione |
+| `#/circuito/motogp/2026-VAL` | Scheda del circuito |
+| `#/mondiale/motogp` · `#/mondiale/motogp/teams` | Mondiale (piloti, squadre, costruttori) |
+| `#/pilota/motogp/Marc%20Marquez` | Risultati di un pilota gara per gara |
+
+Campionati: `f1`, `motogp`, `moto2`, `moto3`, `sbk`.
+
 ## Come funziona
 
 | Campionato | Fonte dati | Come arrivano |
@@ -85,7 +100,7 @@ Su GitHub partono da soli a ogni modifica del codice; il controllo dei dati gira
 
 Il codice è distribuito con licenza [MIT](LICENSE).
 Le bandiere in `assets/flags/` vengono da [flag-icons](https://github.com/lipis/flag-icons) (licenza MIT, © Panayiotis Lipiridis).
-Il font [Inter](https://github.com/rsms/inter) in `assets/fonts/` è distribuito con licenza SIL Open Font License 1.1 (testo in `assets/fonts/OFL.txt`).
+I font [Geist](https://github.com/vercel/geist-font) e [Unbounded](https://github.com/googlefonts/unbounded) in `assets/fonts/` sono distribuiti con licenza SIL Open Font License 1.1 (testi in `assets/fonts/OFL-Geist.txt` e `assets/fonts/OFL-Unbounded.txt`).
 
 La licenza **non copre i dati** in `data/` né quelli mostrati dall'app: appartengono ai rispettivi proprietari
 (Formula One Group, Dorna Sports, WorldSBK) e alle fonti indicate sopra. Sono usati solo a scopo personale e non commerciale.

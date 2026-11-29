@@ -25,8 +25,6 @@
   const $status = document.getElementById('status');
   const $dialog = document.getElementById('settings');
   const $season = document.getElementById('season');
-  const $circuit = document.getElementById('circuit');
-  const $rider = document.getElementById('rider');
 
   const wideMQ = window.matchMedia('(min-width: 960px)');
   const isWide = () => wideMQ.matches;
@@ -48,13 +46,16 @@
   const state = {
     groupId: store.get('paddock:group') || 'f1',
     classBy: store.get('paddock:class') || {},           // classe scelta per gruppo, es. { moto: 'moto2' }
-    view: 'upcoming',                                     // l'app si apre sempre su "Prossimi"
+    view: 'upcoming',                                     // dall'indirizzo (#/...): vedi Router più sotto
     filter: { ...DEFAULT_FILTER, ...(store.get('paddock:filter') || {}) },
     upcoming: store.get('paddock:upcoming') || {},       // campionati nascosti in "Prossimi", es. { moto3: false }
     theme: store.get('paddock:theme') || 'auto',
     gapMode: store.get('paddock:gapmode') === 'prev' ? 'prev' : 'first',   // distacco dal primo o da chi precede
     weekendBy: {},          // weekend scelto per gruppo, uguale per tutte le classi (assente = quello attuale)
-    sessionIdx: null,       // sessione aperta (null = nessuna scelta esplicita)
+    sessionIdx: null,       // sessione aperta (null = nessuna scelta esplicita), ricavata da sessionId
+    sessionId: null,        // sessione nell'indirizzo, es. "RAC"
+    riderName: null,        // pilota aperto (pagina del pilota)
+    showAll: {},            // classifiche mondiali aperte per intero, es. { 'motogp:riders': true }
     standingsTab: {},       // tabella mondiale scelta per campionato (telefono)
     data: {},               // calendari caricati, per campionato
     status: null,           // stato del robot (data/status.json), null se non c'è
@@ -78,6 +79,7 @@
     const wanted = state.weekendBy[state.groupId];
     if (!wanted) { d.index = d.currentIndex; return; }
     const i = d.weekends.findIndex(w => w.id === wanted.id);
+    if (i === -1 && !wanted.start) { d.index = d.currentIndex; return; }
     // Classe che non corre quel weekend: il più vicino per data
     d.index = i !== -1 ? i : d.weekends.reduce((best, w, j) =>
       Math.abs(firstStart(w) - wanted.start) < Math.abs(firstStart(d.weekends[best]) - wanted.start) ? j : best, 0);
@@ -85,14 +87,6 @@
 
   const firstStart = w => U.weekendStart(w)?.getTime() ?? 0;
 
-  function chooseWeekend(i) {
-    const d = current();
-    const w = d.weekends[i];
-    if (i === d.currentIndex) delete state.weekendBy[state.groupId];
-    else state.weekendBy[state.groupId] = { id: w.id, start: firstStart(w) };
-    d.index = i;
-    state.sessionIdx = null;
-  }
 
   /** Messaggio letto da VoiceOver senza spostare il focus */
   function announce(msg) {
@@ -117,10 +111,14 @@
 
   /* ---------------- Barra superiore ---------------- */
   function renderChrome() {
-    $views.innerHTML = V.seg(VIEWS, state.view, 'view');
+    // Le pagine di dettaglio stanno sotto la loro sezione: circuito in Gare, pilota in Mondiale
+    const section = state.view === 'circuit' ? 'races' : state.view === 'rider' ? 'standings' : state.view;
+    $views.innerHTML = V.seg(VIEWS, section, 'view');
 
-    // Nascosto in Prossimi (tutti i campionati insieme) e, sul telefono, dentro una classifica di sessione
-    $seriesBar.hidden = state.view === 'upcoming' || (!isWide() && state.view === 'races' && state.sessionIdx !== null);
+    // Nascosto in Prossimi (tutti i campionati insieme), nelle pagine di dettaglio
+    // e, sul telefono, dentro una classifica di sessione
+    $seriesBar.hidden = ['upcoming', 'circuit', 'rider'].includes(state.view) ||
+      (!isWide() && state.view === 'races' && state.sessionId !== null);
     $tabs.innerHTML = V.seg(Paddock.groups.map(g => ({ id: g.id, label: g.label, theme: { ...Paddock.series[g.series[0]].theme, badge: 'solid' } })), state.groupId, 'group');
     const g = group();
     $classes.hidden = g.series.length < 2;
@@ -214,18 +212,6 @@
   /** Il circuito di un weekend, dal nome scritto nel calendario */
   const circuitOf = w => state.circuits?.get(normName(w.circuit)) || null;
 
-  function openCircuit() {
-    const d = current();
-    const c = d && circuitOf(d.weekends[d.index]);
-    if (!c) return;
-    $circuit.innerHTML = V.circuitSheet(c);
-    $circuit.showModal();
-    $circuit.querySelector('[data-close]')?.focus();
-  }
-
-  $circuit.addEventListener('click', e => {
-    if (e.target === $circuit || e.target.closest('[data-close]')) $circuit.close();
-  });
 
   /* ---------------- Salute dei dati del robot ---------------- */
 
@@ -293,6 +279,8 @@
     renderChrome();
     if (state.view === 'upcoming') renderUpcoming();
     else if (state.view === 'standings') renderStandings();
+    else if (state.view === 'circuit') renderCircuit();
+    else if (state.view === 'rider') renderRider();
     else renderRaces();
     nextChange = computeNextChange();
   }
@@ -330,7 +318,7 @@
   function rerenderKeepingFocus() {
     const el = document.activeElement;
     const sel = el?.dataset?.session != null ? `[data-session="${el.dataset.session}"]`
-      : el?.dataset?.up ? `[data-up="${el.dataset.up}"]` : null;
+      : el?.matches?.('a.up-row') ? `a.up-row[href="${el.getAttribute('href')}"]` : null;
     render();
     if (sel) focusEl(sel);
   }
@@ -372,53 +360,70 @@
       if (!d) { failed.push(s); return; }
       d.weekends.forEach((w, wi) => w.sessions.forEach((sess, si) => {
         if (sess.kind !== 'race' || !isVisible(sess) || sess.start.getTime() <= now) return;
-        if (!featured || sess.start < featured.session.start) featured = { series: s, weekend: w, session: sess, key: `${id}:${wi}:${si}` };
+        if (!featured || sess.start < featured.session.start) featured = { series: s, weekend: w, session: sess, href: Route.session(id, w, sess) };
       }));
-      let found = false;
       d.weekends.forEach((w, wi) => w.sessions.forEach((sess, si) => {
         const t0 = sess.start.getTime(), t1 = sess.end.getTime();
         if (!isVisible(sess) || t0 > week.end || (t1 <= now && t0 < week.start)) return;
-        found = true;
-        const it = { series: s, weekend: w, session: sess, key: `${id}:${wi}:${si}` };
+        const it = { series: s, weekend: w, session: sess, href: Route.session(id, w, sess) };
         (t0 <= now && t1 > now ? live : items).push(it);
       }));
-      if (found) return;
-      // Niente questa settimana: il prossimo weekend; a stagione finita, quando riparte la prossima
+      // Più avanti: il prossimo weekend dopo questa settimana; a stagione finita, quando riparte la prossima
       const next = d.weekends.find(w => (firstStart(w) || 0) > week.end);
-      if (next) later.push({ series: s, title: next.name, sub: U.dateRange(next), at: firstStart(next) });
-      else if (seasonOver(d)) later.push(nextSeasonItem(s, d));
+      if (next) {
+        const at = firstStart(next);
+        later.push({ series: s, id, date: shortDate(at), title: next.name, sub: `${U.dateRange(next)} · ${inDays(at)}`, at, href: Route.races(id, next.id) });
+      } else if (seasonOver(d)) later.push({ ...nextSeasonItem(s, d), id });
     });
 
     items.sort((a, b) => a.session.start - b.session.start);
     later.sort((a, b) => a.at - b.at);
-    $app.innerHTML = V.upcoming({ live, items, later, failed, featured, notices: healthNotices(upcomingSeries()) });
+    // Moto2 e Moto3 ripartono con la MotoGP: una riga sola
+    const mgp = later.find(l => l.id === 'motogp');
+    const same = later.filter(l => (l.id === 'moto2' || l.id === 'moto3') && mgp && l.title === mgp.title && l.at === mgp.at);
+    if (same.length) mgp.sub += ` · anche ${same.map(l => l.series.name).join(' e ')}`;
+    const laterRows = later.filter(l => !same.includes(l));
+
+    // Freschezza: l'ultima volta che il robot ha controllato i siti (MotoGP e SBK)
+    const freshAt = state.status?.run ? new Date(state.status.run) : null;
+    $app.innerHTML = V.upcoming({ live: live.length ? live : [], items, later: laterRows, failed, featured: live.length ? null : featured, notices: healthNotices(upcomingSeries()), freshAt });
+  }
+
+  const shortDate = ms => new Date(ms).toLocaleDateString(Paddock.config.locale, { day: 'numeric', month: 'short' }).replace('.', '');
+  /** "domani", "tra 5 giorni" (giorni di calendario) */
+  function inDays(ms) {
+    const a = new Date(); a.setHours(0, 0, 0, 0);
+    const b = new Date(ms); b.setHours(0, 0, 0, 0);
+    const n = Math.round((b - a) / DAY);
+    return n <= 0 ? 'oggi' : n === 1 ? 'domani' : `tra ${n} giorni`;
   }
 
   /** Riga di "Più avanti" per un campionato a stagione finita */
   function nextSeasonItem(s, d) {
     const n = d.next;
-    if (!n) return { series: s, title: `Stagione ${Number(d.season) + 1}`, sub: 'Calendario non ancora pubblicato', at: Infinity };
+    if (!n) return { series: s, date: '–', title: `Stagione ${Number(d.season) + 1}`, sub: 'Calendario non ancora pubblicato', at: Infinity };
     return {
       series: s,
+      date: shortDate(n.start.getTime()),
       title: `Stagione ${n.season}`,
-      sub: `Dal ${U.fmtDayMonth(n.start)}${n.weekendName ? ' · ' + n.weekendName : ''}`,
+      sub: n.weekendName || '',
       at: n.start.getTime(),
     };
   }
 
-  /** Riepilogo di fine stagione (in Gare): campione e quando si riparte */
-  function seasonEndInfo(d) {
+  /** In fondo a Gare, a stagione finita: "Stagione 2026 conclusa · campione ... · Mondiale ›" */
+  function seasonLinkInfo(d) {
     if (!seasonOver(d)) return null;
     const st = state.standings[seriesId()];
     const sameSeason = st && (!st.season || String(st.season) === String(d.season));
     const top = sameSeason ? st.tables[0]?.rows?.[0] : null;
-    return {
-      season: d.season,
-      champion: top && String(top.pos) === '1' ? top : null,
-      championOf: sameSeason ? st.tables[0].label : '',
-      next: d.next,
-      nextSeason: String(Number(d.season) + 1),
-    };
+    return { season: d.season, champion: top && String(top.pos) === '1' ? top.name : null, href: Route.standings(seriesId()) };
+  }
+
+  /** Freschezza dei dati: MotoGP e SBK l'ultimo controllo del robot, F1 quando l'app li ha scaricati */
+  function freshOf(id, fallback) {
+    const ok = state.status?.series?.[id]?.ok;
+    return ok ? new Date(ok) : fallback || null;
   }
 
   function renderRaces() {
@@ -427,6 +432,9 @@
     syncWeekend(d);
     const w = d.weekends[d.index];
     const visible = visibleSessions(w);
+    // Sessione dall'indirizzo (es. #/gare/motogp/2026-VAL/RAC)
+    const fromRoute = state.sessionId ? w.sessions.findIndex(s => s.id === state.sessionId) : -1;
+    state.sessionIdx = fromRoute === -1 ? null : fromRoute;
     const chosen = visible.includes(state.sessionIdx) ? state.sessionIdx : null;
 
     // Telefono con una sessione aperta: solo la classifica
@@ -445,14 +453,13 @@
       hiddenCount: w.sessions.length - visible.length,
       selected: detailIdx,
       isCurrent: d.index === d.currentIndex,
-      seasonEnd: d.index === d.currentIndex ? seasonEndInfo(d) : null,
+      seasonLink: d.index === d.currentIndex ? seasonLinkInfo(d) : null,
       circuit: circuitOf(w),
+      circuitHref: circuitOf(w) ? Route.circuit(seriesId(), w.id) : null,
+      sessionHref: s => Route.session(seriesId(), w, s),
       notices: healthNotices([seriesId()]),
       source: series().source,
-      // MotoGP e SBK: l'ultima volta che il robot ha controllato i siti ufficiali; F1: quando l'app ha scaricato i dati
-      ...(state.status?.series?.[seriesId()]?.ok
-        ? { fetchedAt: new Date(state.status.series[seriesId()].ok), fetchedVerb: 'controllati dal robot' }
-        : { fetchedAt: d.fetchedAt, fetchedVerb: 'scaricati' }),
+      freshAt: freshOf(seriesId(), d.fetchedAt),
     });
 
     if (!isWide()) {
@@ -521,23 +528,48 @@
       $app.innerHTML = V.message('Classifica non disponibile', 'Potrebbe non essere ancora stata pubblicata.', RETRY);
       return;
     }
-    const active = st.tables.some(t => t.id === state.standingsTab[id]) ? state.standingsTab[id] : st.tables[0].id;
+    const d = current();
+    const t = st.tables.find(x => x.id === state.standingsTab[id]) || st.tables[0];
+    const first = t === st.tables[0];
+    const champions = Paddock.titles.champions(id, st, d);
+    const contenders = Paddock.titles.contenders(id, st, d);
+    const progress = first ? st.progress : null;
+    const season = d?.season || st.season || '';
+
+    // In cima: il campione di questa classifica, o chi è ancora in corsa
+    let summary = null;
+    const top = t.rows[0];
+    if (champions[t.id] && top) {
+      const p = progress?.riders.find(r => r.name === top.name);
+      const next = d?.next ? `si riparte ${U.fmtLong(d.next.start)}${d.next.weekendName ? ' · ' + d.next.weekendName : ''}` : '';
+      summary = {
+        kind: 'champion',
+        title: first ? `Campione del mondo ${season}` : `${t.label}: campione ${season}`,
+        name: top.name, points: top.points,
+        sub: [top.team ? U.shortTeam(top.team) : '', p ? `${p.wins} ${p.wins === 1 ? 'vittoria' : 'vittorie'}` : '', seasonOver(d) ? next : ''].filter(Boolean).join(' · '),
+      };
+    } else if (contenders[t.id] && top) {
+      const c = contenders[t.id];
+      const what = [c.races ? `${c.races} ${c.races === 1 ? 'gara' : 'gare'}` : '', c.sprints ? `${c.sprints} sprint` : ''].filter(Boolean).join(' e ');
+      summary = { kind: 'race', leader: top, list: c.list, points: c.points, what };
+    }
+
     $app.innerHTML = V.standings({
-      series: series(),
-      season: current()?.season || '',
-      tables: st.tables,
-      source: st.source,
-      updatedAt: st.updatedAt,
-      active,
+      series: series(), season, over: d ? seasonOver(d) : false,
+      tables: st.tables, table: t,
       notices: healthNotices([id]),
-      champions: Paddock.titles.champions(id, st, current()),
-      contenders: Paddock.titles.contenders(id, st, current()),
-      progress: st.progress,
+      champion: !!champions[t.id],
+      summary, progress,
+      chart: !!(progress && progress.rounds.length > 1),
+      riderHref: progress ? name => Route.rider(id, name) : null,
+      showAll: !!state.showAll[`${id}:${t.id}`],
+      source: st.source,
+      freshAt: state.status?.series?.[id]?.standingsAt ? new Date(state.status.series[id].standingsAt) : st.updatedAt,
     });
     drawCharts();
   }
 
-  /** Grafici dell'andamento: si disegnano a pagina pronta, alla larghezza vera */
+  /** Grafico dell'andamento: si disegna a pagina pronta, alla larghezza vera */
   function drawCharts() {
     const st = state.standings[seriesId()];
     if (!st?.progress) return;
@@ -554,22 +586,30 @@
     resizeTimer = setTimeout(() => { if (state.view === 'standings') drawCharts(); }, 150);
   });
 
-  /** Scheda del pilota: risultati gara per gara */
-  function openRider(name) {
-    const st = state.standings[seriesId()];
-    const p = st?.progress?.riders.find(r => r.name === name);
-    if (!p) return;
-    const row = st.tables[0]?.rows.find(r => r.name === name);
-    const weekends = current()?.weekends || [];
-    const weekendOf = wid => weekends.find(w => w.id === wid) || null;
-    $rider.innerHTML = V.riderSheet(p, row, st.progress.rounds, weekendOf);
-    $rider.showModal();
-    $rider.querySelector('[data-close]')?.focus();
+  /** Pagina del circuito (#/circuito/<campionato>/<weekend>) */
+  function renderCircuit() {
+    const d = current();
+    if (!d) return;
+    syncWeekend(d);
+    const w = d.weekends[d.index];
+    const c = circuitOf(w);
+    $app.innerHTML = c
+      ? `<div class="detail-page">${V.circuitPage(c, w, series())}</div>`
+      : `${V.detailHead(w.circuit || w.name)}${V.message('Scheda del circuito non disponibile')}`;
   }
 
-  $rider.addEventListener('click', e => {
-    if (e.target === $rider || e.target.closest('[data-close]')) $rider.close();
-  });
+  /** Pagina del pilota (#/pilota/<campionato>/<nome>) */
+  function renderRider() {
+    const st = state.standings[seriesId()];
+    const p = st?.progress?.riders.find(r => r.name === state.riderName);
+    if (!p) {
+      $app.innerHTML = `${V.detailHead(state.riderName || 'Pilota')}${V.message('Risultati del pilota non disponibili')}`;
+      return;
+    }
+    const row = st.tables[0]?.rows.find(r => r.name === p.name);
+    const weekends = current()?.weekends || [];
+    $app.innerHTML = `<div class="detail-page">${V.riderPage(p, row, st.progress.rounds, wid => weekends.find(w => w.id === wid) || null, series())}</div>`;
+  }
 
   /** Carica ciò che serve alla sezione aperta e disegna */
   // Ogni show() ha un numero: se nel frattempo ne è partito un altro (hai cambiato
@@ -594,21 +634,23 @@
       return;
     }
 
-    const needsLoad = force || !current() || (state.view === 'standings' && !state.standings[seriesId()]);
+    const needsStandings = state.view === 'standings' || state.view === 'rider';
+    const needsLoad = force || !current() || (needsStandings && !state.standings[seriesId()]);
     if (needsLoad) {
       $app.innerHTML = V.skeleton();
       announce('Caricamento');
     }
     try {
-      await Promise.all([ensureCalendar(seriesId(), force), ensureStatus(force), state.view === 'races' ? ensureCircuits() : null]);
-      if (state.view === 'standings') await ensureStandings(force);
+      await Promise.all([ensureCalendar(seriesId(), force), ensureStatus(force),
+        state.view === 'races' || state.view === 'circuit' ? ensureCircuits() : null]);
+      if (needsStandings) await ensureStandings(force);
       // A stagione finita Gare mostra il campione: serve la classifica (se non arriva, pazienza)
       else if (seasonOver(current())) await ensureStandings(force).catch(err => console.warn(err));
       if (token === showToken) render();
     } catch (err) {
       console.error(err);
       if (token !== showToken) return;
-      const what = state.view === 'standings' ? 'la classifica mondiale' : 'il calendario';
+      const what = needsStandings ? 'la classifica mondiale' : 'il calendario';
       $app.innerHTML = V.message(`Impossibile caricare ${what}`, 'Controlla la connessione e riprova.', RETRY);
       announce(`Impossibile caricare ${what}`);
     }
@@ -620,32 +662,120 @@
     return !!el;
   }
 
+  /* ---------------- Router: ogni schermata ha il suo indirizzo ----------------
+     #/prossimi
+     #/gare/<campionato>[/<weekend>[/<sessione>]]     es. #/gare/motogp/2026-VAL/RAC
+     #/mondiale/<campionato>[/<classifica>]           es. #/mondiale/motogp/teams
+     #/circuito/<campionato>/<weekend>
+     #/pilota/<campionato>/<nome>
+     Ricaricando si resta dove si era; il tasto indietro (e lo swipe su iPhone) torna alla schermata prima. */
+
+  const enc = encodeURIComponent;
+  const Route = {
+    upcoming: () => '#/prossimi',
+    races: (id, wid) => `#/gare/${id}${wid ? '/' + enc(wid) : ''}`,
+    session: (id, w, s) => `#/gare/${id}/${enc(w.id)}/${enc(s.id)}`,
+    standings: (id, table) => `#/mondiale/${id}${table ? '/' + enc(table) : ''}`,
+    circuit: (id, wid) => `#/circuito/${id}/${enc(wid)}`,
+    rider: (id, name) => `#/pilota/${id}/${enc(name)}`,
+  };
+  const ROUTE_VIEW = { prossimi: 'upcoming', gare: 'races', mondiale: 'standings', circuito: 'circuit', pilota: 'rider' };
+
+  function parseHash(h = location.hash) {
+    const [k, id, a, b] = h.replace(/^#\/?/, '').split('/').map(x => decodeURIComponent(x || ''));
+    const view = ROUTE_VIEW[k] || 'upcoming';
+    const series = Paddock.series[id] ? id : null;
+    return { view, series, weekend: (view === 'races' || view === 'circuit') ? a || null : null,
+      session: view === 'races' ? b || null : null, table: view === 'standings' ? a || null : null,
+      rider: view === 'rider' ? a || null : null };
+  }
+
+  /** Porta lo stato dell'app su quello che dice l'indirizzo, poi disegna */
+  const scrollBy = new Map();     // posizione di scorrimento di ogni indirizzo, per il tasto indietro
+  function applyRoute({ restore = false } = {}) {
+    const r = parseHash();
+    const prevKey = `${state.view}|${state.sessionId}|${state.riderName}`;
+    state.view = r.view;
+    if (r.series) {
+      const g = Paddock.groups.find(x => x.series.includes(r.series));
+      state.groupId = g.id;
+      if (g.series.length > 1) state.classBy[g.id] = r.series;
+      store.set('paddock:group', state.groupId);
+      store.set('paddock:class', state.classBy);
+    } else if (r.view !== 'upcoming' && !location.hash.startsWith('#/prossimi')) {
+      // Indirizzo senza campionato (es. #/gare): quello scelto l'ultima volta
+      history.replaceState(history.state, '', r.view === 'standings' ? Route.standings(seriesId()) : Route.races(seriesId()));
+    }
+    if (r.view === 'races' || r.view === 'circuit') {
+      const old = state.weekendBy[state.groupId];
+      if (r.weekend) state.weekendBy[state.groupId] = { id: r.weekend, start: old?.id === r.weekend ? old.start : 0 };
+      else delete state.weekendBy[state.groupId];
+    }
+    state.sessionId = r.session;
+    state.riderName = r.rider;
+    if (r.view === 'standings' && r.table) state.standingsTab[seriesId()] = r.table;
+
+    const changed = prevKey !== `${state.view}|${state.sessionId}|${state.riderName}`;
+    show().then(() => {
+      if (restore && scrollBy.has(location.hash)) window.scrollTo(0, scrollBy.get(location.hash));
+      else if (changed) window.scrollTo(0, 0);
+      if (changed) focusEl('#detail-title') || focusEl('#page-title') || focusEl('#weekend-title');
+    });
+  }
+
+  /** Va a un indirizzo. replace: senza nuova voce nella cronologia (frecce dei weekend, schede, filtri) */
+  function navigate(hash, { replace = false } = {}) {
+    if (hash === location.hash) return;
+    scrollBy.set(location.hash, window.scrollY);
+    if (replace) history.replaceState(history.state, '', hash);
+    else history.pushState({ pw: 1 }, '', hash);
+    applyRoute();
+  }
+
+  window.addEventListener('popstate', () => applyRoute({ restore: true }));
+
+  // Tutti i collegamenti interni (a[data-nav]) passano dal router
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-nav]');
+    if (!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    // Sul computer scegliere una sessione cambia solo la colonna di destra: niente nuova voce
+    const replace = a.dataset.session != null && isWide();
+    navigate(a.getAttribute('href'), { replace });
+    if (replace) focusEl(`[data-session="${a.dataset.session}"]`);
+  });
+
+  /** Indietro: la schermata precedente se si è arrivati da qui, altrimenti la "madre" */
+  function goBack() {
+    if (history.state?.pw) { history.back(); return; }
+    const r = parseHash();
+    const id = seriesId();
+    if (r.view === 'rider') navigate(Route.standings(id), { replace: true });
+    else if (r.view === 'circuit' || r.session) navigate(Route.races(id, r.weekend), { replace: true });
+    else navigate(Route.upcoming(), { replace: true });
+  }
+
   /* ---------------- Eventi: barra superiore ---------------- */
   $tabs.addEventListener('click', e => {
     const b = e.target.closest('[data-group]');
     if (!b || b.dataset.group === state.groupId) return;
-    state.groupId = b.dataset.group;
-    state.sessionIdx = null;
-    store.set('paddock:group', state.groupId);
-    show();
+    const g = Paddock.getGroup(b.dataset.group);
+    const id = g.series.includes(state.classBy[g.id]) ? state.classBy[g.id] : g.series[0];
+    navigate(state.view === 'standings' ? Route.standings(id) : Route.races(id, state.weekendBy[g.id]?.id), { replace: true });
   });
 
   $classes.addEventListener('click', e => {
     const b = e.target.closest('[data-class]');
     if (!b || b.dataset.class === seriesId()) return;
-    state.classBy[state.groupId] = b.dataset.class;
-    state.sessionIdx = null;
-    store.set('paddock:class', state.classBy);
-    show();
+    // MotoGP, Moto2 e Moto3 condividono il weekend
+    navigate(state.view === 'standings' ? Route.standings(b.dataset.class) : Route.races(b.dataset.class, state.weekendBy[state.groupId]?.id), { replace: true });
   });
 
   $views.addEventListener('click', e => {
     const b = e.target.closest('[data-view]');
-    if (!b || b.dataset.view === state.view) return;
-    state.view = b.dataset.view;
-    state.sessionIdx = null;
-    window.scrollTo(0, 0);
-    show();
+    if (!b) return;
+    const v = b.dataset.view;
+    navigate(v === 'upcoming' ? Route.upcoming() : v === 'standings' ? Route.standings(seriesId()) : Route.races(seriesId(), state.weekendBy[state.groupId]?.id));
   });
 
   $refresh.addEventListener('click', refresh);
@@ -664,81 +794,31 @@
 
   /* ---------------- Eventi: contenuto ---------------- */
 
-  /** Da "Prossimi" a una sessione: apre Gare su quel campionato, weekend e sessione */
-  function openFromUpcoming(key) {
-    const [id, wi, si] = key.split(':');
-    const g = Paddock.groups.find(x => x.series.includes(id));
-    state.groupId = g.id;
-    state.classBy[g.id] = id;
-    store.set('paddock:group', state.groupId);
-    store.set('paddock:class', state.classBy);
-    state.view = 'races';
-    chooseWeekend(Number(wi));
-    state.sessionIdx = Number(si);
-    if (!isWide()) history.pushState({ session: true }, '');
-    render();
-    window.scrollTo(0, 0);
-    focusEl(isWide() ? `[data-session="${si}"]` : '#detail-title');
+  /** Cambia weekend (frecce, calendario): l'indirizzo cambia senza nuova voce nella cronologia */
+  function goWeekend(i) {
+    const d = current();
+    const w = d.weekends[i];
+    navigate(Route.races(seriesId(), i === d.currentIndex ? null : w.id), { replace: true });
+    announce(w.name);
   }
 
   $app.addEventListener('click', e => {
-    const up = e.target.closest('[data-up]');
-    if (up) { openFromUpcoming(up.dataset.up); return; }
-
     const go = e.target.closest('[data-go]');
     if (go) {
-      chooseWeekend(current().index + Number(go.dataset.go));
-      render();
-      focusEl(`[data-go="${go.dataset.go}"]:not(:disabled)`) || focusEl('#weekend-title');
-      announce(current().weekends[current().index].name);
+      goWeekend(current().index + Number(go.dataset.go));
+      setTimeout(() => focusEl(`[data-go="${go.dataset.go}"]:not(:disabled)`) || focusEl('#weekend-title'), 0);
       return;
     }
 
-    if (e.target.closest('[data-go-current]')) {
-      chooseWeekend(current().currentIndex);
-      render();
-      focusEl('#weekend-title');
-      announce(current().weekends[current().index].name);
-      return;
-    }
+    if (e.target.closest('[data-go-current]')) { goWeekend(current().currentIndex); return; }
 
     if (e.target.closest('[data-open-season]')) { openSeason(); return; }
 
-    if (e.target.closest('[data-open-circuit]')) { openCircuit(); return; }
-
     if (e.target.closest('[data-retry]')) { refresh(); return; }
 
-    const sess = e.target.closest('[data-session]');
-    if (sess) {
-      const i = Number(sess.dataset.session);
-      state.sessionIdx = i;
-      if (isWide()) {
-        render();
-        focusEl(`[data-session="${i}"]`);
-      } else {
-        history.pushState({ session: true }, '');
-        render();
-        window.scrollTo(0, 0);
-        focusEl('#detail-title');
-      }
-      return;
-    }
-
-    if (e.target.closest('[data-back]')) {
-      if (history.state?.session) history.back();
-      else closeSession();
-      return;
-    }
+    if (e.target.closest('[data-back]')) { goBack(); return; }
 
     if (e.target.closest('[data-open-settings]')) { openSettings(); return; }
-
-    if (e.target.closest('[data-goto-standings]')) {
-      state.view = 'standings';
-      state.sessionIdx = null;
-      window.scrollTo(0, 0);
-      show().then(() => focusEl('#page-title'));
-      return;
-    }
 
     const gm = e.target.closest('[data-gap-mode]');
     if (gm && lastResults) {
@@ -750,33 +830,27 @@
       return;
     }
 
-    const rb = e.target.closest('[data-rider]');
-    if (rb) { openRider(rb.dataset.rider); return; }
+    if (e.target.closest('[data-show-all]')) {
+      const key = `${seriesId()}:${state.standingsTab[seriesId()] || state.standings[seriesId()]?.tables[0]?.id}`;
+      state.showAll[key] = !state.showAll[key];
+      renderStandings();
+      focusEl('[data-show-all]');
+      return;
+    }
 
     const tab = e.target.closest('[data-table]');
     if (tab) {
-      state.standingsTab[seriesId()] = tab.dataset.table;
-      renderStandings();
-      focusEl(`[data-table="${tab.dataset.table}"]`);
+      navigate(Route.standings(seriesId(), tab.dataset.table), { replace: true });
+      setTimeout(() => focusEl(`[data-table="${tab.dataset.table}"]`), 0);
     }
   });
-
-  function closeSession() {
-    const prev = state.sessionIdx;
-    state.sessionIdx = null;
-    render();
-    if (prev !== null) focusEl(`[data-session="${prev}"]`);
-  }
-
-  // Tasto "indietro" del browser e swipe dal bordo su iPhone
-  window.addEventListener('popstate', () => { if (state.sessionIdx !== null) closeSession(); });
 
   // Rotazione / ridimensionamento: passa da una a due colonne e viceversa
   wideMQ.addEventListener('change', () => { if (current() || state.view === 'upcoming') render(); });
 
   // Riaprendo l'app dopo un po', aggiorna i conti alla rovescia
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && state.view !== 'standings' && (current() || state.view === 'upcoming')) rerenderKeepingFocus();
+    if (document.visibilityState === 'visible' && (state.view === 'races' || state.view === 'upcoming') && (current() || state.view === 'upcoming')) rerenderKeepingFocus();
   });
 
   /* ---------------- Calendario della stagione ---------------- */
@@ -795,12 +869,10 @@
     if (e.target === $season || e.target.closest('[data-close]')) { $season.close(); return; }
     const pick = e.target.closest('[data-pick]');
     if (!pick) return;
-    chooseWeekend(Number(pick.dataset.pick));
     $season.close();
-    render();
+    goWeekend(Number(pick.dataset.pick));
     window.scrollTo(0, 0);
-    focusEl('#weekend-title');
-    announce(current().weekends[current().index].name);
+    setTimeout(() => focusEl('#weekend-title'), 0);
   });
 
   /* ---------------- Impostazioni: filtro sessioni e tema ---------------- */
@@ -846,6 +918,6 @@
   // Niente inviti automatici a installare l'app (Chrome, Edge): chi la vuole la installa dal menu del browser
   window.addEventListener('beforeinstallprompt', e => e.preventDefault());
 
-  /* ---------------- Avvio ---------------- */
-  show();
+  /* ---------------- Avvio: dall'indirizzo (vuoto = Prossimi) ---------------- */
+  applyRoute();
 })();

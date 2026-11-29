@@ -78,6 +78,8 @@ for (const id of SERIES) {
       assert.equal(r.res.length, pr.rounds.length, `${r.name}: risultati incompleti`);
       assert.ok(r.cum.every((v, i) => Number.isFinite(v) && (i === 0 || v >= r.cum[i - 1])), `${r.name}: punti progressivi non crescenti`);
     }
+    // Gare già in classifica: "weekend:sessione", o null se le somme non coincidono con la classifica
+    if (pr.includes != null) assert.ok(Array.isArray(pr.includes) && pr.includes.every(x => /^[^:]+:[A-Z0-9]+$/.test(x)), 'includes non valido');
   });
 }
 

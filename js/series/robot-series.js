@@ -70,14 +70,22 @@
 
     async function getStandings() {
       const st = await data.standings(info.id, 10 * MIN);
-      // Quali sessioni sono già dentro la classifica: quelle finite almeno 3 ore prima che il robot
-      // la riscaricasse (data/status.json). Il robot la riscarica per 3 ore dopo ogni gara, poi ogni 6 ore.
-      const status = await data.status(5 * MIN).catch(() => null);
-      const at = status?.series?.[info.id]?.standingsAt;
-      const cut = at ? new Date(at).getTime() - 3 * 3600e3 : null;
-      const includes = cut ? (weekend, session) => session.end.getTime() < cut : null;
       // Andamento gara per gara (data/<campionato>/progress.json): se manca, niente grafico
       const progress = await data.progress(info.id, 10 * MIN).catch(() => null);
+
+      // Quali gare sono già dentro la classifica (per titolo deciso e "in corsa per il titolo"):
+      // - l'elenco esatto del robot, se i punti sommati gara per gara coincidono con la classifica;
+      // - altrimenti, per prudenza, quelle finite almeno 3 ore prima che il robot la riscaricasse.
+      let includes = null;
+      if (Array.isArray(progress?.includes) && progress.season === st.season) {
+        const set = new Set(progress.includes);
+        includes = (weekend, session) => set.has(`${weekend.id}:${session.id}`);
+      } else {
+        const status = await data.status(5 * MIN).catch(() => null);
+        const at = status?.series?.[info.id]?.standingsAt;
+        const cut = at ? new Date(at).getTime() - 3 * 3600e3 : null;
+        if (cut) includes = (weekend, session) => session.end.getTime() < cut;
+      }
       return { season: st.season || null, tables: st.tables || [], source: st.source || null, updatedAt: st.updatedAt ? new Date(st.updatedAt) : null, includes, progress };
     }
 

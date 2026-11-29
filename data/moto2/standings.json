@@ -11,14 +11,14 @@
      "name": "Manuel Gonzalez",
      "team": "LIQUI MOLY Dynavolt Intact GP",
      "color": "#54545A",
-     "points": 297.5
+     "points": 302.5
     },
     {
      "pos": 2,
      "name": "Izan Guevara",
      "team": "BLU CRU Pramac Yamaha Moto2",
      "color": "#173A72",
-     "points": 295
+     "points": 302
     },
     {
      "pos": 3,
@@ -53,77 +53,77 @@
      "name": "Filip Salac",
      "team": "OnlyFans American Racing Team",
      "color": "#132EAA",
-     "points": 167
+     "points": 170
     },
     {
      "pos": 8,
+     "name": "Celestino Vietti",
+     "team": "BETA Tools SpeedRS Team",
+     "color": "#148DBC",
+     "points": 156
+    },
+    {
+     "pos": 9,
      "name": "Alonso Lopez",
      "team": "ITALJET Gresini Moto2",
      "color": "#9EABE2",
      "points": 154.5
     },
     {
-     "pos": 9,
-     "name": "Celestino Vietti",
-     "team": "BETA Tools SpeedRS Team",
-     "color": "#148DBC",
-     "points": 153
-    },
-    {
      "pos": 10,
      "name": "Daniel Muñoz",
      "team": "Italtrans Racing Team",
      "color": "#1B6FA7",
-     "points": 128
+     "points": 131
     },
     {
      "pos": 11,
      "name": "Collin Veijer",
      "team": "Red Bull KTM Ajo",
      "color": "#F35C06",
-     "points": 112.5
+     "points": 98.5
     },
     {
      "pos": 12,
      "name": "Alex Escrig",
      "team": "KLINT Racing Team",
      "color": "#7CD7BC",
-     "points": 110
+     "points": 95
     },
     {
      "pos": 13,
      "name": "Tony Arbolino",
      "team": "REDS Fantic Racing",
      "color": "#B2BAB9",
-     "points": 85.5
+     "points": 88.5
     },
     {
      "pos": 14,
      "name": "Adrian Huertas",
      "team": "Italtrans Racing Team",
      "color": "#1B6FA7",
-     "points": 72
+     "points": 75
     },
     {
      "pos": 15,
      "name": "Barry Baltus",
      "team": "REDS Fantic Racing",
      "color": "#B2BAB9",
-     "points": 65
+     "points": 68
     },
     {
      "pos": 16,
      "name": "Jose Antonio Rueda",
      "team": "Red Bull KTM Ajo",
      "color": "#F35C06",
-     "points": 65
+     "points": 56
     },
     {
      "pos": 17,
      "name": "Deniz öncü",
      "team": "ELF Marc VDS Racing Team",
      "color": "#622338",
-     "points": 49.5
+     "points": 51.5
     },
     {
      "pos": 18,
@@ -137,21 +137,21 @@
      "name": "Luca Lunetta",
      "team": "BETA Tools SpeedRS Team",
      "color": "#148DBC",
-     "points": 37
+     "points": 40
     },
     {
      "pos": 20,
+     "name": "Angel Piqueras",
+     "team": "QJMOTOR - MSI",
+     "color": "#C70026",
+     "points": 27
+    },
+    {
+     "pos": 21,
      "name": "Ayumu Sasaki",
      "team": "Momoven Idrofoglia RW Racing Team",
      "color": "#DE5223",
      "points": 26
-    },
-    {
-     "pos": 21,
-     "name": "Angel Piqueras",
-     "team": "QJMOTOR - MSI",
-     "color": "#C70026",
-     "points": 25
     },
     {
      "pos": 22,
@@ -162,17 +162,17 @@
     },
     {
      "pos": 23,
+     "name": "Aron Canet",
+     "team": "ELF Marc VDS Racing Team",
+     "color": "#622338",
+     "points": 20.5
+    },
+    {
+     "pos": 24,
      "name": "Zonta Vd Goorbergh",
      "team": "Momoven Idrofoglia RW Racing Team",
      "color": "#DE5223",
      "points": 20
-    },
-    {
-     "pos": 24,
-     "name": "Aron Canet",
-     "team": "ELF Marc VDS Racing Team",
-     "color": "#622338",
-     "points": 19.5
     },
     {
      "pos": 25,
@@ -225,16 +225,16 @@
     },
     {
      "pos": 32,
-     "name": "Dennis Foggia",
-     "team": "BETA Tools SpeedRS Team",
-     "color": "#148DBC",
+     "name": "Matteo Ferrari",
+     "team": "ITALJET Gresini Moto2",
+     "color": "#9EABE2",
      "points": 0
     },
     {
      "pos": 33,
-     "name": "Matteo Ferrari",
-     "team": "ITALJET Gresini Moto2",
-     "color": "#9EABE2",
+     "name": "Dennis Foggia",
+     "team": "BETA Tools SpeedRS Team",
+     "color": "#148DBC",
      "points": 0
     },
     {
@@ -263,7 +263,7 @@
      "name": "LIQUI MOLY Dynavolt Intact GP",
      "team": "Kalex",
      "color": "#54545A",
-     "points": 513.5
+     "points": 518.5
     },
     {
      "pos": 2,
@@ -277,70 +277,70 @@
      "name": "BLU CRU Pramac Yamaha Moto2",
      "team": "Boscoscuro",
      "color": "#173A72",
-     "points": 315.5
+     "points": 322.5
     },
     {
      "pos": 4,
      "name": "QJMOTOR - MSI",
      "team": "Kalex",
      "color": "#C70026",
-     "points": 255.5
+     "points": 257.5
     },
     {
      "pos": 5,
      "name": "OnlyFans American Racing Team",
      "team": "Kalex",
      "color": "#132EAA",
-     "points": 214
+     "points": 217
     },
     {
      "pos": 6,
      "name": "Italtrans Racing Team",
      "team": "Kalex",
      "color": "#1B6FA7",
-     "points": 200
+     "points": 206
     },
     {
      "pos": 7,
      "name": "BETA Tools SpeedRS Team",
      "team": "Boscoscuro",
      "color": "#148DBC",
-     "points": 190
+     "points": 196
     },
     {
      "pos": 8,
-     "name": "Red Bull KTM Ajo",
-     "team": "Kalex",
-     "color": "#F35C06",
-     "points": 177.5
-    },
-    {
-     "pos": 9,
      "name": "ITALJET Gresini Moto2",
      "team": "Kalex",
      "color": "#9EABE2",
      "points": 165.5
     },
     {
-     "pos": 10,
+     "pos": 9,
      "name": "REDS Fantic Racing",
      "team": "Kalex",
      "color": "#B2BAB9",
-     "points": 150.5
+     "points": 156.5
+    },
+    {
+     "pos": 10,
+     "name": "Red Bull KTM Ajo",
+     "team": "Kalex",
+     "color": "#F35C06",
+     "points": 154.5
     },
     {
      "pos": 11,
      "name": "KLINT Racing Team",
      "team": "Forward",
      "color": "#7CD7BC",
-     "points": 111
+     "points": 96
     },
     {
      "pos": 12,
      "name": "ELF Marc VDS Racing Team",
      "team": "Boscoscuro",
      "color": "#622338",
-     "points": 69
+     "points": 72
     },
     {
      "pos": 13,
@@ -387,5 +387,5 @@
   }
  ],
  "source": "MotoGP.com",
- "updatedAt": "2026-11-29T12:52:38.025Z"
+ "updatedAt": "2026-11-29T16:02:24.545Z"
 }

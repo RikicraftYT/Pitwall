@@ -673,8 +673,6 @@
         ['Curve', corners],
         ['Rettilineo più lungo', f.longestStraight ? meters(f.longestStraight) : null],
         ['Larghezza', f.width ? meters(f.width) : null],
-        ['Costruito nel', f.opened || null],
-        ['Progettista', f.designer ? esc(f.designer) : null],
       ].filter(([, v]) => v != null && v !== '');
       const sources = [
         c.outline ? `Tracciato: ${c.outline.source === 'openstreetmap' ? '© OpenStreetMap contributors' : 'f1-circuits'}` : '',

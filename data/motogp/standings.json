@@ -11,49 +11,49 @@
      "name": "Marc Marquez",
      "team": "Ducati Lenovo Team",
      "color": "#C51E14",
-     "points": 439
+     "points": 459
     },
     {
      "pos": 2,
      "name": "Marco Bezzecchi",
      "team": "Aprilia Racing",
      "color": "#8A2BE2",
-     "points": 406
+     "points": 419
     },
     {
      "pos": 3,
      "name": "Jorge Martin",
      "team": "Aprilia Racing",
      "color": "#8A2BE2",
-     "points": 405
+     "points": 416
     },
     {
      "pos": 4,
      "name": "Pedro Acosta",
      "team": "Red Bull KTM Factory Racing",
      "color": "#F37021",
-     "points": 318
+     "points": 334
     },
     {
      "pos": 5,
      "name": "Ai Ogura",
      "team": "SuperFile Trackhouse MotoGP Team",
      "color": "#008DD2",
-     "points": 315
+     "points": 325
     },
     {
      "pos": 6,
      "name": "Fabio Di Giannantonio",
      "team": "Pertamina Enduro VR46 Racing Team",
      "color": "#CCFF00",
-     "points": 303
+     "points": 310
     },
     {
      "pos": 7,
      "name": "Raul Fernandez",
      "team": "SuperFile Trackhouse MotoGP Team",
      "color": "#008DD2",
-     "points": 283
+     "points": 308
     },
     {
      "pos": 8,
@@ -74,14 +74,14 @@
      "name": "Enea Bastianini",
      "team": "Red Bull KTM Tech3",
      "color": "#E96B1E",
-     "points": 159
+     "points": 167
     },
     {
      "pos": 11,
      "name": "Fermin Aldeguer",
      "team": "BK8 Gresini Racing MotoGP",
      "color": "#92A8D1",
-     "points": 139
+     "points": 148
     },
     {
      "pos": 12,
@@ -95,21 +95,21 @@
      "name": "Luca Marini",
      "team": "Honda HRC Castrol",
      "color": "#D01012",
-     "points": 124
+     "points": 125
     },
     {
      "pos": 14,
      "name": "Fabio Quartararo",
      "team": "Monster Energy Yamaha MotoGP Team",
      "color": "#0033A0",
-     "points": 85
+     "points": 87
     },
     {
      "pos": 15,
      "name": "Diogo Moreira",
      "team": "Pro Honda LCR",
      "color": "#E0E0E0",
-     "points": 78
+     "points": 82
     },
     {
      "pos": 16,
@@ -123,21 +123,21 @@
      "name": "Johann Zarco",
      "team": "Castrol Honda LCR",
      "color": "#E0E0E0",
-     "points": 63
+     "points": 66
     },
     {
      "pos": 18,
+     "name": "Joan Mir",
+     "team": "Honda HRC Castrol",
+     "color": "#D01012",
+     "points": 39
+    },
+    {
+     "pos": 19,
      "name": "Jack Miller",
      "team": "Prima Pramac Yamaha MotoGP",
      "color": "#1A53D8",
      "points": 34
-    },
-    {
-     "pos": 19,
-     "name": "Joan Mir",
-     "team": "Honda HRC Castrol",
-     "color": "#D01012",
-     "points": 33
     },
     {
      "pos": 20,
@@ -172,7 +172,7 @@
      "name": "Pol Espargaro",
      "team": "Red Bull KTM Tech3",
      "color": "#E96B1E",
-     "points": 6
+     "points": 11
     },
     {
      "pos": 25,
@@ -249,70 +249,70 @@
      "name": "Aprilia Racing",
      "team": "Aprilia",
      "color": "#8A2BE2",
-     "points": 811
+     "points": 835
     },
     {
      "pos": 2,
      "name": "Ducati Lenovo Team",
      "team": "Ducati",
      "color": "#C51E14",
-     "points": 637
+     "points": 657
     },
     {
      "pos": 3,
      "name": "SuperFile Trackhouse MotoGP Team",
      "team": "Aprilia",
      "color": "#008DD2",
-     "points": 598
+     "points": 633
     },
     {
      "pos": 4,
      "name": "Red Bull KTM Factory Racing",
      "team": "KTM",
      "color": "#F37021",
-     "points": 447
+     "points": 463
     },
     {
      "pos": 5,
      "name": "Pertamina Enduro VR46 Racing Team",
      "team": "Ducati",
      "color": "#CCFF00",
-     "points": 374
+     "points": 381
     },
     {
      "pos": 6,
      "name": "BK8 Gresini Racing MotoGP",
      "team": "Ducati",
      "color": "#92A8D1",
-     "points": 347
+     "points": 356
     },
     {
      "pos": 7,
      "name": "Red Bull KTM Tech3",
      "team": "KTM",
      "color": "#E96B1E",
-     "points": 182
+     "points": 195
     },
     {
      "pos": 8,
      "name": "Honda HRC Castrol",
      "team": "Honda",
      "color": "#D01012",
-     "points": 165
+     "points": 172
     },
     {
      "pos": 9,
      "name": "Honda LCR",
      "team": "Honda",
      "color": "#E0E0E0",
-     "points": 141
+     "points": 148
     },
     {
      "pos": 10,
      "name": "Monster Energy Yamaha MotoGP Team",
      "team": "Yamaha",
      "color": "#0033A0",
-     "points": 116
+     "points": 118
     },
     {
      "pos": 11,
@@ -332,39 +332,39 @@
      "name": "Aprilia",
      "team": "",
      "color": "#8A2BE2",
-     "points": 610
+     "points": 635
     },
     {
      "pos": 2,
      "name": "Ducati",
      "team": "",
      "color": "#C51E14",
-     "points": 594
+     "points": 614
     },
     {
      "pos": 3,
      "name": "KTM",
      "team": "",
      "color": "#F37021",
-     "points": 385
+     "points": 401
     },
     {
      "pos": 4,
      "name": "Honda",
      "team": "",
      "color": "#D01012",
-     "points": 197
+     "points": 203
     },
     {
      "pos": 5,
      "name": "Yamaha",
      "team": "",
      "color": "#0033A0",
-     "points": 111
+     "points": 113
     }
    ]
   }
  ],
  "source": "MotoGP.com",
- "updatedAt": "2026-11-28T20:56:35.453Z"
+ "updatedAt": "2026-11-29T14:45:45.808Z"
 }

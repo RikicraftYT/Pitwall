@@ -70,7 +70,13 @@
 
     async function getStandings() {
       const st = await data.standings(info.id, 10 * MIN);
-      return { season: st.season || null, tables: st.tables || [], source: st.source || null, updatedAt: st.updatedAt ? new Date(st.updatedAt) : null };
+      // Quali sessioni sono già dentro la classifica: quelle finite almeno 3 ore prima che il robot
+      // la riscaricasse (data/status.json). Il robot la riscarica per 3 ore dopo ogni gara, poi ogni 6 ore.
+      const status = await data.status(5 * MIN).catch(() => null);
+      const at = status?.series?.[info.id]?.standingsAt;
+      const cut = at ? new Date(at).getTime() - 3 * 3600e3 : null;
+      const includes = cut ? (weekend, session) => session.end.getTime() < cut : null;
+      return { season: st.season || null, tables: st.tables || [], source: st.source || null, updatedAt: st.updatedAt ? new Date(st.updatedAt) : null, includes };
     }
 
     return { ...info, getCalendar, getResults, getStandings };

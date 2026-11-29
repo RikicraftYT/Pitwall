@@ -48,10 +48,15 @@
       return firstRace(await getJSON(`${BASE}/${season}/${round}/qualifying.json?limit=100`, ttl));
     },
 
-    /** Classifica piloti (pronta per una futura schermata) */
+    /**
+     * Classifica piloti, con il round fino a cui arriva: { round, list }.
+     * Attenzione: in un weekend con la sprint il round è già quello del weekend
+     * anche se la gara non è ancora entrata in classifica.
+     */
     async driverStandings(season, ttl) {
       const data = await getJSON(`${BASE}/${season}/driverstandings.json?limit=100`, ttl);
-      return data.MRData.StandingsTable.StandingsLists[0]?.DriverStandings || [];
+      const sl = data.MRData.StandingsTable.StandingsLists[0];
+      return { round: sl ? Number(sl.round) : 0, list: sl?.DriverStandings || [] };
     },
 
     /** Classifica costruttori (pronta per una futura schermata) */

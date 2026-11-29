@@ -217,12 +217,26 @@
 
   async function getStandings(season) {
     const ttl = 30 * MIN;
-    const [drivers, teams] = await Promise.all([
+    const [{ round, list: drivers }, teams] = await Promise.all([
       jolpica.driverStandings(season, ttl),
       jolpica.constructorStandings(season, ttl),
     ]);
+
+    // Quali sessioni sono già dentro la classifica (serve a capire se il titolo è già deciso).
+    // Jolpica indica il round della classifica, ma può già essere quello del weekend in corso
+    // prima della gara: i round precedenti sì; nel round stesso gara e sprint solo se hanno i risultati.
+    const has = r => !!r && ((r.Results?.length || 0) + (r.SprintResults?.length || 0)) > 0;
+    const [raceIn, sprintIn] = round ? await Promise.all([
+      jolpica.raceResults(season, round, 10 * MIN).then(has, () => false),
+      jolpica.sprintResults(season, round, 10 * MIN).then(has, () => false),
+    ]) : [false, false];
+    const includes = (weekend, session) =>
+      weekend.round < round ||
+      (weekend.round === round && (session.kind === 'race' ? raceIn : session.kind === 'sprint' ? sprintIn : true));
+
     return {
       season,
+      includes,
       tables: [
         {
           id: 'drivers', label: 'Piloti',

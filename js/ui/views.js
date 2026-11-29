@@ -8,6 +8,9 @@
   const esc = U.esc;
   const { locale } = Paddock.config;
 
+  // Corona per i campioni (decorativa: il testo per VoiceOver è accanto)
+  const CROWN = '<svg class="crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5l4.5 3.5L12 5l4.5 7L21 8.5 19.2 18H4.8L3 8.5z" fill="currentColor"/><rect x="4.8" y="19.2" width="14.4" height="1.8" rx=".9" fill="currentColor"/></svg>';
+
   const KIND_IT = { practice: 'Prove libere', quali: 'Qualifiche', sprintQuali: 'Qualifiche', sprint: 'Sprint', race: 'Gara' };
 
   const fmtDayHead = d => {
@@ -379,7 +382,7 @@
 
     /* ---------------- Classifica mondiale ---------------- */
 
-    standings({ series, season, tables, source, updatedAt, active, notices }) {
+    standings({ series, season, tables, source, updatedAt, active, notices, champions = {} }) {
       const tabs = tables.length > 1
         ? `<div class="seg seg-sub standings-tabs" role="group" aria-label="Tipo di classifica">
              ${this.seg(tables.map(t => ({ id: t.id, label: t.label })), active, 'table')}
@@ -390,10 +393,13 @@
         const lead = Number(t.rows[0]?.points) || 0;
         const body = t.rows.map((r, i) => {
           const gap = i > 0 ? lead - (Number(r.points) || 0) : 0;
+          // Campione già matematico: riga in oro con la corona
+          const champ = i === 0 && champions[t.id];
+          const cls = [Number(r.pos) <= 3 ? 'podium' : '', champ ? 'champion' : ''].filter(Boolean).join(' ');
           return `
-          <tr${Number(r.pos) <= 3 ? ' class="podium"' : ''}>
+          <tr${cls ? ` class="${cls}"` : ''}>
             <td class="pos">${esc(r.pos)}</td>
-            <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}><b>${esc(r.name)}</b>${r.team ? `<small>${esc(U.shortTeam(r.team))}</small>` : ''}</td>
+            <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}><b>${champ ? CROWN : ''}${esc(r.name)}${champ ? `<span class="sr-only">, campione del mondo ${esc(season)}</span>` : ''}</b>${champ ? `<span class="champ-label" aria-hidden="true">Campione del mondo</span>` : ''}${r.team ? `<small>${esc(U.shortTeam(r.team))}</small>` : ''}</td>
             <td class="pts">${U.points(r.points)}${gap > 0 ? `<small class="gap"><span aria-hidden="true">−</span><span class="sr-only">a </span>${U.points(gap)}<span class="sr-only"> punti dal primo</span></small>` : ''}</td>
           </tr>`;
         }).join('');

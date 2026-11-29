@@ -29,6 +29,7 @@
   --text: #f4f4f6;
   --muted: #a1a1aa;
   --live: #f87171;            /* "in corso": rosso, distinto dal verde della MotoGP */
+  --gold: #f5c542;            /* campione del mondo */
 
   --accent: #f4f4f6;          /* sfondo degli elementi attivi (neutro) */
   --on-accent: #0b0b0d;       /* testo sopra --accent */
@@ -48,6 +49,7 @@
 /* ---------- Tema chiaro ---------- */
 :root[data-theme="light"] {
   color-scheme: light;
+  --gold: #9a6b00;
   --bg: #f2f2f7;
   --surface: #ffffff;
   --surface-2: #ececf1;
@@ -62,6 +64,7 @@
 @media (prefers-color-scheme: light) {
   :root:not([data-theme="dark"]) {
     color-scheme: light;
+    --gold: #9a6b00;
     --bg: #f2f2f7;
     --surface: #ffffff;
     --surface-2: #ececf1;
@@ -671,4 +674,14 @@ legend { font-weight: 700; margin-bottom: var(--s2); padding: 0; }
   margin-top: var(--s3);
   font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1;
   font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Campione del mondo (già matematico) ---------- */
+.board .champion td { background: color-mix(in srgb, var(--gold) 16%, var(--surface)); }
+.board .champion .pos { color: var(--gold); }
+.board .champion .who b { display: flex; align-items: center; gap: .35rem; }
+.crown { width: 1.15rem; height: 1.15rem; flex: none; color: var(--gold); }
+.champ-label {
+  display: block;
+  color: var(--gold); font-size: .7rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
 }

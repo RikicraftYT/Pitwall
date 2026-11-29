@@ -55,6 +55,12 @@
       </div>`;
     },
 
+    /** Avvisi sui dati (robot fermo o in errore): [testo] */
+    notices(list) {
+      if (!list?.length) return '';
+      return `<div class="notice" role="status">${list.map(t => `<p>${esc(t)}</p>`).join('')}</div>`;
+    },
+
     /** Righe grigie animate mentre si carica */
     skeleton(rows = 6) {
       return `<div class="skeleton" aria-hidden="true">
@@ -151,6 +157,7 @@
           <h1 id="page-title" tabindex="-1">Prossimi</h1>
           <p>${esc(fmtDayHead(now))}</p>
         </div>
+        ${this.notices(o.notices)}
         <div class="up-grid">${live}${days}${empty}${later}${failed}</div>`;
     },
 
@@ -229,6 +236,7 @@
         : '';
 
       return `
+        ${this.notices(o.notices)}
         ${o.seasonEnd ? this.seasonEnd(o.seasonEnd) : ''}
         <nav class="round-nav" aria-label="Weekend">
           <button type="button" class="arrow" data-go="-1" ${o.index === 0 ? 'disabled' : ''} aria-label="Weekend precedente">‹</button>
@@ -250,7 +258,7 @@
         ${nextUp}
         ${list}
         ${note}
-        ${this.source(o.source, o.fetchedAt, 'scaricati')}`;
+        ${this.source(o.source, o.fetchedAt, o.fetchedVerb || 'scaricati')}`;
     },
 
     /**
@@ -351,7 +359,7 @@
 
     /* ---------------- Classifica mondiale ---------------- */
 
-    standings({ series, season, tables, source, updatedAt, active }) {
+    standings({ series, season, tables, source, updatedAt, active, notices }) {
       const tabs = tables.length > 1
         ? `<div class="seg seg-sub standings-tabs" role="group" aria-label="Tipo di classifica">
              ${this.seg(tables.map(t => ({ id: t.id, label: t.label })), active, 'table')}
@@ -387,6 +395,7 @@
           <h1 id="page-title" tabindex="-1">Mondiale ${esc(series.fullName)}</h1>
           <p class="page-sub">${seriesBadge(series)}<span>Stagione ${esc(season)}</span></p>
         </div>
+        ${this.notices(notices)}
         ${tabs}
         <div class="tables">${sections}</div>
         ${this.source(source, updatedAt)}`;

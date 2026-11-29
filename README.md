@@ -55,6 +55,7 @@ node scripts/update-data.mjs
 
 ## Note
 
+- Il robot salva in `data/status.json` quando ha girato e se ogni campionato è a posto; l'app lo usa per avvisare se i dati sono fermi. Lo stato si salva quando cambia qualcosa, e comunque ogni ora nei weekend di gara e ogni 12 ore nel resto del tempo (questo tiene attivo il repository anche d'inverno).
 - Il robot fa un commit solo quando i dati cambiano. Prima di fare push delle tue modifiche, esegui `git pull --rebase`.
 - GitHub sospende i workflow programmati dopo 60 giorni senza attività (succede nella pausa invernale): per riattivarlo vai su **Actions → Aggiorna dati → Enable workflow**.
 - Il service worker (`sw.js`) prende sempre dalla rete i file dell'app, se risponde: le modifiche arrivano subito. Se aggiungi un file JavaScript o CSS, aggiungilo anche all'elenco `SHELL` in `sw.js`.

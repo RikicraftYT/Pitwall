@@ -15,6 +15,8 @@
        data/<campionato>/calendar.json      weekend e orari delle sessioni
        data/<campionato>/<weekend>.json     classifiche delle sessioni di quel weekend
        data/<campionato>/standings.json     classifica mondiale
+   e in comune:
+       data/status.json                     quando ha girato il robot e se ogni campionato è a posto
    Ognuno ha un gemello .js per aprire l'app con doppio clic.
    ========================================================== */
 
@@ -90,6 +92,8 @@ async function fetchWithRetry(url, tries = 3) {
 
 /* ---------------- File ---------------- */
 
+let wroteData = false;      // in questa esecuzione è cambiato almeno un file di dati
+
 async function readJSON(path) {
   try { return JSON.parse(await readFile(path, 'utf8')); } catch { return null; }
 }
@@ -112,6 +116,7 @@ async function writeIfChanged(path, data) {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(full, null, 1) + '\n');
   await writeFile(jsPath, `Paddock.receiveData(${JSON.stringify(key)}, ${JSON.stringify(full)});\n`);
+  wroteData = true;
   return true;
 }
 
@@ -186,7 +191,13 @@ async function pickSeason(def) {
   return { year, calendar, next };
 }
 
-async function updateSeries(id, def) {
+/**
+ * Aggiorna un campionato.
+ * @param prev  il suo stato nell'esecuzione precedente (data/status.json), per sapere
+ *              quando è stato riscaricato il Mondiale l'ultima volta
+ * @returns { active, standingsAt }  active = c'è un weekend in corso o vicino
+ */
+async function updateSeries(id, def, prev = {}) {
   const dir = join(DATA, id);
   const now = Date.now();
   const log = (...a) => console.log(`[${id}]`, ...a);
@@ -257,20 +268,25 @@ async function updateSeries(id, def) {
   if (await writeIfChanged(join(dir, 'calendar.json'), publicCal)) log('calendario aggiornato');
 
   /* Classifica mondiale: si riscarica se c'è stata da poco una gara, se manca,
-     e comunque una volta ogni 6 ore (per penalità o correzioni successive) */
+     e comunque se l'ultima volta è stata più di 6 ore fa (per penalità o correzioni successive).
+     L'ora dell'ultima volta sta in data/status.json: il robot non parte a orari fissi. */
   const standingsPath = join(dir, 'standings.json');
-  const t = new Date();
-  const periodic = t.getUTCHours() % 6 === 0 && t.getUTCMinutes() < 15;
+  let standingsAt = prev.standingsAt || null;
+  const periodic = !standingsAt || now - new Date(standingsAt).getTime() > 6 * 3600e3;
+  // Si parte dalla classifica appena scaricata o da quella salvata, si aggiungono colori,
+  // squadre unite e costruttori, e si salva UNA volta sola: salvare prima la versione grezza
+  // cambierebbe il file (e farebbe un commit) anche quando alla fine non cambia niente.
+  let fresh = null;
   if (recentRace || periodic || !(await readJSON(standingsPath))) {
     try {
-      const st = await def.standings({ year, fetchJSON });
-      if (await writeIfChanged(standingsPath, { series: id, season: String(year), ...st })) log('mondiale aggiornato');
+      fresh = { series: id, season: String(year), ...(await def.standings({ year, fetchJSON })) };
+      standingsAt = new Date(now).toISOString();
     } catch (err) {
       log('classifica mondiale non disponibile:', err.message);
     }
   }
 
-  const saved = (teamOf || def.constructors) && (await readJSON(standingsPath));
+  const saved = fresh || (await readJSON(standingsPath));
   if (saved) {
     const { updatedAt, ...rest } = saved;
     if (teamOf) {
@@ -287,24 +303,60 @@ async function updateSeries(id, def) {
       const rows = def.constructors(raceRows);
       if (rows.length) rest.tables = [...rest.tables.filter(tb => tb.id !== 'constructors'), { id: 'constructors', label: 'Costruttori', rows }];
     }
-    if (await writeIfChanged(standingsPath, rest)) log('mondiale aggiornato (colori e costruttori)');
+    if (await writeIfChanged(standingsPath, rest)) log('mondiale aggiornato');
   }
+
+  // Weekend in corso o vicino (da un giorno e mezzo prima a un giorno dopo): il robot salva lo stato più spesso
+  const active = calendar.weekends.some(w => w.sessions.some(s =>
+    now > new Date(s.start).getTime() - 36 * 3600e3 && now < new Date(s.end).getTime() + 24 * 3600e3));
+  return { active, standingsAt };
+}
+
+/* ---------------- Stato del robot (data/status.json) ---------------- */
+
+// Lo stato si salva quando cambia qualcosa (un campionato va in errore o torna a posto),
+// quando cambiano i dati (il commit c'è comunque), e altrimenti ogni ora nei weekend di gara
+// e ogni 12 ore nel resto del tempo: così niente commit inutili, ma l'app sa sempre
+// se il robot gira. I commit periodici tengono anche "vivo" il repository, e GitHub non
+// sospende il workflow dopo 60 giorni senza attività.
+const HEARTBEAT_ACTIVE_MS = 3600e3;
+const HEARTBEAT_IDLE_MS = 12 * 3600e3;
+
+async function writeStatus(prev, next) {
+  const path = join(DATA, 'status.json');
+  // Confronto senza gli orari: conta solo se qualcosa è andato in errore o è tornato a posto
+  const shape = s => JSON.stringify(Object.entries(s.series || {}).map(([id, x]) => [id, x.error || null]).sort());
+  const age = prev.run ? Date.now() - new Date(prev.run).getTime() : Infinity;
+  const due = age >= (next.active ? HEARTBEAT_ACTIVE_MS : HEARTBEAT_IDLE_MS) - 5 * 60e3;   // 5 minuti di tolleranza
+  if (!wroteData && !due && shape(prev) === shape(next)) return false;
+  await writeFile(path, JSON.stringify(next, null, 1) + '\n');
+  await writeFile(path.replace(/\.json$/, '.js'), `Paddock.receiveData("status", ${JSON.stringify(next)});\n`);
+  return true;
 }
 
 /* ---------------- Avvio ---------------- */
 
 let failures = 0;
 const ids = Object.keys(SOURCES).filter(id => !ONLY || ONLY.includes(id));
+const prevStatus = (await readJSON(join(DATA, 'status.json'))) || {};
+const runAt = new Date().toISOString();
+const status = { run: runAt, active: false, series: { ...(prevStatus.series || {}) } };
 
 for (const id of ids) {
+  const before = status.series[id] || {};
   try {
-    await updateSeries(id, SOURCES[id]);
+    const { active, standingsAt } = await updateSeries(id, SOURCES[id], before);
+    status.active ||= active;
+    status.series[id] = { ok: runAt, error: null, failingSince: null, standingsAt };
   } catch (err) {
     failures++;
     console.error(`[${id}] ERRORE:`, err.message);
+    // ok resta l'ultima volta che ha funzionato
+    status.series[id] = { ...before, error: String(err.message).slice(0, 200), failingSince: before.failingSince || runAt };
   }
 }
 
+if (await writeStatus(prevStatus, status)) console.log('stato del robot salvato');
 console.log(`Fatto: ${requests} richieste, ${failures} campionati con errori.`);
 // Esce con errore solo se non è riuscito niente, così GitHub ti avvisa per email
 process.exit(failures === ids.length ? 1 : 0);

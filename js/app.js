@@ -10,7 +10,7 @@
    ========================================================== */
 
 (function () {
-  const { DAY } = Paddock.config;
+  const { MIN, H, DAY } = Paddock.config;
   const U = Paddock.utils;
   const V = Paddock.ui.views;
   const store = Paddock.cache.store;
@@ -54,6 +54,8 @@
     sessionIdx: null,       // sessione aperta (null = nessuna scelta esplicita)
     standingsTab: {},       // tabella mondiale scelta per campionato (telefono)
     data: {},               // calendari caricati, per campionato
+    status: null,           // stato del robot (data/status.json), null se non c'è
+    statusAt: 0,            // quando è stato letto
     standings: {},          // classifiche mondiali caricate, per campionato
   };
 
@@ -149,6 +151,49 @@
     if (!weekends.length) throw new Error('Calendario vuoto');
     const index = pickWeekend(weekends);
     state.data[id] = { season, weekends, index, currentIndex: index, updatedAt, fetchedAt, next: next || null };
+  }
+
+  /** Stato del robot: si rilegge al massimo ogni 5 minuti. Se manca (sito vecchio, offline) pazienza */
+  async function ensureStatus(force = false) {
+    if (!force && Date.now() - state.statusAt < 5 * MIN) return;
+    try { state.status = await Paddock.api.paddockData.status(5 * MIN); } catch (e) { /* niente avvisi */ }
+    state.statusAt = Date.now();
+  }
+
+  /* ---------------- Salute dei dati del robot ---------------- */
+
+  const ROBOT_SERIES = ['motogp', 'moto2', 'moto3', 'sbk'];
+
+  /** Weekend in corso o vicino per un campionato (da un giorno e mezzo prima a un giorno dopo) */
+  function busy(id, now = Date.now()) {
+    return !!state.data[id]?.weekends.some(w => w.sessions.some(s =>
+      now > s.start.getTime() - 36 * H && now < s.end.getTime() + DAY));
+  }
+
+  /**
+   * Avvisi da mostrare per alcuni campionati: uno per ogni campionato in errore da più di un'ora,
+   * e uno solo se il robot non gira da troppo (3 ore durante un weekend di gara, 30 ore altrimenti:
+   * il robot salva il suo stato ogni ora nei weekend e ogni 12 ore nel resto del tempo).
+   */
+  function healthNotices(ids) {
+    const st = state.status;
+    if (!st?.series) return [];
+    const now = Date.now();
+    const out = [];
+    const robot = ids.filter(id => ROBOT_SERIES.includes(id) && st.series[id]);
+    const failing = robot.filter(id => st.series[id].error && now - new Date(st.series[id].failingSince) > H);
+    failing.forEach(id => {
+      const ok = st.series[id].ok ? ` ${U.fmtWhen(new Date(st.series[id].ok)).replace(/^alle/, 'dalle').replace(/^il/, 'dal')}` : '';
+      out.push(`I dati ${Paddock.series[id].fullName} sono fermi${ok}: il sito ufficiale non risponde o ha cambiato formato.`);
+    });
+    const age = now - new Date(st.run).getTime();
+    const late = robot.filter(id => !failing.includes(id) && age > (busy(id, now) ? 3 * H : 30 * H));
+    if (late.length) {
+      const names = late.map(id => Paddock.series[id].name);
+      const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' e ' + names.at(-1) : names[0];
+      out.push(`Il robot dei dati non gira da ${U.ago(age)}: orari e classifiche ${list} potrebbero non essere aggiornati.`);
+    }
+    return out;
   }
 
   async function ensureStandings(force) {
@@ -274,7 +319,7 @@
 
     items.sort((a, b) => a.session.start - b.session.start);
     later.sort((a, b) => a.at - b.at);
-    $app.innerHTML = V.upcoming({ live, items, later, failed });
+    $app.innerHTML = V.upcoming({ live, items, later, failed, notices: healthNotices(upcomingSeries()) });
   }
 
   /** Riga di "Più avanti" per un campionato a stagione finita */
@@ -329,8 +374,12 @@
       selected: detailIdx,
       isCurrent: d.index === d.currentIndex,
       seasonEnd: d.index === d.currentIndex ? seasonEndInfo(d) : null,
+      notices: healthNotices([seriesId()]),
       source: series().source,
-      fetchedAt: d.fetchedAt,
+      // MotoGP e SBK: l'ultima volta che il robot ha controllato i siti ufficiali; F1: quando l'app ha scaricato i dati
+      ...(state.status?.series?.[seriesId()]?.ok
+        ? { fetchedAt: new Date(state.status.series[seriesId()].ok), fetchedVerb: 'controllati dal robot' }
+        : { fetchedAt: d.fetchedAt, fetchedVerb: 'scaricati' }),
     });
 
     if (!isWide()) {
@@ -403,6 +452,7 @@
       source: st.source,
       updatedAt: st.updatedAt,
       active,
+      notices: healthNotices([id]),
     });
   }
 
@@ -421,7 +471,10 @@
         announce('Caricamento');
       }
       // Ognuno per conto suo: se un campionato non risponde, gli altri si vedono lo stesso
-      await Promise.all(upcomingSeries().map(id => ensureCalendar(id, force).catch(err => console.error(err))));
+      await Promise.all([
+        ensureStatus(force),
+        ...upcomingSeries().map(id => ensureCalendar(id, force).catch(err => console.error(err))),
+      ]);
       if (token === showToken && state.view === 'upcoming') render();
       return;
     }
@@ -432,7 +485,7 @@
       announce('Caricamento');
     }
     try {
-      await ensureCalendar(seriesId(), force);
+      await Promise.all([ensureCalendar(seriesId(), force), ensureStatus(force)]);
       if (state.view === 'standings') await ensureStandings(force);
       // A stagione finita Gare mostra il campione: serve la classifica (se non arriva, pazienza)
       else if (seasonOver(current())) await ensureStandings(force).catch(err => console.warn(err));

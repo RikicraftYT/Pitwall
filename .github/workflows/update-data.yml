@@ -8,7 +8,8 @@ name: Aggiorna dati
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    # Minuti "dispari": all'inizio dell'ora GitHub è più carico e salta più esecuzioni programmate
+    - cron: '4,19,34,49 * * * *'
   workflow_dispatch:
   push:
     branches: [main]

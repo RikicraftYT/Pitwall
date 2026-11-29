@@ -57,6 +57,11 @@
       return load(`${seriesId}/standings`, ttl);
     },
 
+    /** data/status.json: quando ha girato il robot e se ogni campionato è a posto */
+    async status(ttl) {
+      return load('status', ttl);
+    },
+
     /** data/<campionato>/<weekend>.json, oppure null se non esiste ancora */
     async weekend(seriesId, weekendId, ttl) {
       try {

@@ -92,6 +92,20 @@
       return `${this.fmtDayMonth(a)} – ${this.fmtDayMonth(b)}`;
     },
 
+    /** "alle 10:09" se è oggi, altrimenti "il 28 novembre alle 20:56" */
+    fmtWhen(d) {
+      return d.toDateString() === new Date().toDateString()
+        ? `alle ${this.fmtTime(d)}`
+        : `il ${this.fmtDayMonth(d)} alle ${this.fmtTime(d)}`;
+    },
+
+    /** Durata passata: "40 minuti", "5 ore", "3 giorni" */
+    ago(ms) {
+      if (ms < H) return `${Math.max(1, Math.round(ms / MIN))} minuti`;
+      if (ms < 2 * DAY) { const h = Math.round(ms / H); return h === 1 ? 'un\'ora' : `${h} ore`; }
+      return `${Math.round(ms / DAY)} giorni`;
+    },
+
     /** Millisecondi -> "tra 2g 4h", "tra 3h 10m", "tra 12m" */
     until(ms) {
       ms = Math.max(0, ms);

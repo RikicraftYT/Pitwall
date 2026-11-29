@@ -32,6 +32,7 @@ const SHELL = [
   'js/api/jolpica.js',
   'js/api/openf1.js',
   'js/api/paddock-data.js',
+  'js/api/weather.js',
   'js/series/registry.js',
   'js/series/f1.js',
   'js/series/robot-series.js',

@@ -180,6 +180,37 @@
     } catch (e) { /* file non ancora creato */ }
   }
 
+  /* ---------------- Meteo (Open-Meteo) ---------------- */
+
+  /**
+   * Previsioni per un weekend vicino (entro 7 giorni, non ancora finito), sul circuito.
+   * Le schermate hanno già i segnaposto: qui si riempiono quando le previsioni arrivano,
+   * senza ridisegnare la pagina. Se qualcosa manca (circuito senza coordinate, rete), niente meteo.
+   */
+  async function fillWeather(w) {
+    const now = Date.now();
+    const start = U.weekendStart(w)?.getTime(), end = U.weekendEnd(w)?.getTime();
+    if (!start || start - now > 7 * DAY || end < now || !w.sessions.length) return;
+    await ensureCircuits();
+    const c = circuitOf(w);
+    if (!c || !Number.isFinite(c.lat)) return;
+    let fc;
+    try { fc = await Paddock.api.weather.forecast(c.lat, c.lng); } catch (e) { return; }
+
+    // Giorni del weekend (data locale del circuito) che hanno ancora sessioni da correre
+    const dates = [...new Set(w.sessions.filter(s => s.end.getTime() > now).map(s => fc.localDay(s.start.getTime())))];
+    const days = dates.map(date => ({ date, w: fc.days.get(date) })).filter(d => d.w);
+    const $days = document.querySelector('[data-weather-days]');
+    if ($days && days.length) { $days.innerHTML = V.weatherDays(days); $days.hidden = false; }
+
+    document.querySelectorAll('[data-wx]').forEach(el => {
+      const h = fc.at(Number(el.dataset.wx));
+      if (h) el.innerHTML = V.weatherAt(h);
+    });
+  }
+  // Sul computer la pagina viene scritta subito dopo: si aspetta un attimo
+  const fillWeatherLater = w => setTimeout(() => fillWeather(w), 0);
+
   /** Il circuito di un weekend, dal nome scritto nel calendario */
   const circuitOf = w => state.circuits?.get(normName(w.circuit)) || null;
 
@@ -426,12 +457,14 @@
 
     if (!isWide()) {
       $app.innerHTML = `<div class="pane-weekend">${weekendHtml}</div>`;
+      fillWeather(w);
       return;
     }
 
     const detail = detailIdx === null
       ? V.message('Nessuna sessione', 'Il filtro nasconde tutte le sessioni.')
       : V.sessionShell(w, w.sessions[detailIdx], series());
+    fillWeatherLater(w);
     $app.innerHTML = `
       <div class="layout">
         <div class="pane-weekend">${weekendHtml}</div>

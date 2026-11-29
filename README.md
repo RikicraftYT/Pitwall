@@ -12,6 +12,10 @@ Pensata per l'iPhone (si installa nella schermata Home), funziona anche su compu
 - **Mondiale**: piloti, costruttori e (per MotoGP, Moto2, Moto3) squadre, con il distacco dal primo. Il Mondiale costruttori MotoGP è calcolato dal robot come da regolamento: in ogni gara e sprint ogni casa prende i punti del suo pilota meglio piazzato.
 - **Filtro sessioni**: mostra solo prove libere, qualifiche, sprint e/o gare.
 - **Fine stagione**: in Gare il campione e quando riparte la stagione successiva; in Prossimi la data di ripartenza di ogni campionato. La stagione nuova prende il posto della vecchia 14 giorni prima del primo weekend.
+- **Circuiti**: sagoma, dati tecnici e descrizione da Wikipedia, toccando il nome del circuito.
+- **Meteo**: nei weekend entro 7 giorni, previsioni per giorno e all'ora di ogni sessione (Open-Meteo).
+- **Classifiche di sessione**: distacco dal primo o da chi precede, giro più veloce, ritirati; in F1 anche posizioni guadagnate e tempi Q1–Q3.
+- **Mondiale**: andamento dei primi quattro, chi è ancora in corsa per il titolo, campione già matematico in oro, vittorie e podi, scheda di ogni pilota.
 - **Offline**: installata sulla schermata Home si apre anche senza rete, con gli ultimi dati scaricati.
 - **Tema** chiaro, scuro o automatico.
 - **Accessibile**: buoni contrasti, testo che segue le impostazioni del telefono, supporto a VoiceOver.

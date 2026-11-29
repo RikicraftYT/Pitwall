@@ -50,6 +50,19 @@
   const trackSvg = o =>
     `<svg class="track" viewBox="${esc(o.viewBox)}" aria-hidden="true"><path d="${esc(o.d)}"/></svg>`;
 
+  /** Icone meteo semplici, nel colore del testo (decorative: accanto c'è sempre la descrizione) */
+  const WX = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    partly: '<path d="M8 3v1M3.5 5.5l.7.7M2 10h1M12.5 5.5l-.7.7"/><path d="M5.3 11.5A3.5 3.5 0 1 1 11 7.6"/><path d="M8 20h9a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+    cloud: '<path d="M7 19h10a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.5 1.8A3.6 3.6 0 0 0 7 19z"/>',
+    fog: '<path d="M4 9h16M3 13h18M5 17h14"/>',
+    rain: '<path d="M7 15h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
+    snow: '<path d="M7 15h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M8 19h.01M12 21h.01M16 19h.01"/>',
+    storm: '<path d="M7 15h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M12 15l-2 4h4l-2 4"/>',
+  };
+  const wxIcon = kind => `<svg class="wx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WX[kind] || WX.cloud}</svg>`;
+  const deg = t => `${Math.round(t)}°`;
+
   /** "4554" metri -> "4,55 km" */
   const km = m => (m / 1000).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' km';
   const meters = m => Number(m).toLocaleString(locale) + ' m';
@@ -227,7 +240,7 @@
             ${isNext ? `data-aria-until="${s.start.getTime()}" data-aria-tpl="${esc(label)}"` : ''}
             aria-label="${esc(label.replace('{t}', badge))}">
             <span class="time" aria-hidden="true">${s.tbc ? 'da def.' : U.fmtTime(s.start)}</span>
-            <span class="name" aria-hidden="true">${esc(s.label)}</span>
+            <span class="name" aria-hidden="true">${esc(s.label)}${st !== 'done' ? `<small class="wx" data-wx="${s.start.getTime()}"></small>` : ''}</span>
             ${badge ? `<span class="badge" aria-hidden="true"${until}>${esc(badge)}</span>` : ''}
             ${st === 'done' ? '<span class="done-mark" aria-hidden="true">Risultati</span>' : ''}
             <span class="chev" aria-hidden="true">›</span>
@@ -289,6 +302,7 @@
           ${o.circuit?.outline ? `<button type="button" class="hero-track" data-open-circuit aria-hidden="true" tabindex="-1">${trackSvg(o.circuit.outline)}</button>` : ''}
         </section>
         ${winners}
+        <div class="wx-days" data-weather-days hidden></div>
         ${nextUp}
         ${list}
         ${note}
@@ -466,6 +480,30 @@
           <ol class="rider-rounds" reversed>${list}</ol>
           <p class="circuit-sources">Ultimo round in alto. A destra i punti in classifica dopo il round.</p>
         </div>`;
+    },
+
+    /* ---------------- Meteo ---------------- */
+
+    /** Giorni del weekend: icona, massima/minima, probabilità di pioggia */
+    weatherDays(days) {
+      const name = d => new Date(d + 'T12:00:00Z').toLocaleDateString(Paddock.config.locale, { weekday: 'short', timeZone: 'UTC' });
+      return `
+        <p class="wx-head"><span>Meteo previsto</span><span class="wx-src">Open-Meteo</span></p>
+        <ul class="wx-list">${days.map(({ date, w }) => {
+          const info = U.weather(w.code);
+          return `<li aria-label="${esc(`${name(date)}: ${info.label}, massima ${deg(w.max)}, minima ${deg(w.min)}, pioggia ${w.rain ?? 0}%`)}">
+            <span class="wx-day" aria-hidden="true">${esc(name(date))}</span>
+            ${wxIcon(info.kind)}
+            <span class="wx-temp" aria-hidden="true"><b>${deg(w.max)}</b> ${deg(w.min)}</span>
+            <span class="wx-rain${w.rain >= 50 ? ' wet' : ''}" aria-hidden="true">${w.rain ?? 0}%</span>
+          </li>`;
+        }).join('')}</ul>`;
+    },
+
+    /** Meteo all'ora di una sessione: "☁ 18° · pioggia 30%" */
+    weatherAt(h) {
+      const info = U.weather(h.code);
+      return `${wxIcon(info.kind)}<span>${deg(h.temp)}${h.rain >= 20 ? ` · pioggia ${h.rain}%` : ''}</span><span class="sr-only">, meteo previsto: ${esc(info.label)}, ${deg(h.temp)}, pioggia ${h.rain}%</span>`;
     },
 
     /* ---------------- Scheda del circuito ---------------- */

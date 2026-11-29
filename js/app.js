@@ -173,10 +173,63 @@
   /* ---------------- Disegno ---------------- */
   function render() {
     renderChrome();
-    if (state.view === 'upcoming') return renderUpcoming();
-    if (state.view === 'standings') return renderStandings();
-    return renderRaces();
+    if (state.view === 'upcoming') renderUpcoming();
+    else if (state.view === 'standings') renderStandings();
+    else renderRaces();
+    nextChange = computeNextChange();
   }
+
+  /* ---------------- Orologio: conti alla rovescia e cambi di stato ---------------- */
+
+  /**
+   * Il prossimo momento in cui la schermata cambia davvero: una sessione che inizia
+   * (diventa "in corso") o finisce (compaiono i risultati), oppure la mezzanotte
+   * ("Domani" diventa "Oggi"). Fino ad allora basta aggiornare i numeri dei conti alla rovescia.
+   */
+  let nextChange = Infinity;
+  function computeNextChange() {
+    const now = Date.now();
+    let sessions = [];
+    if (state.view === 'upcoming') {
+      upcomingSeries().forEach(id => state.data[id]?.weekends.forEach(w => sessions.push(...w.sessions)));
+    } else if (state.view === 'races' && current()) {
+      sessions = current().weekends[current().index]?.sessions || [];
+    } else {
+      return Infinity;
+    }
+    let next = Infinity;
+    sessions.forEach(x => {
+      for (const t of [x.start.getTime(), x.end.getTime()]) if (t > now && t < next) next = t;
+    });
+    if (state.view === 'upcoming') {
+      const midnight = new Date(now); midnight.setHours(24, 0, 0, 0);
+      next = Math.min(next, midnight.getTime());
+    }
+    return next;
+  }
+
+  /** Ridisegna mantenendo il focus sulla stessa riga (sessione o elemento di "Prossimi") */
+  function rerenderKeepingFocus() {
+    const el = document.activeElement;
+    const sel = el?.dataset?.session != null ? `[data-session="${el.dataset.session}"]`
+      : el?.dataset?.up ? `[data-up="${el.dataset.up}"]` : null;
+    render();
+    if (sel) focusEl(sel);
+  }
+
+  function tick() {
+    if (document.visibilityState !== 'visible') return;
+    if (Date.now() >= nextChange) { rerenderKeepingFocus(); return; }
+    const now = Date.now();
+    document.querySelectorAll('[data-until]').forEach(el => {
+      const txt = U.until(Number(el.dataset.until) - now);
+      if (el.textContent !== txt) el.textContent = txt;
+    });
+    document.querySelectorAll('[data-aria-until]').forEach(el => {
+      el.setAttribute('aria-label', el.dataset.ariaTpl.replace('{t}', U.until(Number(el.dataset.ariaUntil) - now)));
+    });
+  }
+  setInterval(tick, 15e3);
 
   /** Inizio di oggi e fine della domenica di questa settimana (ora locale) */
   function thisWeek(now = new Date()) {
@@ -266,6 +319,9 @@
 
     if (status === 'next') {
       $res.innerHTML = V.message('Non ancora disputata', `Inizia ${U.until(session.start - now)}.`);
+      // il testo "tra ..." segue l'orologio (tick)
+      const p = $res.querySelector('.msg p');
+      if (p) p.innerHTML = `Inizia <span data-until="${session.start.getTime()}">${U.esc(U.until(session.start - now))}</span>.`;
       return;
     }
 
@@ -312,7 +368,12 @@
   }
 
   /** Carica ciò che serve alla sezione aperta e disegna */
+  // Ogni show() ha un numero: se nel frattempo ne è partito un altro (hai cambiato
+  // sezione o campionato), la risposta arrivata in ritardo non ridisegna niente
+  let showToken = 0;
+
   async function show(force = false) {
+    const token = ++showToken;
     renderChrome();
 
     if (state.view === 'upcoming') {
@@ -322,7 +383,7 @@
       }
       // Ognuno per conto suo: se un campionato non risponde, gli altri si vedono lo stesso
       await Promise.all(upcomingSeries().map(id => ensureCalendar(id, force).catch(err => console.error(err))));
-      if (state.view === 'upcoming') render();
+      if (token === showToken && state.view === 'upcoming') render();
       return;
     }
 
@@ -334,9 +395,10 @@
     try {
       await ensureCalendar(seriesId(), force);
       if (state.view === 'standings') await ensureStandings(force);
-      render();
+      if (token === showToken) render();
     } catch (err) {
       console.error(err);
+      if (token !== showToken) return;
       const what = state.view === 'standings' ? 'la classifica mondiale' : 'il calendario';
       // Aperta con doppio clic ma la cartella data/ (creata dal robot su GitHub) non c'è
       const hint = err.localDataMissing
@@ -486,7 +548,7 @@
 
   // Riaprendo l'app dopo un po', aggiorna i conti alla rovescia
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && state.view !== 'standings' && (current() || state.view === 'upcoming')) render();
+    if (document.visibilityState === 'visible' && state.view !== 'standings' && (current() || state.view === 'upcoming')) rerenderKeepingFocus();
   });
 
   /* ---------------- Calendario della stagione ---------------- */

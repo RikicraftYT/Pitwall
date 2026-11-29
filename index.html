@@ -78,7 +78,7 @@
       <summary>Privacy e cookie</summary>
       <ul>
         <li><b>Nessun cookie, nessun account, nessuna statistica.</b> L'app non usa strumenti di tracciamento né pubblicità.</li>
-        <li>Le preferenze (campionato, filtro, tema) e una copia dei dati scaricati sono salvate solo nella memoria del tuo browser (localStorage). Non vengono inviate a nessuno e puoi cancellarle dalle impostazioni del browser.</li>
+        <li>Le preferenze (campionato, filtro, tema), una copia dei dati scaricati e i file dell'app (per aprirla anche senza rete) sono salvati solo nella memoria del tuo browser. Non vengono inviate a nessuno e puoi cancellarle dalle impostazioni del browser.</li>
         <li>Il sito è ospitato da GitHub Pages; per la Formula 1 il browser si collega anche a <code>api.jolpi.ca</code> e <code>api.openf1.org</code>. Come ogni sito web, questi servizi ricevono l'indirizzo IP del tuo dispositivo e lo trattano secondo le proprie informative (ad esempio la <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">privacy di GitHub</a>).</li>
       </ul>
     </details>
@@ -87,18 +87,18 @@
       <summary>Note legali e licenze</summary>
       <ul>
         <li>Pitwall non ha legami con Formula One Group, FIA, Dorna Sports, MotoGP o WorldSBK. Nomi, loghi e marchi citati appartengono ai rispettivi proprietari e sono usati solo per identificare i campionati.</li>
-        <li><b>Dati</b>: Jolpica, OpenF1, MotoGP.com e WorldSBK.com. Restano di proprietà dei rispettivi titolari e sono mostrati a scopo personale e non commerciale. Se sei titolare di questi dati e vuoi che vengano rimossi, <a href="https://github.com/RikicraftYT/Paddock/issues" target="_blank" rel="noopener">apri una segnalazione</a>.</li>
+        <li><b>Dati</b>: Jolpica, OpenF1, MotoGP.com e WorldSBK.com. Restano di proprietà dei rispettivi titolari e sono mostrati a scopo personale e non commerciale. Se sei titolare di questi dati e vuoi che vengano rimossi, <a href="https://github.com/RikicraftYT/Pitwall/issues" target="_blank" rel="noopener">apri una segnalazione</a>.</li>
         <li><b>Codice</b>: licenza MIT. <b>Bandiere</b>: flag-icons, licenza MIT. <b>Font</b>: Inter, licenza SIL Open Font License 1.1. L'app è fornita "così com'è", senza garanzie.</li>
       </ul>
     </details>
     </div>
 
     <p class="footer-links">
-      <a href="https://github.com/RikicraftYT/Paddock" target="_blank" rel="noopener">Codice su GitHub</a>
+      <a href="https://github.com/RikicraftYT/Pitwall" target="_blank" rel="noopener">Codice su GitHub</a>
       <span aria-hidden="true">·</span>
-      <a href="https://github.com/RikicraftYT/Paddock/blob/main/LICENSE" target="_blank" rel="noopener">Licenza</a>
+      <a href="https://github.com/RikicraftYT/Pitwall/blob/main/LICENSE" target="_blank" rel="noopener">Licenza</a>
       <span aria-hidden="true">·</span>
-      <a href="https://github.com/RikicraftYT/Paddock/issues" target="_blank" rel="noopener">Segnala un problema</a>
+      <a href="https://github.com/RikicraftYT/Pitwall/issues" target="_blank" rel="noopener">Segnala un problema</a>
     </p>
   </footer>
 
@@ -172,5 +172,12 @@
 
   <script src="js/ui/views.js"></script>
   <script src="js/app.js"></script>
+
+  <!-- Funziona anche offline (sw.js). Non con il doppio clic: i service worker vogliono un sito vero -->
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('Service worker non attivo', e); });
+    }
+  </script>
 </body>
 </html>

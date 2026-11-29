@@ -178,15 +178,19 @@
 
         const cls = ['sess', st, s.kind === 'race' ? 'is-race' : '', isNext ? 'is-next' : ''].join(' ');
         const when = s.tbc ? 'orario da definire' : `${U.fmtLong(s.start)}, ore ${U.fmtTime(s.start)}`;
-        const state = st === 'done' ? 'conclusa, apri la classifica' : st === 'live' ? 'in corso' : isNext ? `prossima sessione, ${badge}` : 'in programma';
+        const state = st === 'done' ? 'conclusa, apri la classifica' : st === 'live' ? 'in corso' : isNext ? 'prossima sessione, {t}' : 'in programma';
+        const label = `${s.label}, ${when}, ${state}`;
+        // Il conto alla rovescia si aggiorna da solo (js/app.js, tick): {t} è il segnaposto nell'etichetta per VoiceOver
+        const until = isNext ? ` data-until="${s.start.getTime()}"` : '';
 
         return `<li>
           <button type="button" class="${cls}" data-session="${i}"
             ${o.selected === i ? 'aria-current="true"' : ''}
-            aria-label="${esc(`${s.label}, ${when}, ${state}`)}">
+            ${isNext ? `data-aria-until="${s.start.getTime()}" data-aria-tpl="${esc(label)}"` : ''}
+            aria-label="${esc(label.replace('{t}', badge))}">
             <span class="time" aria-hidden="true">${s.tbc ? 'da def.' : U.fmtTime(s.start)}</span>
             <span class="name" aria-hidden="true">${esc(s.label)}</span>
-            ${badge ? `<span class="badge" aria-hidden="true">${esc(badge)}</span>` : ''}
+            ${badge ? `<span class="badge" aria-hidden="true"${until}>${esc(badge)}</span>` : ''}
             ${st === 'done' ? '<span class="done-mark" aria-hidden="true">Risultati</span>' : ''}
             <span class="chev" aria-hidden="true">›</span>
           </button>
@@ -214,7 +218,7 @@
       const nextUp = f ? `
         <div class="next-up${liveIdx !== -1 ? ' is-live' : ''}">
           <span class="next-label">${liveIdx !== -1 ? 'In corso ora' : 'Prossima sessione'}</span>
-          <span class="next-main"><b>${esc(f.label)}</b>${liveIdx === -1 ? `<span class="count">${esc(U.until(f.start - now))}</span>` : ''}</span>
+          <span class="next-main"><b>${esc(f.label)}</b>${liveIdx === -1 ? `<span class="count" data-until="${f.start.getTime()}">${esc(U.until(f.start - now))}</span>` : ''}</span>
           <span class="next-when">${esc(U.fmtLong(f.start))}${f.tbc ? '' : ' · ore ' + U.fmtTime(f.start)}</span>
         </div>` : '';
 

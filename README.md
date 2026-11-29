@@ -30,6 +30,7 @@ Nessuna dipendenza, nessun build: HTML, CSS e JavaScript semplici.
 
 ```
 index.html            Pagina unica
+sw.js                 Service worker: apre l'app anche offline
 css/style.css         Grafica
 js/core/              Configurazione, utilità, cache
 js/api/               Client dei servizi dati
@@ -54,6 +55,7 @@ node scripts/update-data.mjs
 
 - Il robot fa un commit solo quando i dati cambiano. Prima di fare push delle tue modifiche, esegui `git pull --rebase`.
 - GitHub sospende i workflow programmati dopo 60 giorni senza attività (succede nella pausa invernale): per riattivarlo vai su **Actions → Aggiorna dati → Enable workflow**.
+- Il service worker (`sw.js`) prende sempre dalla rete i file dell'app, se risponde: le modifiche arrivano subito. Se aggiungi un file JavaScript o CSS, aggiungilo anche all'elenco `SHELL` in `sw.js`.
 - I servizi di MotoGP e WorldSBK non sono API pubbliche documentate e possono cambiare senza preavviso: in quel caso va aggiornato solo `scripts/sources/`.
 
 ## Licenza e dati
@@ -65,4 +67,4 @@ Il font [Inter](https://github.com/rsms/inter) in `assets/fonts/` è distribuito
 La licenza **non copre i dati** in `data/` né quelli mostrati dall'app: appartengono ai rispettivi proprietari
 (Formula One Group, Dorna Sports, WorldSBK) e alle fonti indicate sopra. Sono usati solo a scopo personale e non commerciale.
 Nomi, loghi e marchi citati appartengono ai rispettivi titolari.
-Se sei titolare di questi dati e vuoi che vengano rimossi, apri una [issue](https://github.com/RikicraftYT/Paddock/issues).
+Se sei titolare di questi dati e vuoi che vengano rimossi, apri una [issue](https://github.com/RikicraftYT/Pitwall/issues).

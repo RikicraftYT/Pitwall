@@ -75,6 +75,7 @@
 
     /** Millisecondi -> "tra 2g 4h", "tra 3h 10m", "tra 12m" */
     until(ms) {
+      ms = Math.max(0, ms);
       const d = Math.floor(ms / DAY), h = Math.floor((ms % DAY) / H), m = Math.floor((ms % H) / MIN);
       if (d > 0) return `tra ${d}g ${h}h`;
       if (h > 0) return `tra ${h}h ${m}m`;

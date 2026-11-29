@@ -65,7 +65,7 @@
       const settled = Date.now() - session.end.getTime() > DAY;
       const file = await data.weekend(info.id, weekend.id, settled ? 10 * MIN : 2 * MIN);
       const entry = file?.sessions?.[session.id];
-      return { rows: entry?.rows || [], source: entry?.source || null };
+      return { rows: entry?.rows || [], source: entry?.source || null, fastestLap: entry?.fastestLap || null, lapRecord: entry?.lapRecord || null };
     }
 
     async function getStandings() {

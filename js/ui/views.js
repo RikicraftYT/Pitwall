@@ -402,27 +402,71 @@
     },
 
     /** Classifica di una sessione; `advance` = quanti passano al turno dopo (Q1 → Q2) */
-    results(rows, source, caption, advance = 0) {
-      const body = rows.map(r => {
+    /**
+     * Classifica di una sessione.
+     * @param o.rows      [{ pos, name, team, color, value, out, gapMs?, lapsBehind?, laps?, grid?, fastest?, q? }]
+     * @param o.advance   quanti passano al turno dopo (Q1 -> Q2), per evidenziarli
+     * @param o.gapMode   'first' (distacco dal primo) o 'prev' (da chi precede)
+     * @param o.fastestLap, o.lapRecord  { name, time, lap?, year? }
+     */
+    results(o) {
+      const { rows, source, caption, advance = 0, gapMode = 'first', fastestLap, lapRecord } = o;
+      // Il selettore del distacco serve solo se ci sono distacchi numerici
+      const hasGaps = rows.filter(r => r.gapMs != null).length > 2;
+      const mode = hasGaps ? gapMode : 'first';
+
+      const body = rows.map((r, i) => {
         const pos = Number(r.pos);
         const cls = advance ? (pos <= advance ? 'through' : '') : (pos <= 3 ? 'podium' : '');
+
+        // Distacco da chi precede: differenza tra i distacchi dal primo (stesso giro)
+        let value = r.value;
+        const prev = rows[i - 1];
+        if (mode === 'prev' && i > 0 && !r.out && r.gapMs != null && !r.lapsBehind && prev?.gapMs != null && !prev.lapsBehind && r.gapMs >= prev.gapMs) {
+          value = '+' + ((r.gapMs - prev.gapMs) / 1000).toFixed(3);
+        }
+
+        // Posizioni guadagnate o perse rispetto alla griglia (solo dove c'è la griglia ufficiale)
+        let delta = '';
+        if (r.grid && pos > 0 && !r.out) {
+          const d = r.grid - pos;
+          delta = d > 0 ? `<small class="delta up" aria-hidden="true">▲${d}</small><span class="sr-only">, ${d} ${d === 1 ? 'posizione guadagnata' : 'posizioni guadagnate'}</span>`
+            : d < 0 ? `<small class="delta down" aria-hidden="true">▼${-d}</small><span class="sr-only">, ${-d} ${d === -1 ? 'posizione persa' : 'posizioni perse'}</span>`
+            : '';
+        }
+
+        const fast = r.fastest ? `<span class="tag-fast">Giro veloce</span>` : '';
+        // Sotto la squadra: i turni precedenti delle qualifiche. Sotto il tempo: i giri fatti dai ritirati
+        const qs = r.q?.length > 1 ? r.q.slice(0, -1).map((t, k) => `<span>Q${k + 1} ${esc(t)}</span>`).join(' ') : '';
+        const sub = r.out && r.laps ? `dopo ${r.laps} ${r.laps === 1 ? 'giro' : 'giri'}` : '';
+
         return `
         <tr${cls ? ` class="${cls}"` : ''}>
-          <td class="pos">${esc(r.pos)}${cls === 'through' ? '<span class="sr-only">, passa in Q2</span>' : ''}</td>
-          <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}><b>${esc(r.name)}</b><small>${esc(U.shortTeam(r.team))}</small></td>
-          <td class="val${r.out ? ' out' : ''}">${esc(r.value)}</td>
+          <td class="pos">${esc(r.pos)}${cls === 'through' ? '<span class="sr-only">, passa in Q2</span>' : ''}${delta}</td>
+          <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}><b>${esc(r.name)}</b>${fast}<small>${esc(U.shortTeam(r.team))}</small>${qs ? `<small class="q-times">${qs}</small>` : ''}</td>
+          <td class="val${r.out ? ' out' : ''}">${esc(value)}${sub ? `<small class="val-sub">${sub}</small>` : ''}</td>
         </tr>`;
       }).join('');
+
       const note = advance ? `<p class="board-note"><span class="through-key" aria-hidden="true"></span>I primi ${advance} passano in Q2</p>` : '';
+      const toggle = hasGaps ? `
+        <div class="seg seg-sub gap-mode" role="group" aria-label="Distacco">
+          ${this.seg([{ id: 'first', label: 'Dal primo' }, { id: 'prev', label: 'Da chi precede' }], mode, 'gap-mode')}
+        </div>` : '';
+      const lap = (l, label) => l ? `<p class="lap-note"><span>${label}</span> <b>${esc(l.name)}</b> ${esc(l.time)}${l.lap ? ` <span class="muted">· giro ${l.lap}</span>` : ''}${l.year ? ` <span class="muted">· ${l.year}</span>` : ''}</p>` : '';
+
       return `
         ${note}
+        ${toggle}
         <div class="card">
           <table class="board">
             <caption class="sr-only">${esc(caption)}</caption>
-            <thead><tr><th scope="col" class="pos">Pos.</th><th scope="col">Pilota</th><th scope="col" class="val">Tempo</th></tr></thead>
+            <thead><tr><th scope="col" class="pos">Pos.</th><th scope="col">Pilota</th><th scope="col" class="val">${mode === 'prev' ? 'Intervallo' : 'Tempo'}</th></tr></thead>
             <tbody>${body}</tbody>
           </table>
         </div>
+        ${lap(fastestLap, 'Giro più veloce')}
+        ${lap(lapRecord, 'Record della pista')}
         ${this.source(source)}`;
     },
 

@@ -236,7 +236,17 @@ export function motogpResultsReader({ year, fetchJSON, classId = 'motogp' }) {
       Object.entries(ids).filter(([k]) => k.startsWith(session.id)).map(([, v]) => v).at(-1);
     if (!id) return [];
     const data = await fetchJSON(`${RESULTS}/results/session/${id}/classification?test=false`);
-    return toRows(data.classification || [], session.kind);
+    const rows = toRows(data.classification || [], session.kind);
+
+    // Record della sessione: giro più veloce (gare) e record della pista
+    const rec = type => (data.records || []).find(r => r.type === type);
+    const lapOf = r => r && r.rider?.full_name && cleanTime(r.bestLap?.time)
+      ? { name: r.rider.full_name, time: cleanTime(r.bestLap.time), ...(r.bestLap.number ? { lap: r.bestLap.number } : {}), ...(r.year ? { year: r.year } : {}) }
+      : null;
+    const isRace = session.kind === 'race' || session.kind === 'sprint';
+    const fastestLap = isRace ? lapOf(rec('fastestLap')) : null;
+    if (fastestLap) rows.forEach(r => { if (r.name === fastestLap.name) r.fastest = true; });
+    return { rows, fastestLap, lapRecord: lapOf(rec('recordLap')) };
   };
 }
 
@@ -261,12 +271,19 @@ function toRows(list, kind) {
       else value = '+' + (r.gap?.first ?? '');
     }
 
+    // Distacco numerico dal primo (per "da chi precede") e giri di distacco
+    const gapS = parseFloat(r.gap?.first);
+    const lapsBehind = Number(r.gap?.lap) || 0;
+    const timing = out ? { laps: Number(r.total_laps) || 0 }
+      : r.position === 1 ? { gapMs: 0, lapsBehind: 0 }
+      : Number.isFinite(gapS) && gapS >= 0 && (gapS > 0 || lapsBehind > 0) ? { gapMs: Math.round(gapS * 1000), lapsBehind } : {};
+
     return {
       pos: r.position ?? '–',
       name: r.rider?.full_name || '',
       team: r.team?.name || '',
       color: makerColor(r.constructor?.name, r.team?.name),
-      value, out,
+      value, out, ...timing,
       // Gare e sprint: punti ufficiali e costruttore, per il Mondiale costruttori
       ...(isRace ? { points: Number(r.points) || 0, maker: r.constructor?.name || '' } : {}),
     };

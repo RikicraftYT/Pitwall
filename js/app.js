@@ -51,6 +51,7 @@
     filter: { ...DEFAULT_FILTER, ...(store.get('paddock:filter') || {}) },
     upcoming: store.get('paddock:upcoming') || {},       // campionati nascosti in "Prossimi", es. { moto3: false }
     theme: store.get('paddock:theme') || 'auto',
+    gapMode: store.get('paddock:gapmode') === 'prev' ? 'prev' : 'first',   // distacco dal primo o da chi precede
     weekendBy: {},          // weekend scelto per gruppo, uguale per tutte le classi (assente = quello attuale)
     sessionIdx: null,       // sessione aperta (null = nessuna scelta esplicita)
     standingsTab: {},       // tabella mondiale scelta per campionato (telefono)
@@ -439,6 +440,7 @@
   }
 
   let resultsToken = 0;
+  let lastResults = null;       // l'ultima classifica mostrata: si ridisegna cambiando il tipo di distacco
   async function loadResults(weekend, session) {
     const $res = document.getElementById('results');
     if (!$res) return;
@@ -456,7 +458,7 @@
     const token = ++resultsToken;
     const s = series();
     try {
-      const { rows, source } = await s.getResults(current().season, weekend, session);
+      const { rows, source, fastestLap, lapRecord } = await s.getResults(current().season, weekend, session);
       if (token !== resultsToken) return;           // nel frattempo hai aperto altro
       if (!rows.length) {
         $res.innerHTML = status === 'live'
@@ -465,7 +467,8 @@
         announce('Classifica non ancora disponibile');
         return;
       }
-      $res.innerHTML = V.results(rows, source, `Classifica ${session.label}, ${weekend.name}`, s.advance?.[session.id]);
+      lastResults = { rows, source, fastestLap, lapRecord, caption: `Classifica ${session.label}, ${weekend.name}`, advance: s.advance?.[session.id] };
+      $res.innerHTML = V.results({ ...lastResults, gapMode: state.gapMode });
       announce(`Classifica ${session.label} caricata, ${rows.length} piloti`);
     } catch (err) {
       console.error(err);
@@ -663,6 +666,16 @@
       state.sessionIdx = null;
       window.scrollTo(0, 0);
       show().then(() => focusEl('#page-title'));
+      return;
+    }
+
+    const gm = e.target.closest('[data-gap-mode]');
+    if (gm && lastResults) {
+      state.gapMode = gm.dataset.gapMode;
+      store.set('paddock:gapmode', state.gapMode);
+      const $res = document.getElementById('results');
+      if ($res) $res.innerHTML = V.results({ ...lastResults, gapMode: state.gapMode });
+      focusEl(`[data-gap-mode="${state.gapMode}"]`);
       return;
     }
 

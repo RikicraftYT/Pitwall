@@ -37,6 +37,13 @@ const ONLY = process.env.SERIES ? process.env.SERIES.split(',') : null;
 // da lì in poi non viene più riscaricata. Se dopo 3 giorni è ancora vuota
 // (sessione annullata) si smette comunque di chiederla.
 const FINAL_AFTER_MS = 3 * 3600e3;
+
+// Versione delle classifiche di sessione: se si aggiungono campi (distacchi, giro più veloce...)
+// si aumenta, e le classifiche già salvate si riscaricano, al massimo STALE_PER_RUN per giro
+// del robot (così non supera il tempo massimo del workflow)
+const ROWS_VERSION = 2;
+const STALE_PER_RUN = 120;
+let staleBudget = STALE_PER_RUN;
 const GIVE_UP_AFTER_MS = 3 * 24 * 3600e3;
 
 const motoClass = classId => ({
@@ -186,13 +193,18 @@ async function updateSeries(id, def, prev = {}) {
       // Gare e sprint salvate prima che le righe avessero punti e costruttore: si riscaricano una volta
       const old = prev.sessions[s.id];
       const missing = def.constructors && isRace(s) && old?.rows?.length > 0 && !('maker' in old.rows[0]);
-      if (old?.final && !missing) continue;
+      const stale = old?.final && old.v !== ROWS_VERSION;
+      if (old?.final && !missing && !stale) continue;
+      if (stale && !missing && staleBudget-- <= 0) continue;
       if (s.kind === 'race' || s.kind === 'sprint') recentRace = true;
       try {
-        const rows = await read(w, s);
+        const got = await read(w, s);
+        const { rows, ...extra } = Array.isArray(got) ? { rows: got } : got;
         const age = now - new Date(s.end).getTime();
         const final = (rows.length > 0 && age > FINAL_AFTER_MS) || age > GIVE_UP_AFTER_MS;
-        next.sessions[s.id] = { final, source: def.source, rows };
+        // fastestLap / lapRecord solo se ci sono
+        Object.keys(extra).forEach(k => { if (extra[k] == null) delete extra[k]; });
+        next.sessions[s.id] = { final, v: ROWS_VERSION, source: def.source, rows, ...extra };
       } catch (err) {
         log(`classifica ${w.id} ${s.id} non disponibile:`, err.message);
       }

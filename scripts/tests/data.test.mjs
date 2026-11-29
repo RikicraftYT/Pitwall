@@ -53,7 +53,16 @@ for (const id of SERIES) {
       const wk = read(join(dir, f));
       for (const [sid, s] of Object.entries(wk.sessions || {})) {
         assert.ok(Array.isArray(s.rows), `${f} ${sid}: righe mancanti`);
-        for (const r of s.rows) assert.ok(r.name != null && r.pos != null, `${f} ${sid}: riga incompleta`);
+        for (const r of s.rows) {
+          assert.ok(r.name != null && r.pos != null, `${f} ${sid}: riga incompleta`);
+          // Campi facoltativi aggiunti con le classifiche più complete
+          if (r.gapMs != null) assert.ok(Number.isFinite(r.gapMs) && r.gapMs >= 0, `${f} ${sid}: gapMs non valido (${r.name})`);
+          if (r.lapsBehind != null) assert.ok(Number.isInteger(r.lapsBehind) && r.lapsBehind >= 0, `${f} ${sid}: lapsBehind non valido`);
+          if (r.laps != null) assert.ok(Number.isInteger(r.laps) && r.laps >= 0, `${f} ${sid}: laps non valido`);
+        }
+        for (const k of ['fastestLap', 'lapRecord']) {
+          if (s[k]) assert.ok(s[k].name && /^\d+:\d\d\.\d{3}$/.test(s[k].time), `${f} ${sid}: ${k} non valido (${JSON.stringify(s[k])})`);
+        }
       }
     }
   });

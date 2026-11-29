@@ -10,7 +10,7 @@
    ========================================================== */
 
 (function () {
-  const { DAY } = Paddock.config;
+  const { MIN, H, DAY } = Paddock.config;
   const U = Paddock.utils;
   const V = Paddock.ui.views;
   const store = Paddock.cache.store;
@@ -54,6 +54,8 @@
     sessionIdx: null,       // sessione aperta (null = nessuna scelta esplicita)
     standingsTab: {},       // tabella mondiale scelta per campionato (telefono)
     data: {},               // calendari caricati, per campionato
+    status: null,           // stato del robot (data/status.json), null se non c'è
+    statusAt: 0,            // quando è stato letto
     standings: {},          // classifiche mondiali caricate, per campionato
   };
 
@@ -77,7 +79,7 @@
       Math.abs(firstStart(w) - wanted.start) < Math.abs(firstStart(d.weekends[best]) - wanted.start) ? j : best, 0);
   }
 
-  const firstStart = w => w.sessions[0]?.start.getTime() ?? 0;
+  const firstStart = w => U.weekendStart(w)?.getTime() ?? 0;
 
   function chooseWeekend(i) {
     const d = current();
@@ -113,7 +115,8 @@
   function renderChrome() {
     $views.innerHTML = V.seg(VIEWS, state.view, 'view');
 
-    $seriesBar.hidden = state.view === 'upcoming';
+    // Nascosto in Prossimi (tutti i campionati insieme) e, sul telefono, dentro una classifica di sessione
+    $seriesBar.hidden = state.view === 'upcoming' || (!isWide() && state.view === 'races' && state.sessionIdx !== null);
     $tabs.innerHTML = V.seg(Paddock.groups.map(g => ({ id: g.id, label: g.label, theme: { ...Paddock.series[g.series[0]].theme, badge: 'solid' } })), state.groupId, 'group');
     const g = group();
     $classes.hidden = g.series.length < 2;
@@ -130,19 +133,68 @@
 
   /* ---------------- Caricamento dati ---------------- */
 
-  /** Il weekend da mostrare: il primo la cui ultima sessione è finita da meno di un giorno */
+  /** Il weekend da mostrare: il primo finito da meno di un giorno (anche se gli orari non ci sono ancora) */
   function pickWeekend(weekends) {
     const now = Date.now();
-    const i = weekends.findIndex(w => w.sessions.length && w.sessions[w.sessions.length - 1].end.getTime() + DAY > now);
+    const i = weekends.findIndex(w => (U.weekendEnd(w)?.getTime() ?? 0) + DAY > now);
     return i === -1 ? weekends.length - 1 : i;
   }
 
+  /** Stagione finita: l'ultimo weekend è concluso */
+  const seasonOver = d => {
+    const end = U.weekendEnd(d.weekends[d.weekends.length - 1]);
+    return !!end && end.getTime() < Date.now();
+  };
+
   async function ensureCalendar(id = seriesId(), force = false) {
     if (state.data[id] && !force) return;
-    const { season, weekends, updatedAt } = await Paddock.series[id].getCalendar();
+    const { season, weekends, updatedAt, fetchedAt, next } = await Paddock.series[id].getCalendar();
     if (!weekends.length) throw new Error('Calendario vuoto');
     const index = pickWeekend(weekends);
-    state.data[id] = { season, weekends, index, currentIndex: index, updatedAt };
+    state.data[id] = { season, weekends, index, currentIndex: index, updatedAt, fetchedAt, next: next || null };
+  }
+
+  /** Stato del robot: si rilegge al massimo ogni 5 minuti. Se manca (sito vecchio, offline) pazienza */
+  async function ensureStatus(force = false) {
+    if (!force && Date.now() - state.statusAt < 5 * MIN) return;
+    try { state.status = await Paddock.api.paddockData.status(5 * MIN); } catch (e) { /* niente avvisi */ }
+    state.statusAt = Date.now();
+  }
+
+  /* ---------------- Salute dei dati del robot ---------------- */
+
+  const ROBOT_SERIES = ['motogp', 'moto2', 'moto3', 'sbk'];
+
+  /** Weekend in corso o vicino per un campionato (da un giorno e mezzo prima a un giorno dopo) */
+  function busy(id, now = Date.now()) {
+    return !!state.data[id]?.weekends.some(w => w.sessions.some(s =>
+      now > s.start.getTime() - 36 * H && now < s.end.getTime() + DAY));
+  }
+
+  /**
+   * Avvisi da mostrare per alcuni campionati: uno per ogni campionato in errore da più di un'ora,
+   * e uno solo se il robot non gira da troppo (3 ore durante un weekend di gara, 30 ore altrimenti:
+   * il robot salva il suo stato ogni ora nei weekend e ogni 12 ore nel resto del tempo).
+   */
+  function healthNotices(ids) {
+    const st = state.status;
+    if (!st?.series) return [];
+    const now = Date.now();
+    const out = [];
+    const robot = ids.filter(id => ROBOT_SERIES.includes(id) && st.series[id]);
+    const failing = robot.filter(id => st.series[id].error && now - new Date(st.series[id].failingSince) > H);
+    failing.forEach(id => {
+      const ok = st.series[id].ok ? ` ${U.fmtWhen(new Date(st.series[id].ok)).replace(/^alle/, 'dalle').replace(/^il/, 'dal')}` : '';
+      out.push(`I dati ${Paddock.series[id].fullName} sono fermi${ok}: il sito ufficiale non risponde o ha cambiato formato.`);
+    });
+    const age = now - new Date(st.run).getTime();
+    const late = robot.filter(id => !failing.includes(id) && age > (busy(id, now) ? 3 * H : 30 * H));
+    if (late.length) {
+      const names = late.map(id => Paddock.series[id].name);
+      const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' e ' + names.at(-1) : names[0];
+      out.push(`Il robot dei dati non gira da ${U.ago(age)}: orari e classifiche ${list} potrebbero non essere aggiornati.`);
+    }
+    return out;
   }
 
   async function ensureStandings(force) {
@@ -173,10 +225,63 @@
   /* ---------------- Disegno ---------------- */
   function render() {
     renderChrome();
-    if (state.view === 'upcoming') return renderUpcoming();
-    if (state.view === 'standings') return renderStandings();
-    return renderRaces();
+    if (state.view === 'upcoming') renderUpcoming();
+    else if (state.view === 'standings') renderStandings();
+    else renderRaces();
+    nextChange = computeNextChange();
   }
+
+  /* ---------------- Orologio: conti alla rovescia e cambi di stato ---------------- */
+
+  /**
+   * Il prossimo momento in cui la schermata cambia davvero: una sessione che inizia
+   * (diventa "in corso") o finisce (compaiono i risultati), oppure la mezzanotte
+   * ("Domani" diventa "Oggi"). Fino ad allora basta aggiornare i numeri dei conti alla rovescia.
+   */
+  let nextChange = Infinity;
+  function computeNextChange() {
+    const now = Date.now();
+    let sessions = [];
+    if (state.view === 'upcoming') {
+      upcomingSeries().forEach(id => state.data[id]?.weekends.forEach(w => sessions.push(...w.sessions)));
+    } else if (state.view === 'races' && current()) {
+      sessions = current().weekends[current().index]?.sessions || [];
+    } else {
+      return Infinity;
+    }
+    let next = Infinity;
+    sessions.forEach(x => {
+      for (const t of [x.start.getTime(), x.end.getTime()]) if (t > now && t < next) next = t;
+    });
+    if (state.view === 'upcoming') {
+      const midnight = new Date(now); midnight.setHours(24, 0, 0, 0);
+      next = Math.min(next, midnight.getTime());
+    }
+    return next;
+  }
+
+  /** Ridisegna mantenendo il focus sulla stessa riga (sessione o elemento di "Prossimi") */
+  function rerenderKeepingFocus() {
+    const el = document.activeElement;
+    const sel = el?.dataset?.session != null ? `[data-session="${el.dataset.session}"]`
+      : el?.dataset?.up ? `[data-up="${el.dataset.up}"]` : null;
+    render();
+    if (sel) focusEl(sel);
+  }
+
+  function tick() {
+    if (document.visibilityState !== 'visible') return;
+    if (Date.now() >= nextChange) { rerenderKeepingFocus(); return; }
+    const now = Date.now();
+    document.querySelectorAll('[data-until]').forEach(el => {
+      const txt = U.until(Number(el.dataset.until) - now);
+      if (el.textContent !== txt) el.textContent = txt;
+    });
+    document.querySelectorAll('[data-aria-until]').forEach(el => {
+      el.setAttribute('aria-label', el.dataset.ariaTpl.replace('{t}', U.until(Number(el.dataset.ariaUntil) - now)));
+    });
+  }
+  setInterval(tick, 15e3);
 
   /** Inizio di oggi e fine della domenica di questa settimana (ora locale) */
   function thisWeek(now = new Date()) {
@@ -193,11 +298,16 @@
     const now = Date.now();
     const week = thisWeek();
     const live = [], items = [], later = [], failed = [];
+    let featured = null;      // la prossima gara di tutti i campionati, anche oltre questa settimana
 
     upcomingSeries().forEach(id => {
       const s = Paddock.series[id];
       const d = state.data[id];
       if (!d) { failed.push(s); return; }
+      d.weekends.forEach((w, wi) => w.sessions.forEach((sess, si) => {
+        if (sess.kind !== 'race' || !isVisible(sess) || sess.start.getTime() <= now) return;
+        if (!featured || sess.start < featured.session.start) featured = { series: s, weekend: w, session: sess, key: `${id}:${wi}:${si}` };
+      }));
       let found = false;
       d.weekends.forEach((w, wi) => w.sessions.forEach((sess, si) => {
         const t0 = sess.start.getTime(), t1 = sess.end.getTime();
@@ -206,13 +316,43 @@
         const it = { series: s, weekend: w, session: sess, key: `${id}:${wi}:${si}` };
         (t0 <= now && t1 > now ? live : items).push(it);
       }));
-      // Niente questa settimana: il prossimo weekend; a stagione finita il campionato non compare
-      const next = !found && d.weekends.find(w => w.sessions.some(x => x.start.getTime() > week.end));
-      if (next) later.push({ series: s, weekend: next });
+      if (found) return;
+      // Niente questa settimana: il prossimo weekend; a stagione finita, quando riparte la prossima
+      const next = d.weekends.find(w => (firstStart(w) || 0) > week.end);
+      if (next) later.push({ series: s, title: next.name, sub: U.dateRange(next), at: firstStart(next) });
+      else if (seasonOver(d)) later.push(nextSeasonItem(s, d));
     });
 
     items.sort((a, b) => a.session.start - b.session.start);
-    $app.innerHTML = V.upcoming({ live, items, later, failed });
+    later.sort((a, b) => a.at - b.at);
+    $app.innerHTML = V.upcoming({ live, items, later, failed, featured, notices: healthNotices(upcomingSeries()) });
+  }
+
+  /** Riga di "Più avanti" per un campionato a stagione finita */
+  function nextSeasonItem(s, d) {
+    const n = d.next;
+    if (!n) return { series: s, title: `Stagione ${Number(d.season) + 1}`, sub: 'Calendario non ancora pubblicato', at: Infinity };
+    return {
+      series: s,
+      title: `Stagione ${n.season}`,
+      sub: `Dal ${U.fmtDayMonth(n.start)}${n.weekendName ? ' · ' + n.weekendName : ''}`,
+      at: n.start.getTime(),
+    };
+  }
+
+  /** Riepilogo di fine stagione (in Gare): campione e quando si riparte */
+  function seasonEndInfo(d) {
+    if (!seasonOver(d)) return null;
+    const st = state.standings[seriesId()];
+    const sameSeason = st && (!st.season || String(st.season) === String(d.season));
+    const top = sameSeason ? st.tables[0]?.rows?.[0] : null;
+    return {
+      season: d.season,
+      champion: top && String(top.pos) === '1' ? top : null,
+      championOf: sameSeason ? st.tables[0].label : '',
+      next: d.next,
+      nextSeason: String(Number(d.season) + 1),
+    };
   }
 
   function renderRaces() {
@@ -239,6 +379,13 @@
       hiddenCount: w.sessions.length - visible.length,
       selected: detailIdx,
       isCurrent: d.index === d.currentIndex,
+      seasonEnd: d.index === d.currentIndex ? seasonEndInfo(d) : null,
+      notices: healthNotices([seriesId()]),
+      source: series().source,
+      // MotoGP e SBK: l'ultima volta che il robot ha controllato i siti ufficiali; F1: quando l'app ha scaricato i dati
+      ...(state.status?.series?.[seriesId()]?.ok
+        ? { fetchedAt: new Date(state.status.series[seriesId()].ok), fetchedVerb: 'controllati dal robot' }
+        : { fetchedAt: d.fetchedAt, fetchedVerb: 'scaricati' }),
     });
 
     if (!isWide()) {
@@ -266,6 +413,9 @@
 
     if (status === 'next') {
       $res.innerHTML = V.message('Non ancora disputata', `Inizia ${U.until(session.start - now)}.`);
+      // il testo "tra ..." segue l'orologio (tick)
+      const p = $res.querySelector('.msg p');
+      if (p) p.innerHTML = `Inizia <span data-until="${session.start.getTime()}">${U.esc(U.until(session.start - now))}</span>.`;
       return;
     }
 
@@ -308,11 +458,17 @@
       source: st.source,
       updatedAt: st.updatedAt,
       active,
+      notices: healthNotices([id]),
     });
   }
 
   /** Carica ciò che serve alla sezione aperta e disegna */
+  // Ogni show() ha un numero: se nel frattempo ne è partito un altro (hai cambiato
+  // sezione o campionato), la risposta arrivata in ritardo non ridisegna niente
+  let showToken = 0;
+
   async function show(force = false) {
+    const token = ++showToken;
     renderChrome();
 
     if (state.view === 'upcoming') {
@@ -321,8 +477,11 @@
         announce('Caricamento');
       }
       // Ognuno per conto suo: se un campionato non risponde, gli altri si vedono lo stesso
-      await Promise.all(upcomingSeries().map(id => ensureCalendar(id, force).catch(err => console.error(err))));
-      if (state.view === 'upcoming') render();
+      await Promise.all([
+        ensureStatus(force),
+        ...upcomingSeries().map(id => ensureCalendar(id, force).catch(err => console.error(err))),
+      ]);
+      if (token === showToken && state.view === 'upcoming') render();
       return;
     }
 
@@ -332,11 +491,14 @@
       announce('Caricamento');
     }
     try {
-      await ensureCalendar(seriesId(), force);
+      await Promise.all([ensureCalendar(seriesId(), force), ensureStatus(force)]);
       if (state.view === 'standings') await ensureStandings(force);
-      render();
+      // A stagione finita Gare mostra il campione: serve la classifica (se non arriva, pazienza)
+      else if (seasonOver(current())) await ensureStandings(force).catch(err => console.warn(err));
+      if (token === showToken) render();
     } catch (err) {
       console.error(err);
+      if (token !== showToken) return;
       const what = state.view === 'standings' ? 'la classifica mondiale' : 'il calendario';
       // Aperta con doppio clic ma la cartella data/ (creata dal robot su GitHub) non c'è
       const hint = err.localDataMissing
@@ -463,6 +625,14 @@
 
     if (e.target.closest('[data-open-settings]')) { openSettings(); return; }
 
+    if (e.target.closest('[data-goto-standings]')) {
+      state.view = 'standings';
+      state.sessionIdx = null;
+      window.scrollTo(0, 0);
+      show().then(() => focusEl('#page-title'));
+      return;
+    }
+
     const tab = e.target.closest('[data-table]');
     if (tab) {
       state.standingsTab[seriesId()] = tab.dataset.table;
@@ -486,7 +656,7 @@
 
   // Riaprendo l'app dopo un po', aggiorna i conti alla rovescia
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible' && state.view !== 'standings' && (current() || state.view === 'upcoming')) render();
+    if (document.visibilityState === 'visible' && state.view !== 'standings' && (current() || state.view === 'upcoming')) rerenderKeepingFocus();
   });
 
   /* ---------------- Calendario della stagione ---------------- */
@@ -515,6 +685,15 @@
 
   /* ---------------- Impostazioni: filtro sessioni e tema ---------------- */
   document.getElementById('open-settings').addEventListener('click', openSettings);
+
+  // Riga in fondo alla pagina: apre le Impostazioni direttamente su "Informazioni"
+  document.getElementById('footer').addEventListener('click', e => {
+    if (!e.target.closest('[data-open-about]')) return;
+    openSettings();
+    const about = document.getElementById('about');
+    about.scrollIntoView({ block: 'start' });
+    about.querySelector('summary')?.focus();
+  });
 
   function openSettings() {
     $dialog.querySelectorAll('#filter-set input').forEach(i => { i.checked = !!state.filter[i.name]; });

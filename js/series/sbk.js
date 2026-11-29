@@ -10,5 +10,6 @@ Paddock.series.sbk = Paddock.makeRobotSeries({
   id: 'sbk',
   name: 'SBK',
   fullName: 'Superbike',
+  source: 'WorldSBK.com',
   theme: { accent: '#8b5a2b', onAccent: '#ffffff', textDark: '#d4a373', textLight: '#7c4a1e', badge: 'solid' },
 });

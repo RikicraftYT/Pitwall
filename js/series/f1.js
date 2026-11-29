@@ -50,6 +50,8 @@
       flag: country.flag,
       city: loc.locality || '',
       circuit: race.Circuit?.circuitName || '',
+      dateStart: race.FirstPractice?.date || race.date,
+      dateEnd: race.date,
       sessions,
     };
   }
@@ -67,13 +69,42 @@
     };
   }
 
+  // Come per il robot: la stagione nuova prende il posto della vecchia 14 giorni prima del primo GP
+  const SWITCH_BEFORE = 14 * DAY;
+
+  /** Riassunto della stagione successiva per l'app, o null se il calendario non c'è */
+  function nextSummary(season, weekends) {
+    const w = weekends[0];
+    if (!w) return null;
+    return { season, rounds: weekends.length, start: U.weekendStart(w), weekendName: w.name, country: w.country, flag: w.flag };
+  }
+
   async function getCalendar() {
-    const { season, races } = await jolpica.calendar(6 * H);
+    const cur = await jolpica.calendar(6 * H);
+    let main = cur, weekends = cur.races.map(toWeekend), next = null;
+    const now = Date.now();
+    const notYet = !weekends.length || U.weekendStart(weekends[0]) - SWITCH_BEFORE > now;
+
+    if (notYet && Number(cur.season) > 1950) {
+      // Gennaio-febbraio: "current" è già l'anno nuovo, ma conviene mostrare la stagione appena finita
+      const prev = await jolpica.season(Number(cur.season) - 1, 12 * H).catch(() => null);
+      if (prev?.races.length) {
+        next = nextSummary(cur.season, weekends);
+        main = prev;
+        weekends = prev.races.map(toWeekend);
+      }
+    }
+    const last = weekends[weekends.length - 1];
+    if (!next && last && U.weekendEnd(last) < now) {
+      // Stagione finita: c'è già il calendario della prossima?
+      const nx = await jolpica.season(Number(main.season) + 1, 12 * H).catch(() => null);
+      if (nx) next = nextSummary(nx.season, nx.races.map(toWeekend));
+    }
+
     // I vincitori servono solo al calendario della stagione: se non arrivano, pazienza
-    const winners = await jolpica.winners(season, H).catch(() => ({}));
-    const weekends = races.map(toWeekend);
+    const winners = await jolpica.winners(main.season, H).catch(() => ({}));
     weekends.forEach(w => { if (winners[w.round]) w.winners = [{ label: 'Gara', name: winners[w.round] }]; });
-    return { season, weekends, updatedAt: new Date() };
+    return { season: main.season, weekends, next, fetchedAt: main.fetchedAt };
   }
 
   /* ---------------- Classifiche ---------------- */
@@ -191,6 +222,7 @@
       jolpica.constructorStandings(season, ttl),
     ]);
     return {
+      season,
       tables: [
         {
           id: 'drivers', label: 'Piloti',
@@ -225,6 +257,7 @@
     id: 'f1',
     name: 'F1',
     fullName: 'Formula 1',
+    source: 'Jolpica',
     // Giallo con testo scuro sopra: il bianco sul giallo non si legge
     theme: { accent: '#f5c400', onAccent: '#1a1400', textDark: '#fcd34d', textLight: '#7a5c00', badge: 'solid' },
     getCalendar,

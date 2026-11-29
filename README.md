@@ -11,6 +11,8 @@ Pensata per l'iPhone (si installa nella schermata Home), funziona anche su compu
 - **Gare**: il weekend in corso o il prossimo, con gli orari nel tuo fuso, la prossima sessione in evidenza e la classifica di ogni sessione. Il calendario della stagione mostra tutti i round con i vincitori.
 - **Mondiale**: piloti, costruttori e (per MotoGP, Moto2, Moto3) squadre, con il distacco dal primo. Il Mondiale costruttori MotoGP è calcolato dal robot come da regolamento: in ogni gara e sprint ogni casa prende i punti del suo pilota meglio piazzato.
 - **Filtro sessioni**: mostra solo prove libere, qualifiche, sprint e/o gare.
+- **Fine stagione**: in Gare il campione e quando riparte la stagione successiva; in Prossimi la data di ripartenza di ogni campionato. La stagione nuova prende il posto della vecchia 14 giorni prima del primo weekend.
+- **Offline**: installata sulla schermata Home si apre anche senza rete, con gli ultimi dati scaricati.
 - **Tema** chiaro, scuro o automatico.
 - **Accessibile**: buoni contrasti, testo che segue le impostazioni del telefono, supporto a VoiceOver.
 
@@ -30,6 +32,7 @@ Nessuna dipendenza, nessun build: HTML, CSS e JavaScript semplici.
 
 ```
 index.html            Pagina unica
+sw.js                 Service worker: apre l'app anche offline
 css/style.css         Grafica
 js/core/              Configurazione, utilità, cache
 js/api/               Client dei servizi dati
@@ -52,8 +55,10 @@ node scripts/update-data.mjs
 
 ## Note
 
+- Il robot salva in `data/status.json` quando ha girato e se ogni campionato è a posto; l'app lo usa per avvisare se i dati sono fermi. Lo stato si salva quando cambia qualcosa, e comunque ogni ora nei weekend di gara e ogni 12 ore nel resto del tempo (questo tiene attivo il repository anche d'inverno).
 - Il robot fa un commit solo quando i dati cambiano. Prima di fare push delle tue modifiche, esegui `git pull --rebase`.
 - GitHub sospende i workflow programmati dopo 60 giorni senza attività (succede nella pausa invernale): per riattivarlo vai su **Actions → Aggiorna dati → Enable workflow**.
+- Il service worker (`sw.js`) prende sempre dalla rete i file dell'app, se risponde: le modifiche arrivano subito. Se aggiungi un file JavaScript o CSS, aggiungilo anche all'elenco `SHELL` in `sw.js`.
 - I servizi di MotoGP e WorldSBK non sono API pubbliche documentate e possono cambiare senza preavviso: in quel caso va aggiornato solo `scripts/sources/`.
 
 ## Licenza e dati
@@ -65,4 +70,4 @@ Il font [Inter](https://github.com/rsms/inter) in `assets/fonts/` è distribuito
 La licenza **non copre i dati** in `data/` né quelli mostrati dall'app: appartengono ai rispettivi proprietari
 (Formula One Group, Dorna Sports, WorldSBK) e alle fonti indicate sopra. Sono usati solo a scopo personale e non commerciale.
 Nomi, loghi e marchi citati appartengono ai rispettivi titolari.
-Se sei titolare di questi dati e vuoi che vengano rimossi, apri una [issue](https://github.com/RikicraftYT/Paddock/issues).
+Se sei titolare di questi dati e vuoi che vengano rimossi, apri una [issue](https://github.com/RikicraftYT/Pitwall/issues).

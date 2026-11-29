@@ -4,21 +4,63 @@
    - Se è ancora "fresca" (entro ttl) non si rifà la richiesta:
      l'app è più veloce e si rispettano i limiti dei servizi gratuiti.
    - Se la rete non risponde, si usa l'ultima copia salvata.
+   - Le copie più vecchie di MAX_AGE si cancellano all'avvio; se la
+     memoria del browser (circa 5 MB) è piena, si cancellano le più
+     vecchie finché il salvataggio riesce.
    ========================================================== */
 
 (function () {
   const PREFIX = 'paddock:c:';
   const { DAY } = Paddock.config;
 
+  // Oltre il ttl più lungo (30 giorni): una copia così vecchia non serve più nemmeno offline
+  const MAX_AGE = 45 * DAY;
+
   const store = {
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
-    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* memoria piena o privata */ } },
+    /** true se salvato; false se la memoria è piena o non disponibile (navigazione privata) */
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
     remove(k) { try { localStorage.removeItem(k); } catch (e) {} },
     keys() { try { return Object.keys(localStorage); } catch (e) { return []; } },
   };
 
+  /** Copie salvate, dalla più vecchia alla più recente: [{ k, t }] */
+  function cachedEntries() {
+    return store.keys()
+      .filter(k => k.startsWith(PREFIX))
+      .map(k => ({ k, t: store.get(k)?.t || 0 }))
+      .sort((a, b) => a.t - b.t);
+  }
+
+  /** Salva una copia; se la memoria è piena cancella le più vecchie (un quarto alla volta) e riprova */
+  function save(key, value) {
+    for (let i = 0; i < 4; i++) {
+      if (store.set(key, value)) return;
+      const old = cachedEntries().filter(e => e.k !== key);
+      if (!old.length) return;
+      old.slice(0, Math.max(1, Math.ceil(old.length / 4))).forEach(e => store.remove(e.k));
+    }
+  }
+
+  /** All'avvio: via le copie scadute da tempo (le preferenze non si toccano) */
+  function prune() {
+    const now = Date.now();
+    cachedEntries().forEach(e => { if (now - e.t > MAX_AGE) store.remove(e.k); });
+  }
+  prune();
+
+  // Ora in cui è stato scaricato ogni dato restituito (per "scaricati alle ...")
+  const times = new WeakMap();
+  const stamp = (data, t) => { if (data && typeof data === 'object') times.set(data, t); return data; };
+
   Paddock.cache = {
     store,
+
+    /** Quando è stato scaricato un dato restituito da getJSON (Date), o null */
+    fetchedAt(data) {
+      const t = data && typeof data === 'object' ? times.get(data) : null;
+      return t ? new Date(t) : null;
+    },
 
     /**
      * Scarica un JSON usando la cache.
@@ -29,17 +71,17 @@
     async getJSON(url, ttl, fetchOptions) {
       const key = PREFIX + url;
       const cached = store.get(key);
-      if (cached && Date.now() - cached.t < ttl) return cached.d;
+      if (cached && Date.now() - cached.t < ttl) return stamp(cached.d, cached.t);
 
       try {
         const res = await fetch(url, fetchOptions);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         const isEmpty = Array.isArray(data) && data.length === 0;
-        if (!isEmpty) store.set(key, { t: Date.now(), d: data });
-        return data;
+        if (!isEmpty) save(key, { t: Date.now(), d: data });
+        return stamp(data, Date.now());
       } catch (err) {
-        if (cached) return cached.d;   // offline: meglio un dato vecchio che niente
+        if (cached) return stamp(cached.d, cached.t);   // offline: meglio un dato vecchio che niente
         throw err;
       }
     },

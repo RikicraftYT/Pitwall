@@ -16,7 +16,7 @@
   };
 
   // Quanti piloti della Q1 passano in Q2 (evidenziati nella classifica della sessione)
-  Paddock.series.motogp = Paddock.makeRobotSeries({ id: 'motogp', name: 'MotoGP', fullName: 'MotoGP', theme: themes.motogp, advance: { Q1: 2 } });
-  Paddock.series.moto2  = Paddock.makeRobotSeries({ id: 'moto2',  name: 'Moto2',  fullName: 'Moto2',  theme: themes.moto2,  advance: { Q1: 4 } });
-  Paddock.series.moto3  = Paddock.makeRobotSeries({ id: 'moto3',  name: 'Moto3',  fullName: 'Moto3',  theme: themes.moto3,  advance: { Q1: 4 } });
+  Paddock.series.motogp = Paddock.makeRobotSeries({ id: 'motogp', name: 'MotoGP', fullName: 'MotoGP', source: 'MotoGP.com', theme: themes.motogp, advance: { Q1: 2 } });
+  Paddock.series.moto2  = Paddock.makeRobotSeries({ id: 'moto2',  name: 'Moto2',  fullName: 'Moto2',  source: 'MotoGP.com', theme: themes.moto2,  advance: { Q1: 4 } });
+  Paddock.series.moto3  = Paddock.makeRobotSeries({ id: 'moto3',  name: 'Moto3',  fullName: 'Moto3',  source: 'MotoGP.com', theme: themes.moto3,  advance: { Q1: 4 } });
 })();

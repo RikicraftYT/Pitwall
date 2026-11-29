@@ -55,6 +55,12 @@
       </div>`;
     },
 
+    /** Avvisi sui dati (robot fermo o in errore): [testo] */
+    notices(list) {
+      if (!list?.length) return '';
+      return `<div class="notice" role="status">${list.map(t => `<p>${esc(t)}</p>`).join('')}</div>`;
+    },
+
     /** Righe grigie animate mentre si carica */
     skeleton(rows = 6) {
       return `<div class="skeleton" aria-hidden="true">
@@ -74,12 +80,12 @@
       }).join('');
     },
 
-    /** "Dati: Jolpica · aggiornati alle 17:42" */
-    source(source, updatedAt) {
+    /** "Dati: Jolpica · aggiornati alle 17:42" (verb: "aggiornati", "scaricati") */
+    source(source, updatedAt, verb = 'aggiornati') {
       if (!source && !updatedAt) return '';
       const parts = [];
       if (source) parts.push(`Dati: ${esc(source)}`);
-      if (updatedAt) parts.push(`aggiornati ${updatedAt.toDateString() === new Date().toDateString() ? 'alle' : 'il ' + esc(U.fmtDayMonth(updatedAt)) + ' alle'} ${U.fmtTime(updatedAt)}`);
+      if (updatedAt) parts.push(`${verb} ${updatedAt.toDateString() === new Date().toDateString() ? 'alle' : 'il ' + esc(U.fmtDayMonth(updatedAt)) + ' alle'} ${U.fmtTime(updatedAt)}`);
       return `<p class="source">${parts.join(' · ')}</p>`;
     },
 
@@ -88,8 +94,9 @@
     /**
      * @param o.live     [{ series, weekend, session, key }]  sessioni in corso
      * @param o.items    [{ series, weekend, session, key }]  da oggi a domenica, in ordine (anche le concluse di oggi)
-     * @param o.later    [{ series, weekend }]  campionati senza sessioni questa settimana, con il prossimo weekend
+     * @param o.later    [{ series, title, sub }]  campionati senza sessioni questa settimana: il prossimo weekend o la prossima stagione
      * @param o.failed   [series]  campionati non caricati
+     * @param o.featured { series, weekend, session, key }  la prossima gara, in evidenza (o null)
      */
     upcoming(o) {
       const now = new Date();
@@ -135,7 +142,7 @@
             <li><div class="later-row">
               ${seriesBadge(l.series)}
               <span class="up-main">
-                <span class="name">${esc(l.weekend.name)}</span><span class="up-sub">${esc(U.dateRange(l.weekend))}</span>
+                <span class="name">${esc(l.title)}</span><span class="up-sub">${esc(l.sub)}</span>
               </span>
             </div></li>`).join('')}
           </ul>
@@ -146,12 +153,32 @@
            <button type="button" class="link-btn" data-retry>Riprova</button></p>`
         : '';
 
+      // Riquadro "Prossima gara": la cosa che si cerca aprendo l'app
+      const f = o.featured;
+      const featured = f ? `
+        <section class="up-feat" aria-labelledby="up-feat-title">
+          <h2 class="group-head" id="up-feat-title">Prossima gara</h2>
+          <button type="button" class="feat-card" data-up="${esc(f.key)}" style="${seriesVars(f.series.theme)}"
+            aria-label="${esc(`${f.series.fullName}, ${f.session.label}, ${f.weekend.name}, ${U.fmtLong(f.session.start)}${f.session.tbc ? '' : ', ore ' + U.fmtTime(f.session.start)}, ${U.until(f.session.start - now)}`)}">
+            <span class="feat-top" aria-hidden="true">${seriesBadge(f.series)}<span>${esc(f.session.label)}</span></span>
+            <span class="feat-name" aria-hidden="true"><span class="feat-flag">${f.weekend.flag}</span><b>${esc(f.weekend.name)}</b></span>
+            <span class="feat-when" aria-hidden="true">${esc(U.fmtLong(f.session.start))}${f.session.tbc ? '' : ' · ore ' + U.fmtTime(f.session.start)}</span>
+            <span class="feat-count" aria-hidden="true" data-until="${f.session.start.getTime()}">${esc(U.until(f.session.start - now))}</span>
+          </button>
+        </section>` : '';
+
+      // Telefono: tutto in colonna. Computer: a sinistra la prossima gara e "Più avanti", a destra i giorni
       return `
         <div class="page-head">
           <h1 id="page-title" tabindex="-1">Prossimi</h1>
           <p>${esc(fmtDayHead(now))}</p>
         </div>
-        <div class="up-grid">${live}${days}${empty}${later}${failed}</div>`;
+        ${this.notices(o.notices)}
+        <div class="up-layout">
+          ${featured ? `<div class="up-feat-area">${featured}</div>` : ''}
+          <div class="up-week"><div class="up-grid">${live}${days}${empty}${failed}</div></div>
+          ${later ? `<div class="up-later-area">${later}</div>` : ''}
+        </div>`;
     },
 
     /* ---------------- Calendario del weekend ---------------- */
@@ -178,15 +205,19 @@
 
         const cls = ['sess', st, s.kind === 'race' ? 'is-race' : '', isNext ? 'is-next' : ''].join(' ');
         const when = s.tbc ? 'orario da definire' : `${U.fmtLong(s.start)}, ore ${U.fmtTime(s.start)}`;
-        const state = st === 'done' ? 'conclusa, apri la classifica' : st === 'live' ? 'in corso' : isNext ? `prossima sessione, ${badge}` : 'in programma';
+        const state = st === 'done' ? 'conclusa, apri la classifica' : st === 'live' ? 'in corso' : isNext ? 'prossima sessione, {t}' : 'in programma';
+        const label = `${s.label}, ${when}, ${state}`;
+        // Il conto alla rovescia si aggiorna da solo (js/app.js, tick): {t} è il segnaposto nell'etichetta per VoiceOver
+        const until = isNext ? ` data-until="${s.start.getTime()}"` : '';
 
         return `<li>
           <button type="button" class="${cls}" data-session="${i}"
             ${o.selected === i ? 'aria-current="true"' : ''}
-            aria-label="${esc(`${s.label}, ${when}, ${state}`)}">
+            ${isNext ? `data-aria-until="${s.start.getTime()}" data-aria-tpl="${esc(label)}"` : ''}
+            aria-label="${esc(label.replace('{t}', badge))}">
             <span class="time" aria-hidden="true">${s.tbc ? 'da def.' : U.fmtTime(s.start)}</span>
             <span class="name" aria-hidden="true">${esc(s.label)}</span>
-            ${badge ? `<span class="badge" aria-hidden="true">${esc(badge)}</span>` : ''}
+            ${badge ? `<span class="badge" aria-hidden="true"${until}>${esc(badge)}</span>` : ''}
             ${st === 'done' ? '<span class="done-mark" aria-hidden="true">Risultati</span>' : ''}
             <span class="chev" aria-hidden="true">›</span>
           </button>
@@ -194,7 +225,9 @@
       };
 
       // Sessioni raggruppate per giorno: si legge "venerdì → sabato → domenica"
-      const list = o.visible.length
+      const list = !w.sessions.length
+        ? `<div class="card">${this.message('Orari non ancora pubblicati', `Il weekend è in programma ${U.dateRange(w) ? 'il ' + U.dateRange(w) : 'più avanti'}: gli orari delle sessioni arrivano di solito qualche settimana prima.`)}</div>`
+        : o.visible.length
         ? byDay(o.visible, i => w.sessions[i].start).map(d => `
             <section class="group">
               <h2 class="group-head">${esc(fmtDayHead(d.date))}</h2>
@@ -214,7 +247,7 @@
       const nextUp = f ? `
         <div class="next-up${liveIdx !== -1 ? ' is-live' : ''}">
           <span class="next-label">${liveIdx !== -1 ? 'In corso ora' : 'Prossima sessione'}</span>
-          <span class="next-main"><b>${esc(f.label)}</b>${liveIdx === -1 ? `<span class="count">${esc(U.until(f.start - now))}</span>` : ''}</span>
+          <span class="next-main"><b>${esc(f.label)}</b>${liveIdx === -1 ? `<span class="count" data-until="${f.start.getTime()}">${esc(U.until(f.start - now))}</span>` : ''}</span>
           <span class="next-when">${esc(U.fmtLong(f.start))}${f.tbc ? '' : ' · ore ' + U.fmtTime(f.start)}</span>
         </div>` : '';
 
@@ -223,6 +256,8 @@
         : '';
 
       return `
+        ${this.notices(o.notices)}
+        ${o.seasonEnd ? this.seasonEnd(o.seasonEnd) : ''}
         <nav class="round-nav" aria-label="Weekend">
           <button type="button" class="arrow" data-go="-1" ${o.index === 0 ? 'disabled' : ''} aria-label="Weekend precedente">‹</button>
           <button type="button" class="round-btn" data-open-season aria-haspopup="dialog">
@@ -242,7 +277,30 @@
         ${winners}
         ${nextUp}
         ${list}
-        ${note}`;
+        ${note}
+        ${this.source(o.source, o.fetchedAt, o.fetchedVerb || 'scaricati')}`;
+    },
+
+    /**
+     * Riepilogo di fine stagione, in cima a Gare.
+     * @param e { season, champion?: { name, team, points }, championOf, next?: { season, start, weekendName, rounds, flag }, nextSeason }
+     */
+    seasonEnd(e) {
+      const c = e.champion;
+      const champ = c ? `
+        <p class="se-label">${esc(e.championOf === 'Piloti' || !e.championOf ? 'Campione del mondo' : `Campione del mondo · ${e.championOf}`)}</p>
+        <p class="se-champ"><b>${esc(c.name)}</b>${c.team ? `<span>${esc(c.team)}</span>` : ''}<span>${U.points(c.points)} punti</span></p>` : '';
+      const n = e.next;
+      const next = n
+        ? `<p class="se-next">${n.flag ? `<span class="se-flag" aria-hidden="true">${n.flag}</span>` : ''}<span>Stagione ${esc(n.season)}: si riparte <b>${esc(U.fmtLong(n.start))}</b>${n.weekendName ? ` · ${esc(n.weekendName)}` : ''}${n.rounds ? ` · ${n.rounds} round` : ''}</span></p>`
+        : `<p class="se-next"><span>Il calendario ${esc(e.nextSeason)} non è ancora stato pubblicato.</span></p>`;
+      return `
+        <section class="season-end" aria-labelledby="season-end-title">
+          <h2 id="season-end-title" class="se-title">Stagione ${esc(e.season)} conclusa</h2>
+          ${champ}
+          ${next}
+          <button type="button" class="link-btn" data-goto-standings>Classifica finale</button>
+        </section>`;
     },
 
     /* ---------------- Calendario della stagione ---------------- */
@@ -250,8 +308,8 @@
     seasonList({ weekends, index, currentIndex, season, seriesName }) {
       const now = new Date();
       const items = weekends.map((w, i) => {
-        const last = w.sessions[w.sessions.length - 1];
-        const done = last && last.end < now;
+        const end = U.weekendEnd(w);
+        const done = !!end && end < now;
         let info = '';
         if (w.winners?.length) {
           info = w.winners.map(x => `${w.winners.length > 1 ? esc(x.label) + ': ' : ''}${esc(x.name)}`).join(' · ');
@@ -302,7 +360,7 @@
         return `
         <tr${cls ? ` class="${cls}"` : ''}>
           <td class="pos">${esc(r.pos)}${cls === 'through' ? '<span class="sr-only">, passa in Q2</span>' : ''}</td>
-          <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}><b>${esc(r.name)}</b><small>${esc(r.team)}</small></td>
+          <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}><b>${esc(r.name)}</b><small>${esc(U.shortTeam(r.team))}</small></td>
           <td class="val${r.out ? ' out' : ''}">${esc(r.value)}</td>
         </tr>`;
       }).join('');
@@ -321,7 +379,7 @@
 
     /* ---------------- Classifica mondiale ---------------- */
 
-    standings({ series, season, tables, source, updatedAt, active }) {
+    standings({ series, season, tables, source, updatedAt, active, notices }) {
       const tabs = tables.length > 1
         ? `<div class="seg seg-sub standings-tabs" role="group" aria-label="Tipo di classifica">
              ${this.seg(tables.map(t => ({ id: t.id, label: t.label })), active, 'table')}
@@ -335,7 +393,7 @@
           return `
           <tr${Number(r.pos) <= 3 ? ' class="podium"' : ''}>
             <td class="pos">${esc(r.pos)}</td>
-            <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}><b>${esc(r.name)}</b>${r.team ? `<small>${esc(r.team)}</small>` : ''}</td>
+            <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}><b>${esc(r.name)}</b>${r.team ? `<small>${esc(U.shortTeam(r.team))}</small>` : ''}</td>
             <td class="pts">${U.points(r.points)}${gap > 0 ? `<small class="gap"><span aria-hidden="true">−</span><span class="sr-only">a </span>${U.points(gap)}<span class="sr-only"> punti dal primo</span></small>` : ''}</td>
           </tr>`;
         }).join('');
@@ -357,6 +415,7 @@
           <h1 id="page-title" tabindex="-1">Mondiale ${esc(series.fullName)}</h1>
           <p class="page-sub">${seriesBadge(series)}<span>Stagione ${esc(season)}</span></p>
         </div>
+        ${this.notices(notices)}
         ${tabs}
         <div class="tables">${sections}</div>
         ${this.source(source, updatedAt)}`;

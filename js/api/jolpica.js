@@ -14,9 +14,12 @@
   Paddock.api.jolpica = {
     /** Calendario della stagione in corso */
     async calendar(ttl) {
-      const data = await getJSON(`${BASE}/current.json?limit=100`, ttl);
-      const table = data.MRData.RaceTable;
-      return { season: table.season, races: table.Races };
+      return raceTable(await getJSON(`${BASE}/current.json?limit=100`, ttl));
+    },
+
+    /** Calendario di un anno preciso (vuoto se non è ancora pubblicato) */
+    async season(year, ttl) {
+      return raceTable(await getJSON(`${BASE}/${year}.json?limit=100`, ttl));
     },
 
     /** Risultati della gara */
@@ -57,6 +60,11 @@
       return data.MRData.StandingsTable.StandingsLists[0]?.ConstructorStandings || [];
     },
   };
+
+  function raceTable(data) {
+    const table = data.MRData.RaceTable;
+    return { season: table.season, races: table.Races || [], fetchedAt: Paddock.cache.fetchedAt(data) };
+  }
 
   function firstRace(data) {
     return data?.MRData?.RaceTable?.Races?.[0] || null;

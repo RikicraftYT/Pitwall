@@ -96,6 +96,7 @@
      * @param o.items    [{ series, weekend, session, key }]  da oggi a domenica, in ordine (anche le concluse di oggi)
      * @param o.later    [{ series, title, sub }]  campionati senza sessioni questa settimana: il prossimo weekend o la prossima stagione
      * @param o.failed   [series]  campionati non caricati
+     * @param o.featured { series, weekend, session, key }  la prossima gara, in evidenza (o null)
      */
     upcoming(o) {
       const now = new Date();
@@ -152,13 +153,32 @@
            <button type="button" class="link-btn" data-retry>Riprova</button></p>`
         : '';
 
+      // Riquadro "Prossima gara": la cosa che si cerca aprendo l'app
+      const f = o.featured;
+      const featured = f ? `
+        <section class="up-feat" aria-labelledby="up-feat-title">
+          <h2 class="group-head" id="up-feat-title">Prossima gara</h2>
+          <button type="button" class="feat-card" data-up="${esc(f.key)}" style="${seriesVars(f.series.theme)}"
+            aria-label="${esc(`${f.series.fullName}, ${f.session.label}, ${f.weekend.name}, ${U.fmtLong(f.session.start)}${f.session.tbc ? '' : ', ore ' + U.fmtTime(f.session.start)}, ${U.until(f.session.start - now)}`)}">
+            <span class="feat-top" aria-hidden="true">${seriesBadge(f.series)}<span>${esc(f.session.label)}</span></span>
+            <span class="feat-name" aria-hidden="true"><span class="feat-flag">${f.weekend.flag}</span><b>${esc(f.weekend.name)}</b></span>
+            <span class="feat-when" aria-hidden="true">${esc(U.fmtLong(f.session.start))}${f.session.tbc ? '' : ' · ore ' + U.fmtTime(f.session.start)}</span>
+            <span class="feat-count" aria-hidden="true" data-until="${f.session.start.getTime()}">${esc(U.until(f.session.start - now))}</span>
+          </button>
+        </section>` : '';
+
+      // Telefono: tutto in colonna. Computer: a sinistra la prossima gara e "Più avanti", a destra i giorni
       return `
         <div class="page-head">
           <h1 id="page-title" tabindex="-1">Prossimi</h1>
           <p>${esc(fmtDayHead(now))}</p>
         </div>
         ${this.notices(o.notices)}
-        <div class="up-grid">${live}${days}${empty}${later}${failed}</div>`;
+        <div class="up-layout">
+          ${featured ? `<div class="up-feat-area">${featured}</div>` : ''}
+          <div class="up-week"><div class="up-grid">${live}${days}${empty}${failed}</div></div>
+          ${later ? `<div class="up-later-area">${later}</div>` : ''}
+        </div>`;
     },
 
     /* ---------------- Calendario del weekend ---------------- */
@@ -340,7 +360,7 @@
         return `
         <tr${cls ? ` class="${cls}"` : ''}>
           <td class="pos">${esc(r.pos)}${cls === 'through' ? '<span class="sr-only">, passa in Q2</span>' : ''}</td>
-          <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}><b>${esc(r.name)}</b><small>${esc(r.team)}</small></td>
+          <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}><b>${esc(r.name)}</b><small>${esc(U.shortTeam(r.team))}</small></td>
           <td class="val${r.out ? ' out' : ''}">${esc(r.value)}</td>
         </tr>`;
       }).join('');
@@ -373,7 +393,7 @@
           return `
           <tr${Number(r.pos) <= 3 ? ' class="podium"' : ''}>
             <td class="pos">${esc(r.pos)}</td>
-            <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}><b>${esc(r.name)}</b>${r.team ? `<small>${esc(r.team)}</small>` : ''}</td>
+            <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}><b>${esc(r.name)}</b>${r.team ? `<small>${esc(U.shortTeam(r.team))}</small>` : ''}</td>
             <td class="pts">${U.points(r.points)}${gap > 0 ? `<small class="gap"><span aria-hidden="true">−</span><span class="sr-only">a </span>${U.points(gap)}<span class="sr-only"> punti dal primo</span></small>` : ''}</td>
           </tr>`;
         }).join('');

@@ -23,9 +23,9 @@
 :root {
   color-scheme: dark;
   --bg: #0b0b0d;
-  --surface: #17171a;
-  --surface-2: #222226;
-  --line: #2a2a2f;
+  --surface: #1b1b1f;         /* staccata dallo sfondo anche sotto il sole */
+  --surface-2: #27272c;
+  --line: #303036;
   --text: #f4f4f6;
   --muted: #a1a1aa;
   --live: #f87171;            /* "in corso": rosso, distinto dal verde della MotoGP */
@@ -123,7 +123,7 @@ h1:focus, h2:focus { outline: none; }
 .topbar-row { display: flex; align-items: center; gap: var(--s3); }
 
 .brand { display: inline-flex; align-items: center; gap: var(--s2); font-weight: 800; font-size: 1.1rem; letter-spacing: -0.02em; }
-.brand-dot { width: .6rem; height: .6rem; border-radius: 50%; background: var(--series-text); }
+.brand-mark { width: 1.6rem; height: 1.6rem; flex: none; border-radius: 7px; box-shadow: 0 0 0 1px rgba(128, 128, 128, .25); }
 
 .actions { display: flex; gap: var(--s1); margin-left: auto; }
 .icon-btn {
@@ -211,6 +211,18 @@ h1:focus, h2:focus { outline: none; }
   body { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
 }
 @media (min-width: 960px) { .tabbar { margin-left: var(--s4); } }
+
+/* Telefono: la barra in alto scorre via con la pagina (le sezioni sono nella barra in basso),
+   così campionato e classe non occupano un terzo dello schermo. Resta solo una striscia
+   dietro l'orologio dell'iPhone, perché il testo non ci passi sotto. */
+@media (max-width: 959px) {
+  .topbar { position: relative; }
+  body::before {
+    content: ""; position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+    height: env(safe-area-inset-top);
+    background: var(--bg);
+  }
+}
 
 /* ---------- Layout: una colonna, due colonne da 960 px ---------- */
 .layout { display: block; }
@@ -621,3 +633,42 @@ legend { font-weight: 700; margin-bottom: var(--s2); padding: 0; }
 }
 .notice p { margin: 0; }
 .notice p + p { margin-top: var(--s2); }
+
+/* ---------- Prossimi: prossima gara in evidenza ---------- */
+.up-layout { display: grid; gap: var(--s5); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.up-layout > * > .group, .up-layout .up-feat { margin: 0; }
+@media (min-width: 960px) {
+  .up-layout {
+    grid-template-columns: minmax(20rem, 30%) minmax(0, 1fr);
+    grid-template-areas: "feat week" "later week";
+    gap: var(--s5) clamp(var(--s6), 3vw, 3.5rem);
+  }
+  .up-feat-area { grid-area: feat; }
+  .up-week { grid-area: week; grid-row: 1 / span 2; }
+  .up-later-area { grid-area: later; }
+  /* Nella colonna dei giorni: con un giorno solo occupa tutta la larghezza */
+  .up-week .up-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+  /* Senza riquadro in evidenza "Più avanti" sale in cima alla colonna di sinistra */
+  .up-layout:not(:has(.up-feat-area)) { grid-template-areas: "later week"; }
+}
+
+.feat-card {
+  width: 100%;
+  display: grid; gap: .2rem; justify-items: start;
+  padding: var(--s4) var(--s4) var(--s4) calc(var(--s4) + 4px);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: inset 4px 0 0 var(--c);
+  text-align: left;
+}
+.feat-card:hover { background: var(--surface-2); }
+.feat-top { display: flex; align-items: center; gap: var(--s2); font-weight: 700; }
+.feat-name { display: flex; align-items: center; gap: var(--s2); margin-top: var(--s2); font-size: 1.25rem; line-height: 1.2; }
+.feat-name b { font-weight: 800; letter-spacing: -0.015em; }
+.feat-flag .flag { width: 1.75rem; height: 1.3rem; }
+.feat-when { color: var(--muted); font-size: .9rem; }
+.feat-count {
+  margin-top: var(--s3);
+  font-size: 2rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1;
+  font-variant-numeric: tabular-nums;
+}

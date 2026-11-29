@@ -115,7 +115,8 @@
   function renderChrome() {
     $views.innerHTML = V.seg(VIEWS, state.view, 'view');
 
-    $seriesBar.hidden = state.view === 'upcoming';
+    // Nascosto in Prossimi (tutti i campionati insieme) e, sul telefono, dentro una classifica di sessione
+    $seriesBar.hidden = state.view === 'upcoming' || (!isWide() && state.view === 'races' && state.sessionIdx !== null);
     $tabs.innerHTML = V.seg(Paddock.groups.map(g => ({ id: g.id, label: g.label, theme: { ...Paddock.series[g.series[0]].theme, badge: 'solid' } })), state.groupId, 'group');
     const g = group();
     $classes.hidden = g.series.length < 2;
@@ -297,11 +298,16 @@
     const now = Date.now();
     const week = thisWeek();
     const live = [], items = [], later = [], failed = [];
+    let featured = null;      // la prossima gara di tutti i campionati, anche oltre questa settimana
 
     upcomingSeries().forEach(id => {
       const s = Paddock.series[id];
       const d = state.data[id];
       if (!d) { failed.push(s); return; }
+      d.weekends.forEach((w, wi) => w.sessions.forEach((sess, si) => {
+        if (sess.kind !== 'race' || !isVisible(sess) || sess.start.getTime() <= now) return;
+        if (!featured || sess.start < featured.session.start) featured = { series: s, weekend: w, session: sess, key: `${id}:${wi}:${si}` };
+      }));
       let found = false;
       d.weekends.forEach((w, wi) => w.sessions.forEach((sess, si) => {
         const t0 = sess.start.getTime(), t1 = sess.end.getTime();
@@ -319,7 +325,7 @@
 
     items.sort((a, b) => a.session.start - b.session.start);
     later.sort((a, b) => a.at - b.at);
-    $app.innerHTML = V.upcoming({ live, items, later, failed, notices: healthNotices(upcomingSeries()) });
+    $app.innerHTML = V.upcoming({ live, items, later, failed, featured, notices: healthNotices(upcomingSeries()) });
   }
 
   /** Riga di "Più avanti" per un campionato a stagione finita */

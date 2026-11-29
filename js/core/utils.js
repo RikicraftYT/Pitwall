@@ -134,6 +134,17 @@
       return Number(n || 0).toLocaleString(locale, { maximumFractionDigits: 1 });
     },
 
+    /**
+     * Nome della squadra senza le parole che non aiutano a riconoscerla, in fondo al nome:
+     * "SuperFile Trackhouse MotoGP Team" -> "SuperFile Trackhouse", "Aprilia Racing" -> "Aprilia".
+     * Su telefono i nomi interi venivano tagliati a metà.
+     */
+    shortTeam(name) {
+      const words = String(name || '').trim().split(/\s+/);
+      while (words.length > 1 && /^(team|racing|motogp|moto2|moto3|worldsbk)$/i.test(words[words.length - 1])) words.pop();
+      return words.join(' ');
+    },
+
     /** "VERSTAPPEN" -> "Verstappen" */
     titleCase(s) {
       return (s || '').toLowerCase().replace(/(^|[\s-])\S/g, c => c.toUpperCase());

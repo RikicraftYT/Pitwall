@@ -3,6 +3,7 @@
  "sessions": {
   "FP1": {
    "final": true,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -11,7 +12,9 @@
      "team": "CFMOTO Power Electronics Aspar Team",
      "color": "#0CA9B3",
      "value": "1:56.784",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -19,7 +22,9 @@
      "team": "BETA Tools SpeedRS Team",
      "color": "#148DBC",
      "value": "+0.139",
-     "out": false
+     "out": false,
+     "gapMs": 139,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -27,7 +32,9 @@
      "team": "BLU CRU Pramac Yamaha Moto2",
      "color": "#173A72",
      "value": "+0.186",
-     "out": false
+     "out": false,
+     "gapMs": 186,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -35,7 +42,9 @@
      "team": "LIQUI MOLY Dynavolt Intact GP",
      "color": "#54545A",
      "value": "+0.243",
-     "out": false
+     "out": false,
+     "gapMs": 243,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -43,7 +52,9 @@
      "team": "BETA Tools SpeedRS Team",
      "color": "#148DBC",
      "value": "+0.391",
-     "out": false
+     "out": false,
+     "gapMs": 391,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -51,7 +62,9 @@
      "team": "KLINT Racing Team",
      "color": "#7CD7BC",
      "value": "+0.520",
-     "out": false
+     "out": false,
+     "gapMs": 520,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -59,7 +72,9 @@
      "team": "KLINT Racing Team",
      "color": "#7CD7BC",
      "value": "+0.556",
-     "out": false
+     "out": false,
+     "gapMs": 556,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -67,7 +82,9 @@
      "team": "QJMOTOR - MSI",
      "color": "#C70026",
      "value": "+0.613",
-     "out": false
+     "out": false,
+     "gapMs": 613,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -75,7 +92,9 @@
      "team": "CFMOTO Power Electronics Aspar Team",
      "color": "#0CA9B3",
      "value": "+0.622",
-     "out": false
+     "out": false,
+     "gapMs": 622,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -83,7 +102,9 @@
      "team": "ITALJET Gresini Moto2",
      "color": "#9EABE2",
      "value": "+0.666",
-     "out": false
+     "out": false,
+     "gapMs": 666,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -91,7 +112,9 @@
      "team": "OnlyFans American Racing Team",
      "color": "#132EAA",
      "value": "+0.704",
-     "out": false
+     "out": false,
+     "gapMs": 704,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -99,7 +122,9 @@
      "team": "LIQUI MOLY Dynavolt Intact GP",
      "color": "#54545A",
      "value": "+0.800",
-     "out": false
+     "out": false,
+     "gapMs": 800,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -107,7 +132,9 @@
      "team": "OnlyFans American Racing Team",
      "color": "#132EAA",
      "value": "+0.936",
-     "out": false
+     "out": false,
+     "gapMs": 936,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -115,7 +142,9 @@
      "team": "REDS Fantic Racing",
      "color": "#B2BAB9",
      "value": "+0.955",
-     "out": false
+     "out": false,
+     "gapMs": 955,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -123,7 +152,9 @@
      "team": "Italtrans Racing Team",
      "color": "#1B6FA7",
      "value": "+0.963",
-     "out": false
+     "out": false,
+     "gapMs": 963,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -131,7 +162,9 @@
      "team": "Red Bull KTM Ajo",
      "color": "#F35C06",
      "value": "+0.974",
-     "out": false
+     "out": false,
+     "gapMs": 974,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -139,7 +172,9 @@
      "team": "BLU CRU Pramac Yamaha Moto2",
      "color": "#173A72",
      "value": "+1.071",
-     "out": false
+     "out": false,
+     "gapMs": 1071,
+     "lapsBehind": 0
     },
     {
      "pos": 18,
@@ -147,7 +182,9 @@
      "team": "REDS Fantic Racing",
      "color": "#B2BAB9",
      "value": "+1.075",
-     "out": false
+     "out": false,
+     "gapMs": 1075,
+     "lapsBehind": 0
     },
     {
      "pos": 19,
@@ -155,7 +192,9 @@
      "team": "Red Bull KTM Ajo",
      "color": "#F35C06",
      "value": "+1.293",
-     "out": false
+     "out": false,
+     "gapMs": 1293,
+     "lapsBehind": 0
     },
     {
      "pos": 20,
@@ -163,7 +202,9 @@
      "team": "Idemitsu Honda Team Asia",
      "color": "#FFFFFF",
      "value": "+1.311",
-     "out": false
+     "out": false,
+     "gapMs": 1311,
+     "lapsBehind": 0
     },
     {
      "pos": 21,
@@ -171,7 +212,9 @@
      "team": "Italtrans Racing Team",
      "color": "#1B6FA7",
      "value": "+1.351",
-     "out": false
+     "out": false,
+     "gapMs": 1351,
+     "lapsBehind": 0
     },
     {
      "pos": 22,
@@ -179,7 +222,9 @@
      "team": "QJMOTOR - MSI",
      "color": "#C70026",
      "value": "+1.451",
-     "out": false
+     "out": false,
+     "gapMs": 1451,
+     "lapsBehind": 0
     },
     {
      "pos": 23,
@@ -187,15 +232,19 @@
      "team": "Momoven Idrofoglia RW Racing Team",
      "color": "#DE5223",
      "value": "+1.531",
-     "out": false
+     "out": false,
+     "gapMs": 1531,
+     "lapsBehind": 0
     },
     {
      "pos": 24,
-     "name": "Deniz Öncü",
+     "name": "Deniz öncü",
      "team": "ELF Marc VDS Racing Team",
      "color": "#622338",
      "value": "+1.789",
-     "out": false
+     "out": false,
+     "gapMs": 1789,
+     "lapsBehind": 0
     },
     {
      "pos": 25,
@@ -203,7 +252,9 @@
      "team": "Idemitsu Honda Team Asia",
      "color": "#FFFFFF",
      "value": "+1.835",
-     "out": false
+     "out": false,
+     "gapMs": 1835,
+     "lapsBehind": 0
     },
     {
      "pos": 26,
@@ -211,7 +262,9 @@
      "team": "Momoven Idrofoglia RW Racing Team",
      "color": "#DE5223",
      "value": "+1.946",
-     "out": false
+     "out": false,
+     "gapMs": 1946,
+     "lapsBehind": 0
     },
     {
      "pos": 27,
@@ -219,12 +272,20 @@
      "team": "ITALJET Gresini Moto2",
      "color": "#9EABE2",
      "value": "+3.333",
-     "out": false
+     "out": false,
+     "gapMs": 3333,
+     "lapsBehind": 0
     }
-   ]
+   ],
+   "lapRecord": {
+    "name": "Manuel Gonzalez",
+    "time": "1:56.301",
+    "year": 2025
+   }
   },
   "PR": {
    "final": true,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -233,7 +294,9 @@
      "team": "CFMOTO Power Electronics Aspar Team",
      "color": "#0CA9B3",
      "value": "1:55.897",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -241,7 +304,9 @@
      "team": "OnlyFans American Racing Team",
      "color": "#132EAA",
      "value": "+0.199",
-     "out": false
+     "out": false,
+     "gapMs": 199,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -249,7 +314,9 @@
      "team": "BLU CRU Pramac Yamaha Moto2",
      "color": "#173A72",
      "value": "+0.239",
-     "out": false
+     "out": false,
+     "gapMs": 239,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -257,7 +324,9 @@
      "team": "LIQUI MOLY Dynavolt Intact GP",
      "color": "#54545A",
      "value": "+0.249",
-     "out": false
+     "out": false,
+     "gapMs": 249,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -265,7 +334,9 @@
      "team": "BETA Tools SpeedRS Team",
      "color": "#148DBC",
      "value": "+0.287",
-     "out": false
+     "out": false,
+     "gapMs": 287,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -273,7 +344,9 @@
      "team": "LIQUI MOLY Dynavolt Intact GP",
      "color": "#54545A",
      "value": "+0.458",
-     "out": false
+     "out": false,
+     "gapMs": 458,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -281,7 +354,9 @@
      "team": "CFMOTO Power Electronics Aspar Team",
      "color": "#0CA9B3",
      "value": "+0.487",
-     "out": false
+     "out": false,
+     "gapMs": 487,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -289,7 +364,9 @@
      "team": "Red Bull KTM Ajo",
      "color": "#F35C06",
      "value": "+0.515",
-     "out": false
+     "out": false,
+     "gapMs": 515,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -297,7 +374,9 @@
      "team": "ITALJET Gresini Moto2",
      "color": "#9EABE2",
      "value": "+0.547",
-     "out": false
+     "out": false,
+     "gapMs": 547,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -305,7 +384,9 @@
      "team": "REDS Fantic Racing",
      "color": "#B2BAB9",
      "value": "+0.637",
-     "out": false
+     "out": false,
+     "gapMs": 637,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -313,7 +394,9 @@
      "team": "Red Bull KTM Ajo",
      "color": "#F35C06",
      "value": "+0.678",
-     "out": false
+     "out": false,
+     "gapMs": 678,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -321,7 +404,9 @@
      "team": "KLINT Racing Team",
      "color": "#7CD7BC",
      "value": "+0.681",
-     "out": false
+     "out": false,
+     "gapMs": 681,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -329,7 +414,9 @@
      "team": "KLINT Racing Team",
      "color": "#7CD7BC",
      "value": "+0.684",
-     "out": false
+     "out": false,
+     "gapMs": 684,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -337,7 +424,9 @@
      "team": "Italtrans Racing Team",
      "color": "#1B6FA7",
      "value": "+0.742",
-     "out": false
+     "out": false,
+     "gapMs": 742,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -345,7 +434,9 @@
      "team": "Italtrans Racing Team",
      "color": "#1B6FA7",
      "value": "+0.743",
-     "out": false
+     "out": false,
+     "gapMs": 743,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -353,7 +444,9 @@
      "team": "QJMOTOR - MSI",
      "color": "#C70026",
      "value": "+0.781",
-     "out": false
+     "out": false,
+     "gapMs": 781,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -361,7 +454,9 @@
      "team": "OnlyFans American Racing Team",
      "color": "#132EAA",
      "value": "+0.783",
-     "out": false
+     "out": false,
+     "gapMs": 783,
+     "lapsBehind": 0
     },
     {
      "pos": 18,
@@ -369,7 +464,9 @@
      "team": "Momoven Idrofoglia RW Racing Team",
      "color": "#DE5223",
      "value": "+0.808",
-     "out": false
+     "out": false,
+     "gapMs": 808,
+     "lapsBehind": 0
     },
     {
      "pos": 19,
@@ -377,7 +474,9 @@
      "team": "BETA Tools SpeedRS Team",
      "color": "#148DBC",
      "value": "+0.876",
-     "out": false
+     "out": false,
+     "gapMs": 876,
+     "lapsBehind": 0
     },
     {
      "pos": 20,
@@ -385,7 +484,9 @@
      "team": "Idemitsu Honda Team Asia",
      "color": "#FFFFFF",
      "value": "+0.907",
-     "out": false
+     "out": false,
+     "gapMs": 907,
+     "lapsBehind": 0
     },
     {
      "pos": 21,
@@ -393,15 +494,19 @@
      "team": "QJMOTOR - MSI",
      "color": "#C70026",
      "value": "+0.969",
-     "out": false
+     "out": false,
+     "gapMs": 969,
+     "lapsBehind": 0
     },
     {
      "pos": 22,
-     "name": "Deniz Öncü",
+     "name": "Deniz öncü",
      "team": "ELF Marc VDS Racing Team",
      "color": "#622338",
      "value": "+1.046",
-     "out": false
+     "out": false,
+     "gapMs": 1046,
+     "lapsBehind": 0
     },
     {
      "pos": 23,
@@ -409,7 +514,9 @@
      "team": "Momoven Idrofoglia RW Racing Team",
      "color": "#DE5223",
      "value": "+1.240",
-     "out": false
+     "out": false,
+     "gapMs": 1240,
+     "lapsBehind": 0
     },
     {
      "pos": 24,
@@ -417,7 +524,9 @@
      "team": "REDS Fantic Racing",
      "color": "#B2BAB9",
      "value": "+1.331",
-     "out": false
+     "out": false,
+     "gapMs": 1331,
+     "lapsBehind": 0
     },
     {
      "pos": 25,
@@ -425,7 +534,9 @@
      "team": "BLU CRU Pramac Yamaha Moto2",
      "color": "#173A72",
      "value": "+1.463",
-     "out": false
+     "out": false,
+     "gapMs": 1463,
+     "lapsBehind": 0
     },
     {
      "pos": 26,
@@ -433,7 +544,9 @@
      "team": "Idemitsu Honda Team Asia",
      "color": "#FFFFFF",
      "value": "+2.401",
-     "out": false
+     "out": false,
+     "gapMs": 2401,
+     "lapsBehind": 0
     },
     {
      "pos": 27,
@@ -441,12 +554,20 @@
      "team": "ITALJET Gresini Moto2",
      "color": "#9EABE2",
      "value": "+2.587",
-     "out": false
+     "out": false,
+     "gapMs": 2587,
+     "lapsBehind": 0
     }
-   ]
+   ],
+   "lapRecord": {
+    "name": "Daniel Holgado",
+    "time": "1:55.897",
+    "year": 2026
+   }
   },
   "FP2": {
    "final": true,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -455,7 +576,9 @@
      "team": "LIQUI MOLY Dynavolt Intact GP",
      "color": "#54545A",
      "value": "1:56.334",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -463,7 +586,9 @@
      "team": "BLU CRU Pramac Yamaha Moto2",
      "color": "#173A72",
      "value": "+0.088",
-     "out": false
+     "out": false,
+     "gapMs": 88,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -471,7 +596,9 @@
      "team": "LIQUI MOLY Dynavolt Intact GP",
      "color": "#54545A",
      "value": "+0.180",
-     "out": false
+     "out": false,
+     "gapMs": 180,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -479,7 +606,9 @@
      "team": "CFMOTO Power Electronics Aspar Team",
      "color": "#0CA9B3",
      "value": "+0.280",
-     "out": false
+     "out": false,
+     "gapMs": 280,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -487,7 +616,9 @@
      "team": "CFMOTO Power Electronics Aspar Team",
      "color": "#0CA9B3",
      "value": "+0.314",
-     "out": false
+     "out": false,
+     "gapMs": 314,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -495,7 +626,9 @@
      "team": "QJMOTOR - MSI",
      "color": "#C70026",
      "value": "+0.343",
-     "out": false
+     "out": false,
+     "gapMs": 343,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -503,7 +636,9 @@
      "team": "OnlyFans American Racing Team",
      "color": "#132EAA",
      "value": "+0.442",
-     "out": false
+     "out": false,
+     "gapMs": 442,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -511,7 +646,9 @@
      "team": "Red Bull KTM Ajo",
      "color": "#F35C06",
      "value": "+0.501",
-     "out": false
+     "out": false,
+     "gapMs": 501,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -519,7 +656,9 @@
      "team": "ITALJET Gresini Moto2",
      "color": "#9EABE2",
      "value": "+0.537",
-     "out": false
+     "out": false,
+     "gapMs": 537,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -527,7 +666,9 @@
      "team": "KLINT Racing Team",
      "color": "#7CD7BC",
      "value": "+0.608",
-     "out": false
+     "out": false,
+     "gapMs": 608,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -535,7 +676,9 @@
      "team": "OnlyFans American Racing Team",
      "color": "#132EAA",
      "value": "+0.616",
-     "out": false
+     "out": false,
+     "gapMs": 616,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -543,7 +686,9 @@
      "team": "BETA Tools SpeedRS Team",
      "color": "#148DBC",
      "value": "+0.638",
-     "out": false
+     "out": false,
+     "gapMs": 638,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -551,7 +696,9 @@
      "team": "Idemitsu Honda Team Asia",
      "color": "#FFFFFF",
      "value": "+0.692",
-     "out": false
+     "out": false,
+     "gapMs": 692,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -559,7 +706,9 @@
      "team": "Italtrans Racing Team",
      "color": "#1B6FA7",
      "value": "+0.698",
-     "out": false
+     "out": false,
+     "gapMs": 698,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -567,7 +716,9 @@
      "team": "Red Bull KTM Ajo",
      "color": "#F35C06",
      "value": "+0.709",
-     "out": false
+     "out": false,
+     "gapMs": 709,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -575,7 +726,9 @@
      "team": "REDS Fantic Racing",
      "color": "#B2BAB9",
      "value": "+0.734",
-     "out": false
+     "out": false,
+     "gapMs": 734,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -583,7 +736,9 @@
      "team": "BETA Tools SpeedRS Team",
      "color": "#148DBC",
      "value": "+0.750",
-     "out": false
+     "out": false,
+     "gapMs": 750,
+     "lapsBehind": 0
     },
     {
      "pos": 18,
@@ -591,7 +746,9 @@
      "team": "Italtrans Racing Team",
      "color": "#1B6FA7",
      "value": "+0.770",
-     "out": false
+     "out": false,
+     "gapMs": 770,
+     "lapsBehind": 0
     },
     {
      "pos": 19,
@@ -599,7 +756,9 @@
      "team": "KLINT Racing Team",
      "color": "#7CD7BC",
      "value": "+0.803",
-     "out": false
+     "out": false,
+     "gapMs": 803,
+     "lapsBehind": 0
     },
     {
      "pos": 20,
@@ -607,7 +766,9 @@
      "team": "Momoven Idrofoglia RW Racing Team",
      "color": "#DE5223",
      "value": "+0.823",
-     "out": false
+     "out": false,
+     "gapMs": 823,
+     "lapsBehind": 0
     },
     {
      "pos": 21,
@@ -615,7 +776,9 @@
      "team": "REDS Fantic Racing",
      "color": "#B2BAB9",
      "value": "+0.835",
-     "out": false
+     "out": false,
+     "gapMs": 835,
+     "lapsBehind": 0
     },
     {
      "pos": 22,
@@ -623,15 +786,19 @@
      "team": "QJMOTOR - MSI",
      "color": "#C70026",
      "value": "+0.927",
-     "out": false
+     "out": false,
+     "gapMs": 927,
+     "lapsBehind": 0
     },
     {
      "pos": 23,
-     "name": "Deniz Öncü",
+     "name": "Deniz öncü",
      "team": "ELF Marc VDS Racing Team",
      "color": "#622338",
      "value": "+0.948",
-     "out": false
+     "out": false,
+     "gapMs": 948,
+     "lapsBehind": 0
     },
     {
      "pos": 24,
@@ -639,7 +806,9 @@
      "team": "Idemitsu Honda Team Asia",
      "color": "#FFFFFF",
      "value": "+1.404",
-     "out": false
+     "out": false,
+     "gapMs": 1404,
+     "lapsBehind": 0
     },
     {
      "pos": 25,
@@ -647,7 +816,9 @@
      "team": "Momoven Idrofoglia RW Racing Team",
      "color": "#DE5223",
      "value": "+1.425",
-     "out": false
+     "out": false,
+     "gapMs": 1425,
+     "lapsBehind": 0
     },
     {
      "pos": 26,
@@ -655,7 +826,9 @@
      "team": "BLU CRU Pramac Yamaha Moto2",
      "color": "#173A72",
      "value": "+1.625",
-     "out": false
+     "out": false,
+     "gapMs": 1625,
+     "lapsBehind": 0
     },
     {
      "pos": 27,
@@ -663,12 +836,20 @@
      "team": "ITALJET Gresini Moto2",
      "color": "#9EABE2",
      "value": "+2.039",
-     "out": false
+     "out": false,
+     "gapMs": 2039,
+     "lapsBehind": 0
     }
-   ]
+   ],
+   "lapRecord": {
+    "name": "Daniel Holgado",
+    "time": "1:55.897",
+    "year": 2026
+   }
   },
   "Q1": {
    "final": true,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -677,7 +858,9 @@
      "team": "Italtrans Racing Team",
      "color": "#1B6FA7",
      "value": "1:55.971",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -685,7 +868,9 @@
      "team": "Momoven Idrofoglia RW Racing Team",
      "color": "#DE5223",
      "value": "+0.094",
-     "out": false
+     "out": false,
+     "gapMs": 94,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -693,7 +878,9 @@
      "team": "Momoven Idrofoglia RW Racing Team",
      "color": "#DE5223",
      "value": "+0.138",
-     "out": false
+     "out": false,
+     "gapMs": 138,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -701,7 +888,9 @@
      "team": "QJMOTOR - MSI",
      "color": "#C70026",
      "value": "+0.159",
-     "out": false
+     "out": false,
+     "gapMs": 159,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -709,7 +898,9 @@
      "team": "Idemitsu Honda Team Asia",
      "color": "#FFFFFF",
      "value": "+0.235",
-     "out": false
+     "out": false,
+     "gapMs": 235,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -717,7 +908,9 @@
      "team": "OnlyFans American Racing Team",
      "color": "#132EAA",
      "value": "+0.343",
-     "out": false
+     "out": false,
+     "gapMs": 343,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -725,7 +918,9 @@
      "team": "Idemitsu Honda Team Asia",
      "color": "#FFFFFF",
      "value": "+0.383",
-     "out": false
+     "out": false,
+     "gapMs": 383,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -733,7 +928,9 @@
      "team": "BLU CRU Pramac Yamaha Moto2",
      "color": "#173A72",
      "value": "+0.432",
-     "out": false
+     "out": false,
+     "gapMs": 432,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -741,7 +938,9 @@
      "team": "REDS Fantic Racing",
      "color": "#B2BAB9",
      "value": "+0.496",
-     "out": false
+     "out": false,
+     "gapMs": 496,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -749,7 +948,9 @@
      "team": "BETA Tools SpeedRS Team",
      "color": "#148DBC",
      "value": "+0.502",
-     "out": false
+     "out": false,
+     "gapMs": 502,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -757,15 +958,19 @@
      "team": "QJMOTOR - MSI",
      "color": "#C70026",
      "value": "+0.516",
-     "out": false
+     "out": false,
+     "gapMs": 516,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
-     "name": "Deniz Öncü",
+     "name": "Deniz öncü",
      "team": "ELF Marc VDS Racing Team",
      "color": "#622338",
      "value": "+0.929",
-     "out": false
+     "out": false,
+     "gapMs": 929,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -773,12 +978,20 @@
      "team": "ITALJET Gresini Moto2",
      "color": "#9EABE2",
      "value": "+1.685",
-     "out": false
+     "out": false,
+     "gapMs": 1685,
+     "lapsBehind": 0
     }
-   ]
+   ],
+   "lapRecord": {
+    "name": "Daniel Holgado",
+    "time": "1:55.897",
+    "year": 2026
+   }
   },
   "Q2": {
    "final": true,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -787,7 +1000,9 @@
      "team": "KLINT Racing Team",
      "color": "#7CD7BC",
      "value": "1:55.241",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -795,7 +1010,9 @@
      "team": "LIQUI MOLY Dynavolt Intact GP",
      "color": "#54545A",
      "value": "+0.126",
-     "out": false
+     "out": false,
+     "gapMs": 126,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -803,7 +1020,9 @@
      "team": "CFMOTO Power Electronics Aspar Team",
      "color": "#0CA9B3",
      "value": "+0.233",
-     "out": false
+     "out": false,
+     "gapMs": 233,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -811,7 +1030,9 @@
      "team": "BETA Tools SpeedRS Team",
      "color": "#148DBC",
      "value": "+0.239",
-     "out": false
+     "out": false,
+     "gapMs": 239,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -819,7 +1040,9 @@
      "team": "Red Bull KTM Ajo",
      "color": "#F35C06",
      "value": "+0.338",
-     "out": false
+     "out": false,
+     "gapMs": 338,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -827,7 +1050,9 @@
      "team": "LIQUI MOLY Dynavolt Intact GP",
      "color": "#54545A",
      "value": "+0.361",
-     "out": false
+     "out": false,
+     "gapMs": 361,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -835,7 +1060,9 @@
      "team": "BLU CRU Pramac Yamaha Moto2",
      "color": "#173A72",
      "value": "+0.528",
-     "out": false
+     "out": false,
+     "gapMs": 528,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -843,7 +1070,9 @@
      "team": "Red Bull KTM Ajo",
      "color": "#F35C06",
      "value": "+0.643",
-     "out": false
+     "out": false,
+     "gapMs": 643,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -851,7 +1080,9 @@
      "team": "Italtrans Racing Team",
      "color": "#1B6FA7",
      "value": "+0.658",
-     "out": false
+     "out": false,
+     "gapMs": 658,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -859,7 +1090,9 @@
      "team": "OnlyFans American Racing Team",
      "color": "#132EAA",
      "value": "+0.661",
-     "out": false
+     "out": false,
+     "gapMs": 661,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -867,7 +1100,9 @@
      "team": "REDS Fantic Racing",
      "color": "#B2BAB9",
      "value": "+0.691",
-     "out": false
+     "out": false,
+     "gapMs": 691,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -875,7 +1110,9 @@
      "team": "CFMOTO Power Electronics Aspar Team",
      "color": "#0CA9B3",
      "value": "+0.705",
-     "out": false
+     "out": false,
+     "gapMs": 705,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -883,7 +1120,9 @@
      "team": "Italtrans Racing Team",
      "color": "#1B6FA7",
      "value": "+0.822",
-     "out": false
+     "out": false,
+     "gapMs": 822,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -891,7 +1130,9 @@
      "team": "QJMOTOR - MSI",
      "color": "#C70026",
      "value": "+0.849",
-     "out": false
+     "out": false,
+     "gapMs": 849,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -899,7 +1140,9 @@
      "team": "Momoven Idrofoglia RW Racing Team",
      "color": "#DE5223",
      "value": "+0.938",
-     "out": false
+     "out": false,
+     "gapMs": 938,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -907,7 +1150,9 @@
      "team": "KLINT Racing Team",
      "color": "#7CD7BC",
      "value": "+1.040",
-     "out": false
+     "out": false,
+     "gapMs": 1040,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -915,7 +1160,9 @@
      "team": "ITALJET Gresini Moto2",
      "color": "#9EABE2",
      "value": "+1.075",
-     "out": false
+     "out": false,
+     "gapMs": 1075,
+     "lapsBehind": 0
     },
     {
      "pos": 18,
@@ -923,12 +1170,20 @@
      "team": "Momoven Idrofoglia RW Racing Team",
      "color": "#DE5223",
      "value": "+1.144",
-     "out": false
+     "out": false,
+     "gapMs": 1144,
+     "lapsBehind": 0
     }
-   ]
+   ],
+   "lapRecord": {
+    "name": "Alex Escrig",
+    "time": "1:55.241",
+    "year": 2026
+   }
   },
   "RAC": {
    "final": true,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -938,6 +1193,8 @@
      "color": "#0CA9B3",
      "value": "35:13.340",
      "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0,
      "points": 25,
      "maker": "Kalex"
     },
@@ -948,8 +1205,11 @@
      "color": "#C70026",
      "value": "+2.265",
      "out": false,
+     "gapMs": 2265,
+     "lapsBehind": 0,
      "points": 20,
-     "maker": "Kalex"
+     "maker": "Kalex",
+     "fastest": true
     },
     {
      "pos": 3,
@@ -958,6 +1218,8 @@
      "color": "#7CD7BC",
      "value": "+2.285",
      "out": false,
+     "gapMs": 2285,
+     "lapsBehind": 0,
      "points": 16,
      "maker": "Forward"
     },
@@ -968,6 +1230,8 @@
      "color": "#0CA9B3",
      "value": "+4.143",
      "out": false,
+     "gapMs": 4143,
+     "lapsBehind": 0,
      "points": 13,
      "maker": "Kalex"
     },
@@ -978,6 +1242,8 @@
      "color": "#1B6FA7",
      "value": "+4.962",
      "out": false,
+     "gapMs": 4962,
+     "lapsBehind": 0,
      "points": 11,
      "maker": "Kalex"
     },
@@ -988,6 +1254,8 @@
      "color": "#54545A",
      "value": "+8.396",
      "out": false,
+     "gapMs": 8396,
+     "lapsBehind": 0,
      "points": 10,
      "maker": "Kalex"
     },
@@ -998,6 +1266,8 @@
      "color": "#54545A",
      "value": "+9.034",
      "out": false,
+     "gapMs": 9034,
+     "lapsBehind": 0,
      "points": 9,
      "maker": "Kalex"
     },
@@ -1008,6 +1278,8 @@
      "color": "#F35C06",
      "value": "+9.237",
      "out": false,
+     "gapMs": 9237,
+     "lapsBehind": 0,
      "points": 8,
      "maker": "Kalex"
     },
@@ -1018,6 +1290,8 @@
      "color": "#132EAA",
      "value": "+9.362",
      "out": false,
+     "gapMs": 9362,
+     "lapsBehind": 0,
      "points": 7,
      "maker": "Kalex"
     },
@@ -1028,6 +1302,8 @@
      "color": "#148DBC",
      "value": "+10.470",
      "out": false,
+     "gapMs": 10470,
+     "lapsBehind": 0,
      "points": 6,
      "maker": "Boscoscuro"
     },
@@ -1038,6 +1314,8 @@
      "color": "#9EABE2",
      "value": "+12.104",
      "out": false,
+     "gapMs": 12104,
+     "lapsBehind": 0,
      "points": 5,
      "maker": "Kalex"
     },
@@ -1048,6 +1326,8 @@
      "color": "#1B6FA7",
      "value": "+16.080",
      "out": false,
+     "gapMs": 16080,
+     "lapsBehind": 0,
      "points": 4,
      "maker": "Kalex"
     },
@@ -1058,6 +1338,8 @@
      "color": "#132EAA",
      "value": "+17.263",
      "out": false,
+     "gapMs": 17263,
+     "lapsBehind": 0,
      "points": 3,
      "maker": "Kalex"
     },
@@ -1068,6 +1350,8 @@
      "color": "#DE5223",
      "value": "+18.943",
      "out": false,
+     "gapMs": 18943,
+     "lapsBehind": 0,
      "points": 2,
      "maker": "Kalex"
     },
@@ -1078,6 +1362,8 @@
      "color": "#B2BAB9",
      "value": "+20.052",
      "out": false,
+     "gapMs": 20052,
+     "lapsBehind": 0,
      "points": 1,
      "maker": "Kalex"
     },
@@ -1088,6 +1374,8 @@
      "color": "#148DBC",
      "value": "+21.516",
      "out": false,
+     "gapMs": 21516,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Boscoscuro"
     },
@@ -1098,6 +1386,8 @@
      "color": "#7CD7BC",
      "value": "+21.814",
      "out": false,
+     "gapMs": 21814,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Forward"
     },
@@ -1108,6 +1398,8 @@
      "color": "#B2BAB9",
      "value": "+25.968",
      "out": false,
+     "gapMs": 25968,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Kalex"
     },
@@ -1118,6 +1410,8 @@
      "color": "#173A72",
      "value": "+26.091",
      "out": false,
+     "gapMs": 26091,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Boscoscuro"
     },
@@ -1128,16 +1422,20 @@
      "color": "#C70026",
      "value": "+26.230",
      "out": false,
+     "gapMs": 26230,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Kalex"
     },
     {
      "pos": 21,
-     "name": "Deniz Öncü",
+     "name": "Deniz öncü",
      "team": "ELF Marc VDS Racing Team",
      "color": "#622338",
      "value": "+28.285",
      "out": false,
+     "gapMs": 28285,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Boscoscuro"
     },
@@ -1148,6 +1446,8 @@
      "color": "#FFFFFF",
      "value": "+30.997",
      "out": false,
+     "gapMs": 30997,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Kalex"
     },
@@ -1158,6 +1458,8 @@
      "color": "#9EABE2",
      "value": "+33.841",
      "out": false,
+     "gapMs": 33841,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Kalex"
     },
@@ -1168,6 +1470,7 @@
      "color": "#173A72",
      "value": "Ritirato",
      "out": true,
+     "laps": 14,
      "points": 0,
      "maker": "Boscoscuro"
     },
@@ -1178,6 +1481,7 @@
      "color": "#DE5223",
      "value": "Ritirato",
      "out": true,
+     "laps": 12,
      "points": 0,
      "maker": "Kalex"
     },
@@ -1188,6 +1492,7 @@
      "color": "#FFFFFF",
      "value": "Ritirato",
      "out": true,
+     "laps": 10,
      "points": 0,
      "maker": "Kalex"
     },
@@ -1198,11 +1503,22 @@
      "color": "#F35C06",
      "value": "Ritirato",
      "out": true,
+     "laps": 0,
      "points": 0,
      "maker": "Kalex"
     }
-   ]
+   ],
+   "fastestLap": {
+    "name": "Ivan Ortola",
+    "time": "1:56.488",
+    "lap": 5
+   },
+   "lapRecord": {
+    "name": "Alex Escrig",
+    "time": "1:55.241",
+    "year": 2026
+   }
   }
  },
- "updatedAt": "2026-11-08T19:26:11.383Z"
+ "updatedAt": "2026-11-29T16:16:17.353Z"
 }

@@ -3,6 +3,7 @@
  "sessions": {
   "FP1": {
    "final": true,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -11,7 +12,9 @@
      "team": "Liqui Moly Dynavolt Intact GP",
      "color": "#525354",
      "value": "1:58.708",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -19,7 +22,9 @@
      "team": "Red Bull KTM Ajo",
      "color": "#F05C06",
      "value": "+0.122",
-     "out": false
+     "out": false,
+     "gapMs": 122,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -27,7 +32,9 @@
      "team": "CODE Motorsports",
      "color": "#D90526",
      "value": "+0.142",
-     "out": false
+     "out": false,
+     "gapMs": 142,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -35,7 +42,9 @@
      "team": "Red Bull KTM Ajo",
      "color": "#F05C06",
      "value": "+0.302",
-     "out": false
+     "out": false,
+     "gapMs": 302,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -43,7 +52,9 @@
      "team": "Leopard Racing",
      "color": "#80D3CE",
      "value": "+0.331",
-     "out": false
+     "out": false,
+     "gapMs": 331,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -51,7 +62,9 @@
      "team": "Rivacold Snipers Team",
      "color": "#F7EC09",
      "value": "+0.410",
-     "out": false
+     "out": false,
+     "gapMs": 410,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -59,7 +72,9 @@
      "team": "Leopard Racing",
      "color": "#80D3CE",
      "value": "+0.413",
-     "out": false
+     "out": false,
+     "gapMs": 413,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -67,7 +82,9 @@
      "team": "SIC58 Squadra Corse",
      "color": "#D20F2A",
      "value": "+0.533",
-     "out": false
+     "out": false,
+     "gapMs": 533,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -75,7 +92,9 @@
      "team": "AEON Credit - MT Helmets - MSI",
      "color": "#F02D35",
      "value": "+0.560",
-     "out": false
+     "out": false,
+     "gapMs": 560,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -83,7 +102,9 @@
      "team": "LEVEL UP - MTA",
      "color": "#D04051",
      "value": "+0.775",
-     "out": false
+     "out": false,
+     "gapMs": 775,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -91,7 +112,9 @@
      "team": "AEON Credit - MT Helmets - MSI",
      "color": "#F02D35",
      "value": "+0.781",
-     "out": false
+     "out": false,
+     "gapMs": 781,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -99,7 +122,9 @@
      "team": "CFMOTO Viel Aspar Team",
      "color": "#0EA9AF",
      "value": "+0.790",
-     "out": false
+     "out": false,
+     "gapMs": 790,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -107,7 +132,9 @@
      "team": "GRYD Racing",
      "color": "#4692C1",
      "value": "+0.855",
-     "out": false
+     "out": false,
+     "gapMs": 855,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -115,7 +142,9 @@
      "team": "CFMOTO Viel Aspar Team",
      "color": "#0EA9AF",
      "value": "+0.883",
-     "out": false
+     "out": false,
+     "gapMs": 883,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -123,7 +152,9 @@
      "team": "CODE Motorsports",
      "color": "#D90526",
      "value": "+0.926",
-     "out": false
+     "out": false,
+     "gapMs": 926,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -131,7 +162,9 @@
      "team": "CIP Green Power",
      "color": "#7EDC62",
      "value": "+0.959",
-     "out": false
+     "out": false,
+     "gapMs": 959,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -139,7 +172,9 @@
      "team": "Red Bull KTM Tech3",
      "color": "#CA4E05",
      "value": "+1.234",
-     "out": false
+     "out": false,
+     "gapMs": 1234,
+     "lapsBehind": 0
     },
     {
      "pos": 18,
@@ -147,7 +182,9 @@
      "team": "LEVEL UP - MTA",
      "color": "#D04051",
      "value": "+1.272",
-     "out": false
+     "out": false,
+     "gapMs": 1272,
+     "lapsBehind": 0
     },
     {
      "pos": 19,
@@ -155,7 +192,9 @@
      "team": "Liqui Moly Dynavolt Intact GP",
      "color": "#525354",
      "value": "+1.454",
-     "out": false
+     "out": false,
+     "gapMs": 1454,
+     "lapsBehind": 0
     },
     {
      "pos": 20,
@@ -163,7 +202,9 @@
      "team": "Honda Team Asia",
      "color": "#FFFFFF",
      "value": "+1.522",
-     "out": false
+     "out": false,
+     "gapMs": 1522,
+     "lapsBehind": 0
     },
     {
      "pos": 21,
@@ -171,7 +212,9 @@
      "team": "Red Bull KTM Tech3",
      "color": "#CA4E05",
      "value": "+1.794",
-     "out": false
+     "out": false,
+     "gapMs": 1794,
+     "lapsBehind": 0
     },
     {
      "pos": 22,
@@ -179,7 +222,9 @@
      "team": "SIC58 Squadra Corse",
      "color": "#D20F2A",
      "value": "+1.899",
-     "out": false
+     "out": false,
+     "gapMs": 1899,
+     "lapsBehind": 0
     },
     {
      "pos": 23,
@@ -187,7 +232,9 @@
      "team": "Rivacold Snipers Team",
      "color": "#F7EC09",
      "value": "+1.925",
-     "out": false
+     "out": false,
+     "gapMs": 1925,
+     "lapsBehind": 0
     },
     {
      "pos": 24,
@@ -195,7 +242,9 @@
      "team": "CIP Green Power",
      "color": "#7EDC62",
      "value": "+1.962",
-     "out": false
+     "out": false,
+     "gapMs": 1962,
+     "lapsBehind": 0
     },
     {
      "pos": 25,
@@ -203,7 +252,9 @@
      "team": "GRYD Racing",
      "color": "#4692C1",
      "value": "+2.565",
-     "out": false
+     "out": false,
+     "gapMs": 2565,
+     "lapsBehind": 0
     },
     {
      "pos": 26,
@@ -211,12 +262,20 @@
      "team": "Honda Team Asia",
      "color": "#FFFFFF",
      "value": "+3.284",
-     "out": false
+     "out": false,
+     "gapMs": 3284,
+     "lapsBehind": 0
     }
-   ]
+   ],
+   "lapRecord": {
+    "name": "Jose Antonio Rueda",
+    "time": "1:56.361",
+    "year": 2025
+   }
   },
   "PR": {
    "final": true,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -225,7 +284,9 @@
      "team": "Liqui Moly Dynavolt Intact GP",
      "color": "#525354",
      "value": "1:57.473",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -233,7 +294,9 @@
      "team": "Red Bull KTM Tech3",
      "color": "#CA4E05",
      "value": "+0.079",
-     "out": false
+     "out": false,
+     "gapMs": 79,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -241,7 +304,9 @@
      "team": "Red Bull KTM Tech3",
      "color": "#CA4E05",
      "value": "+0.454",
-     "out": false
+     "out": false,
+     "gapMs": 454,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -249,7 +314,9 @@
      "team": "Leopard Racing",
      "color": "#80D3CE",
      "value": "+0.465",
-     "out": false
+     "out": false,
+     "gapMs": 465,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -257,7 +324,9 @@
      "team": "Red Bull KTM Ajo",
      "color": "#F05C06",
      "value": "+0.472",
-     "out": false
+     "out": false,
+     "gapMs": 472,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -265,7 +334,9 @@
      "team": "SIC58 Squadra Corse",
      "color": "#D20F2A",
      "value": "+0.507",
-     "out": false
+     "out": false,
+     "gapMs": 507,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -273,7 +344,9 @@
      "team": "Rivacold Snipers Team",
      "color": "#F7EC09",
      "value": "+0.638",
-     "out": false
+     "out": false,
+     "gapMs": 638,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -281,7 +354,9 @@
      "team": "CFMOTO Viel Aspar Team",
      "color": "#0EA9AF",
      "value": "+0.641",
-     "out": false
+     "out": false,
+     "gapMs": 641,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -289,7 +364,9 @@
      "team": "LEVEL UP - MTA",
      "color": "#D04051",
      "value": "+0.729",
-     "out": false
+     "out": false,
+     "gapMs": 729,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -297,7 +374,9 @@
      "team": "Leopard Racing",
      "color": "#80D3CE",
      "value": "+0.729",
-     "out": false
+     "out": false,
+     "gapMs": 729,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -305,7 +384,9 @@
      "team": "CFMOTO Viel Aspar Team",
      "color": "#0EA9AF",
      "value": "+0.820",
-     "out": false
+     "out": false,
+     "gapMs": 820,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -313,7 +394,9 @@
      "team": "CIP Green Power",
      "color": "#7EDC62",
      "value": "+0.860",
-     "out": false
+     "out": false,
+     "gapMs": 860,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -321,7 +404,9 @@
      "team": "GRYD Racing",
      "color": "#4692C1",
      "value": "+0.878",
-     "out": false
+     "out": false,
+     "gapMs": 878,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -329,7 +414,9 @@
      "team": "AEON Credit - MT Helmets - MSI",
      "color": "#F02D35",
      "value": "+0.889",
-     "out": false
+     "out": false,
+     "gapMs": 889,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -337,7 +424,9 @@
      "team": "CIP Green Power",
      "color": "#7EDC62",
      "value": "+0.899",
-     "out": false
+     "out": false,
+     "gapMs": 899,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -345,7 +434,9 @@
      "team": "Liqui Moly Dynavolt Intact GP",
      "color": "#525354",
      "value": "+0.945",
-     "out": false
+     "out": false,
+     "gapMs": 945,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -353,7 +444,9 @@
      "team": "Red Bull KTM Ajo",
      "color": "#F05C06",
      "value": "+0.992",
-     "out": false
+     "out": false,
+     "gapMs": 992,
+     "lapsBehind": 0
     },
     {
      "pos": 18,
@@ -361,7 +454,9 @@
      "team": "CODE Motorsports",
      "color": "#D90526",
      "value": "+1.030",
-     "out": false
+     "out": false,
+     "gapMs": 1030,
+     "lapsBehind": 0
     },
     {
      "pos": 19,
@@ -369,7 +464,9 @@
      "team": "GRYD Racing",
      "color": "#4692C1",
      "value": "+1.152",
-     "out": false
+     "out": false,
+     "gapMs": 1152,
+     "lapsBehind": 0
     },
     {
      "pos": 20,
@@ -377,7 +474,9 @@
      "team": "Honda Team Asia",
      "color": "#FFFFFF",
      "value": "+1.187",
-     "out": false
+     "out": false,
+     "gapMs": 1187,
+     "lapsBehind": 0
     },
     {
      "pos": 21,
@@ -385,7 +484,9 @@
      "team": "AEON Credit - MT Helmets - MSI",
      "color": "#F02D35",
      "value": "+1.266",
-     "out": false
+     "out": false,
+     "gapMs": 1266,
+     "lapsBehind": 0
     },
     {
      "pos": 22,
@@ -393,7 +494,9 @@
      "team": "SIC58 Squadra Corse",
      "color": "#D20F2A",
      "value": "+1.341",
-     "out": false
+     "out": false,
+     "gapMs": 1341,
+     "lapsBehind": 0
     },
     {
      "pos": 23,
@@ -401,7 +504,9 @@
      "team": "Rivacold Snipers Team",
      "color": "#F7EC09",
      "value": "+1.388",
-     "out": false
+     "out": false,
+     "gapMs": 1388,
+     "lapsBehind": 0
     },
     {
      "pos": 24,
@@ -409,7 +514,9 @@
      "team": "LEVEL UP - MTA",
      "color": "#D04051",
      "value": "+1.864",
-     "out": false
+     "out": false,
+     "gapMs": 1864,
+     "lapsBehind": 0
     },
     {
      "pos": 25,
@@ -417,7 +524,9 @@
      "team": "Honda Team Asia",
      "color": "#FFFFFF",
      "value": "+3.390",
-     "out": false
+     "out": false,
+     "gapMs": 3390,
+     "lapsBehind": 0
     },
     {
      "pos": 26,
@@ -425,12 +534,20 @@
      "team": "CODE Motorsports",
      "color": "#D90526",
      "value": "+3.444",
-     "out": false
+     "out": false,
+     "gapMs": 3444,
+     "lapsBehind": 0
     }
-   ]
+   ],
+   "lapRecord": {
+    "name": "Jose Antonio Rueda",
+    "time": "1:56.361",
+    "year": 2025
+   }
   },
   "FP2": {
    "final": true,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -439,7 +556,9 @@
      "team": "Liqui Moly Dynavolt Intact GP",
      "color": "#525354",
      "value": "1:57.259",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -447,7 +566,9 @@
      "team": "Leopard Racing",
      "color": "#80D3CE",
      "value": "+0.049",
-     "out": false
+     "out": false,
+     "gapMs": 49,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -455,7 +576,9 @@
      "team": "CFMOTO Viel Aspar Team",
      "color": "#0EA9AF",
      "value": "+0.140",
-     "out": false
+     "out": false,
+     "gapMs": 140,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -463,7 +586,9 @@
      "team": "Red Bull KTM Tech3",
      "color": "#CA4E05",
      "value": "+0.257",
-     "out": false
+     "out": false,
+     "gapMs": 257,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -471,7 +596,9 @@
      "team": "CFMOTO Viel Aspar Team",
      "color": "#0EA9AF",
      "value": "+0.268",
-     "out": false
+     "out": false,
+     "gapMs": 268,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -479,7 +606,9 @@
      "team": "Red Bull KTM Ajo",
      "color": "#F05C06",
      "value": "+0.344",
-     "out": false
+     "out": false,
+     "gapMs": 344,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -487,7 +616,9 @@
      "team": "Red Bull KTM Ajo",
      "color": "#F05C06",
      "value": "+0.614",
-     "out": false
+     "out": false,
+     "gapMs": 614,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -495,7 +626,9 @@
      "team": "CIP Green Power",
      "color": "#7EDC62",
      "value": "+0.676",
-     "out": false
+     "out": false,
+     "gapMs": 676,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -503,7 +636,9 @@
      "team": "LEVEL UP - MTA",
      "color": "#D04051",
      "value": "+0.836",
-     "out": false
+     "out": false,
+     "gapMs": 836,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -511,7 +646,9 @@
      "team": "CODE Motorsports",
      "color": "#D90526",
      "value": "+0.850",
-     "out": false
+     "out": false,
+     "gapMs": 850,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -519,7 +656,9 @@
      "team": "GRYD Racing",
      "color": "#4692C1",
      "value": "+0.928",
-     "out": false
+     "out": false,
+     "gapMs": 928,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -527,7 +666,9 @@
      "team": "CODE Motorsports",
      "color": "#D90526",
      "value": "+1.082",
-     "out": false
+     "out": false,
+     "gapMs": 1082,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -535,7 +676,9 @@
      "team": "Rivacold Snipers Team",
      "color": "#F7EC09",
      "value": "+1.082",
-     "out": false
+     "out": false,
+     "gapMs": 1082,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -543,7 +686,9 @@
      "team": "CIP Green Power",
      "color": "#7EDC62",
      "value": "+1.131",
-     "out": false
+     "out": false,
+     "gapMs": 1131,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -551,7 +696,9 @@
      "team": "Red Bull KTM Tech3",
      "color": "#CA4E05",
      "value": "+1.286",
-     "out": false
+     "out": false,
+     "gapMs": 1286,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -559,7 +706,9 @@
      "team": "Liqui Moly Dynavolt Intact GP",
      "color": "#525354",
      "value": "+1.338",
-     "out": false
+     "out": false,
+     "gapMs": 1338,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -567,7 +716,9 @@
      "team": "SIC58 Squadra Corse",
      "color": "#D20F2A",
      "value": "+1.444",
-     "out": false
+     "out": false,
+     "gapMs": 1444,
+     "lapsBehind": 0
     },
     {
      "pos": 18,
@@ -575,7 +726,9 @@
      "team": "GRYD Racing",
      "color": "#4692C1",
      "value": "+1.542",
-     "out": false
+     "out": false,
+     "gapMs": 1542,
+     "lapsBehind": 0
     },
     {
      "pos": 19,
@@ -583,7 +736,9 @@
      "team": "SIC58 Squadra Corse",
      "color": "#D20F2A",
      "value": "+1.638",
-     "out": false
+     "out": false,
+     "gapMs": 1638,
+     "lapsBehind": 0
     },
     {
      "pos": 20,
@@ -591,7 +746,9 @@
      "team": "Honda Team Asia",
      "color": "#FFFFFF",
      "value": "+1.657",
-     "out": false
+     "out": false,
+     "gapMs": 1657,
+     "lapsBehind": 0
     },
     {
      "pos": 21,
@@ -599,7 +756,9 @@
      "team": "AEON Credit - MT Helmets - MSI",
      "color": "#F02D35",
      "value": "+1.663",
-     "out": false
+     "out": false,
+     "gapMs": 1663,
+     "lapsBehind": 0
     },
     {
      "pos": 22,
@@ -607,7 +766,9 @@
      "team": "LEVEL UP - MTA",
      "color": "#D04051",
      "value": "+1.667",
-     "out": false
+     "out": false,
+     "gapMs": 1667,
+     "lapsBehind": 0
     },
     {
      "pos": 23,
@@ -615,7 +776,9 @@
      "team": "Rivacold Snipers Team",
      "color": "#F7EC09",
      "value": "+1.963",
-     "out": false
+     "out": false,
+     "gapMs": 1963,
+     "lapsBehind": 0
     },
     {
      "pos": 24,
@@ -623,7 +786,9 @@
      "team": "Leopard Racing",
      "color": "#80D3CE",
      "value": "+2.051",
-     "out": false
+     "out": false,
+     "gapMs": 2051,
+     "lapsBehind": 0
     },
     {
      "pos": 25,
@@ -631,7 +796,9 @@
      "team": "AEON Credit - MT Helmets - MSI",
      "color": "#F02D35",
      "value": "+2.163",
-     "out": false
+     "out": false,
+     "gapMs": 2163,
+     "lapsBehind": 0
     },
     {
      "pos": 26,
@@ -639,9 +806,16 @@
      "team": "Honda Team Asia",
      "color": "#FFFFFF",
      "value": "+2.653",
-     "out": false
+     "out": false,
+     "gapMs": 2653,
+     "lapsBehind": 0
     }
-   ]
+   ],
+   "lapRecord": {
+    "name": "Jose Antonio Rueda",
+    "time": "1:56.361",
+    "year": 2025
+   }
   },
   "Q1": {
    "final": true,
@@ -1162,5 +1336,5 @@
    ]
   }
  },
- "updatedAt": "2026-10-28T19:55:38.455Z"
+ "updatedAt": "2026-11-29T16:17:10.585Z"
 }

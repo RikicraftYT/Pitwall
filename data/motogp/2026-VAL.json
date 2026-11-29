@@ -979,6 +979,7 @@
   },
   "RAC": {
    "final": false,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -988,8 +989,11 @@
      "color": "#008DD2",
      "value": "40:46.900",
      "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0,
      "points": 25,
-     "maker": "Aprilia"
+     "maker": "Aprilia",
+     "fastest": true
     },
     {
      "pos": 2,
@@ -998,6 +1002,8 @@
      "color": "#C51E14",
      "value": "+2.200",
      "out": false,
+     "gapMs": 2200,
+     "lapsBehind": 0,
      "points": 20,
      "maker": "Ducati"
     },
@@ -1008,6 +1014,8 @@
      "color": "#F37021",
      "value": "+2.418",
      "out": false,
+     "gapMs": 2418,
+     "lapsBehind": 0,
      "points": 16,
      "maker": "KTM"
     },
@@ -1018,6 +1026,8 @@
      "color": "#8A2BE2",
      "value": "+3.660",
      "out": false,
+     "gapMs": 3660,
+     "lapsBehind": 0,
      "points": 13,
      "maker": "Aprilia"
     },
@@ -1028,6 +1038,8 @@
      "color": "#8A2BE2",
      "value": "+7.555",
      "out": false,
+     "gapMs": 7555,
+     "lapsBehind": 0,
      "points": 11,
      "maker": "Aprilia"
     },
@@ -1038,6 +1050,8 @@
      "color": "#008DD2",
      "value": "+10.309",
      "out": false,
+     "gapMs": 10309,
+     "lapsBehind": 0,
      "points": 10,
      "maker": "Aprilia"
     },
@@ -1048,6 +1062,8 @@
      "color": "#92A8D1",
      "value": "+11.687",
      "out": false,
+     "gapMs": 11687,
+     "lapsBehind": 0,
      "points": 9,
      "maker": "Ducati"
     },
@@ -1058,6 +1074,8 @@
      "color": "#E96B1E",
      "value": "+16.274",
      "out": false,
+     "gapMs": 16274,
+     "lapsBehind": 0,
      "points": 8,
      "maker": "KTM"
     },
@@ -1068,6 +1086,8 @@
      "color": "#CCFF00",
      "value": "+18.593",
      "out": false,
+     "gapMs": 18593,
+     "lapsBehind": 0,
      "points": 7,
      "maker": "Ducati"
     },
@@ -1078,6 +1098,8 @@
      "color": "#D01012",
      "value": "+20.308",
      "out": false,
+     "gapMs": 20308,
+     "lapsBehind": 0,
      "points": 6,
      "maker": "Honda"
     },
@@ -1088,6 +1110,8 @@
      "color": "#E96B1E",
      "value": "+23.544",
      "out": false,
+     "gapMs": 23544,
+     "lapsBehind": 0,
      "points": 5,
      "maker": "KTM"
     },
@@ -1098,6 +1122,8 @@
      "color": "#E0E0E0",
      "value": "+24.271",
      "out": false,
+     "gapMs": 24271,
+     "lapsBehind": 0,
      "points": 4,
      "maker": "Honda"
     },
@@ -1108,6 +1134,8 @@
      "color": "#E0E0E0",
      "value": "+24.687",
      "out": false,
+     "gapMs": 24687,
+     "lapsBehind": 0,
      "points": 3,
      "maker": "Honda"
     },
@@ -1118,6 +1146,8 @@
      "color": "#0033A0",
      "value": "+24.776",
      "out": false,
+     "gapMs": 24776,
+     "lapsBehind": 0,
      "points": 2,
      "maker": "Yamaha"
     },
@@ -1128,6 +1158,8 @@
      "color": "#D01012",
      "value": "+28.310",
      "out": false,
+     "gapMs": 28310,
+     "lapsBehind": 0,
      "points": 1,
      "maker": "Honda"
     },
@@ -1138,6 +1170,8 @@
      "color": "#CCFF00",
      "value": "+33.048",
      "out": false,
+     "gapMs": 33048,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Ducati"
     },
@@ -1148,6 +1182,8 @@
      "color": "#F37021",
      "value": "+36.166",
      "out": false,
+     "gapMs": 36166,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "KTM"
     },
@@ -1158,6 +1194,8 @@
      "color": "#0033A0",
      "value": "+42.980",
      "out": false,
+     "gapMs": 42980,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Yamaha"
     },
@@ -1168,6 +1206,8 @@
      "color": "#1A53D8",
      "value": "+43.320",
      "out": false,
+     "gapMs": 43320,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Yamaha"
     },
@@ -1178,6 +1218,8 @@
      "color": "#1A53D8",
      "value": "+58.364",
      "out": false,
+     "gapMs": 58364,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Yamaha"
     },
@@ -1188,11 +1230,22 @@
      "color": "#C51E14",
      "value": "Ritirato",
      "out": true,
+     "laps": 5,
      "points": 0,
      "maker": "Ducati"
     }
-   ]
+   ],
+   "fastestLap": {
+    "name": "Raul Fernandez",
+    "time": "1:29.458",
+    "lap": 3
+   },
+   "lapRecord": {
+    "name": "Marco Bezzecchi",
+    "time": "1:27.844",
+    "year": 2026
+   }
   }
  },
- "updatedAt": "2026-11-29T14:45:44.723Z"
+ "updatedAt": "2026-11-29T15:51:23.370Z"
 }

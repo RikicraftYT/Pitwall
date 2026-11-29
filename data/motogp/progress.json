@@ -1,0 +1,8501 @@
+{
+ "series": "motogp",
+ "season": "2026",
+ "rounds": [
+  {
+   "round": 1,
+   "id": "2026-THA",
+   "name": "Pt Grand Prix of Thailand"
+  },
+  {
+   "round": 2,
+   "id": "2026-BRA",
+   "name": "Estrella Galicia 0,0 Grand Prix of Brazil"
+  },
+  {
+   "round": 3,
+   "id": "2026-USA",
+   "name": "Red Bull Grand Prix of the United States"
+  },
+  {
+   "round": 4,
+   "id": "2026-SPA",
+   "name": "Estrella Galicia 0,0 Grand Prix of Spain"
+  },
+  {
+   "round": 5,
+   "id": "2026-FRA",
+   "name": "Michelin® Grand Prix of France"
+  },
+  {
+   "round": 6,
+   "id": "2026-CAT",
+   "name": "Monster Energy Grand Prix of Catalunya"
+  },
+  {
+   "round": 7,
+   "id": "2026-ITA",
+   "name": "Brembo Grand Prix of Italy"
+  },
+  {
+   "round": 8,
+   "id": "2026-HUN",
+   "name": "Grand Prix of Hungary"
+  },
+  {
+   "round": 9,
+   "id": "2026-CZE",
+   "name": "Monster Energy Grand Prix of Czechia"
+  },
+  {
+   "round": 10,
+   "id": "2026-NED",
+   "name": "Tissot Grand Prix of the Netherlands"
+  },
+  {
+   "round": 11,
+   "id": "2026-GER",
+   "name": "Liqui Moly Grand Prix of Germany"
+  },
+  {
+   "round": 12,
+   "id": "2026-GBR",
+   "name": "Qatar Airways Grand Prix of Great Britain"
+  },
+  {
+   "round": 13,
+   "id": "2026-ARA",
+   "name": "Michelin® Grand Prix of Aragon"
+  },
+  {
+   "round": 14,
+   "id": "2026-RSM",
+   "name": "Red Bull Grand Prix of San Marino and the Rimini Riviera"
+  },
+  {
+   "round": 15,
+   "id": "2026-AUT",
+   "name": "Qatar Airways Grand Prix of Austria"
+  },
+  {
+   "round": 16,
+   "id": "2026-JPN",
+   "name": "Motul Grand Prix of Japan"
+  },
+  {
+   "round": 17,
+   "id": "2026-INA",
+   "name": "Pertamina Grand Prix of Indonesia"
+  },
+  {
+   "round": 18,
+   "id": "2026-AUS",
+   "name": "Red Bull Grand Prix of Australia"
+  },
+  {
+   "round": 19,
+   "id": "2026-MAL",
+   "name": "Petronas Grand Prix of Malaysia"
+  },
+  {
+   "round": 20,
+   "id": "2026-QAT",
+   "name": "Qatar Airways Grand Prix of Qatar"
+  },
+  {
+   "round": 21,
+   "id": "2026-POR",
+   "name": "Repsol Grand Prix of Portugal"
+  },
+  {
+   "round": 22,
+   "id": "2026-VAL",
+   "name": "Motul Grand Prix of Valencia"
+  }
+ ],
+ "riders": [
+  {
+   "name": "Marc Marquez",
+   "team": "Ducati Lenovo Team",
+   "color": "#C51E14",
+   "cum": [
+    9,
+    34,
+    45,
+    57,
+    57,
+    57,
+    71,
+    108,
+    140,
+    153,
+    190,
+    200,
+    237,
+    274,
+    294,
+    331,
+    353,
+    365,
+    399,
+    431,
+    439,
+    459
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ]
+   ],
+   "wins": 7,
+   "podiums": 9,
+   "points": 459
+  },
+  {
+   "name": "Marco Bezzecchi",
+   "team": "Aprilia Racing",
+   "color": "#8A2BE2",
+   "cum": [
+    25,
+    56,
+    81,
+    101,
+    128,
+    142,
+    173,
+    180,
+    180,
+    186,
+    186,
+    209,
+    232,
+    241,
+    264,
+    284,
+    309,
+    315,
+    332,
+    357,
+    394,
+    419
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ]
+   ],
+   "wins": 7,
+   "podiums": 13,
+   "points": 419
+  },
+  {
+   "name": "Jorge Martin",
+   "team": "Aprilia Racing",
+   "color": "#8A2BE2",
+   "cum": [
+    18,
+    45,
+    77,
+    90,
+    127,
+    127,
+    156,
+    160,
+    172,
+    193,
+    208,
+    240,
+    256,
+    274,
+    306,
+    333,
+    355,
+    355,
+    355,
+    371,
+    396,
+    416
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ]
+   ],
+   "wins": 1,
+   "podiums": 10,
+   "points": 416
+  },
+  {
+   "name": "Pedro Acosta",
+   "team": "Red Bull KTM Factory Racing",
+   "color": "#F37021",
+   "cum": [
+    32,
+    42,
+    60,
+    66,
+    83,
+    92,
+    103,
+    132,
+    132,
+    133,
+    148,
+    163,
+    189,
+    209,
+    234,
+    243,
+    258,
+    263,
+    295,
+    309,
+    315,
+    334
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ]
+   ],
+   "wins": 1,
+   "podiums": 8,
+   "points": 334
+  },
+  {
+   "name": "Ai Ogura",
+   "team": "SuperFile Trackhouse MotoGP Team",
+   "color": "#008DD2",
+   "cum": [
+    17,
+    33,
+    37,
+    48,
+    67,
+    77,
+    92,
+    105,
+    134,
+    168,
+    194,
+    203,
+    203,
+    203,
+    222,
+    237,
+    259,
+    259,
+    278,
+    294,
+    309,
+    325
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ]
+   ],
+   "wins": 1,
+   "podiums": 4,
+   "points": 325
+  },
+  {
+   "name": "Fabio Di Giannantonio",
+   "team": "Pertamina Enduro VR46 Racing Team",
+   "color": "#CCFF00",
+   "cum": [
+    12,
+    37,
+    50,
+    71,
+    84,
+    116,
+    134,
+    138,
+    157,
+    177,
+    184,
+    199,
+    208,
+    223,
+    230,
+    230,
+    245,
+    252,
+    265,
+    282,
+    298,
+    310
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 18
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ]
+   ],
+   "wins": 1,
+   "podiums": 3,
+   "points": 310
+  },
+  {
+   "name": "Raul Fernandez",
+   "team": "SuperFile Trackhouse MotoGP Team",
+   "color": "#008DD2",
+   "cum": [
+    23,
+    29,
+    40,
+    54,
+    62,
+    68,
+    87,
+    93,
+    106,
+    138,
+    159,
+    184,
+    186,
+    199,
+    203,
+    216,
+    236,
+    236,
+    236,
+    258,
+    283,
+    308
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 19
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 21
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ]
+   ],
+   "wins": 2,
+   "podiums": 8,
+   "points": 308
+  },
+  {
+   "name": "Alex Marquez",
+   "team": "BK8 Gresini Racing MotoGP",
+   "color": "#92A8D1",
+   "cum": [
+    0,
+    13,
+    28,
+    53,
+    55,
+    67,
+    67,
+    67,
+    67,
+    78,
+    87,
+    106,
+    128,
+    153,
+    158,
+    158,
+    172,
+    181,
+    197,
+    197,
+    204,
+    208
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 1,
+   "podiums": 3,
+   "points": 208
+  },
+  {
+   "name": "Francesco Bagnaia",
+   "team": "Ducati Lenovo Team",
+   "color": "#C51E14",
+   "cum": [
+    8,
+    10,
+    25,
+    34,
+    43,
+    63,
+    82,
+    99,
+    127,
+    130,
+    143,
+    143,
+    143,
+    143,
+    156,
+    164,
+    166,
+    166,
+    173,
+    173,
+    173,
+    173
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 1
+     },
+     {
+      "l": "Gara",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 4,
+   "points": 173
+  },
+  {
+   "name": "Enea Bastianini",
+   "team": "Red Bull KTM Tech3",
+   "color": "#E96B1E",
+   "cum": [
+    4,
+    5,
+    22,
+    30,
+    39,
+    39,
+    39,
+    48,
+    57,
+    69,
+    76,
+    76,
+    84,
+    92,
+    97,
+    116,
+    122,
+    122,
+    134,
+    147,
+    152,
+    167
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 167
+  },
+  {
+   "name": "Fermin Aldeguer",
+   "team": "BK8 Gresini Racing MotoGP",
+   "color": "#92A8D1",
+   "cum": [
+    0,
+    8,
+    13,
+    20,
+    27,
+    47,
+    59,
+    64,
+    76,
+    76,
+    76,
+    76,
+    90,
+    105,
+    115,
+    122,
+    125,
+    125,
+    125,
+    129,
+    139,
+    148
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 1,
+   "points": 148
+  },
+  {
+   "name": "Brad Binder",
+   "team": "Red Bull KTM Factory Racing",
+   "color": "#F37021",
+   "cum": [
+    13,
+    13,
+    17,
+    28,
+    28,
+    37,
+    42,
+    48,
+    53,
+    58,
+    64,
+    72,
+    78,
+    83,
+    94,
+    99,
+    104,
+    108,
+    118,
+    118,
+    127,
+    129
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 4
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 18
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": 17
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 129
+  },
+  {
+   "name": "Luca Marini",
+   "team": "Honda HRC Castrol",
+   "color": "#D01012",
+   "cum": [
+    6,
+    11,
+    23,
+    27,
+    33,
+    43,
+    46,
+    57,
+    65,
+    71,
+    79,
+    86,
+    88,
+    96,
+    98,
+    104,
+    108,
+    108,
+    117,
+    117,
+    124,
+    125
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 125
+  },
+  {
+   "name": "Fabio Quartararo",
+   "team": "Monster Energy Yamaha MotoGP Team",
+   "color": "#0033A0",
+   "cum": [
+    2,
+    6,
+    6,
+    11,
+    26,
+    37,
+    37,
+    37,
+    37,
+    45,
+    55,
+    55,
+    55,
+    61,
+    61,
+    66,
+    74,
+    74,
+    79,
+    79,
+    85,
+    87
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 18
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 18
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 21
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 87
+  },
+  {
+   "name": "Diogo Moreira",
+   "team": "Pro Honda LCR",
+   "color": "#E0E0E0",
+   "cum": [
+    3,
+    6,
+    9,
+    9,
+    10,
+    17,
+    23,
+    36,
+    41,
+    43,
+    48,
+    54,
+    64,
+    64,
+    65,
+    74,
+    74,
+    76,
+    78,
+    78,
+    78,
+    82
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 2
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 82
+  },
+  {
+   "name": "Franco Morbidelli",
+   "team": "Pertamina Enduro VR46 Racing Team",
+   "color": "#CCFF00",
+   "cum": [
+    8,
+    12,
+    14,
+    25,
+    27,
+    36,
+    38,
+    40,
+    43,
+    43,
+    46,
+    53,
+    53,
+    56,
+    56,
+    57,
+    59,
+    59,
+    65,
+    70,
+    71,
+    71
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 3
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 20
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 18
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 18
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 19
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 71
+  },
+  {
+   "name": "Johann Zarco",
+   "team": "Castrol Honda LCR",
+   "color": "#E0E0E0",
+   "cum": [
+    5,
+    12,
+    13,
+    24,
+    29,
+    34,
+    34,
+    34,
+    34,
+    34,
+    34,
+    34,
+    36,
+    36,
+    45,
+    48,
+    51,
+    51,
+    51,
+    63,
+    63,
+    66
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 8
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": 20
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 5
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 66
+  },
+  {
+   "name": "Joan Mir",
+   "team": "Honda HRC Castrol",
+   "color": "#D01012",
+   "cum": [
+    3,
+    3,
+    3,
+    4,
+    8,
+    11,
+    15,
+    15,
+    26,
+    26,
+    26,
+    29,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    33,
+    39
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 6
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 20
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 39
+  },
+  {
+   "name": "Jack Miller",
+   "team": "Prima Pramac Yamaha MotoGP",
+   "color": "#1A53D8",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    3,
+    11,
+    11,
+    15,
+    19,
+    23,
+    28,
+    28,
+    28,
+    28,
+    28,
+    31,
+    31,
+    31,
+    34,
+    34
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": 18
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 19
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 18
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 20
+     },
+     {
+      "l": "Gara",
+      "p": 21
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 19
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 7
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 20
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 34
+  },
+  {
+   "name": "Alex Rins",
+   "team": "Monster Energy Yamaha MotoGP Team",
+   "color": "#0033A0",
+   "cum": [
+    1,
+    3,
+    3,
+    3,
+    7,
+    9,
+    9,
+    12,
+    12,
+    19,
+    21,
+    21,
+    24,
+    24,
+    24,
+    24,
+    25,
+    25,
+    29,
+    29,
+    31,
+    31
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 18
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 18
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 21
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 19
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 18
+     },
+     {
+      "l": "Gara",
+      "p": 19
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 10
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": 18
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 31
+  },
+  {
+   "name": "Iker Lecuona",
+   "team": "Ducati Lenovo Team",
+   "color": "#C51E14",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    9,
+    10,
+    11,
+    18,
+    25,
+    25
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 18
+     },
+     {
+      "l": "Gara",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 18
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 18
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 25
+  },
+  {
+   "name": "Toprak Razgatlioglu",
+   "team": "Prima Pramac Yamaha MotoGP",
+   "color": "#1A53D8",
+   "cum": [
+    0,
+    0,
+    1,
+    1,
+    4,
+    4,
+    4,
+    9,
+    11,
+    11,
+    12,
+    14,
+    14,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18,
+    18
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 20
+     },
+     {
+      "l": "Gara",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 18
+     },
+     {
+      "l": "Gara",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 19
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 11
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 20
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 18
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": 20
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 19
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 18
+  },
+  {
+   "name": "Maverick Viñales",
+   "team": "Red Bull KTM Tech3",
+   "color": "#E96B1E",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    5,
+    6,
+    7,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    12,
+    12,
+    12,
+    14,
+    17,
+    17,
+    17
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 19
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 18
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 19
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 19
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 18
+     },
+     {
+      "l": "Gara",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 17
+  },
+  {
+   "name": "Pol Espargaro",
+   "team": "Red Bull KTM Tech3",
+   "color": "#E96B1E",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    5,
+    11
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 18
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 17
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 9
+     },
+     {
+      "l": "Gara",
+      "p": 11
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 11
+  },
+  {
+   "name": "Augusto Fernandez",
+   "team": "Prima Pramac Yamaha MotoGP",
+   "color": "#1A53D8",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    4,
+    4,
+    4,
+    4,
+    5,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 13
+     },
+     {
+      "l": "Gara",
+      "p": 20
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 18
+     },
+     {
+      "l": "Gara",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 18
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 19
+     },
+     {
+      "l": "Gara",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 18
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 20
+     },
+     {
+      "l": "Gara",
+      "p": 19
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 6
+  },
+  {
+   "name": "Takaaki Nakagami",
+   "team": "Honda HRC Castrol",
+   "color": "#D01012",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 15
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 3
+  },
+  {
+   "name": "Somkiat Chantra",
+   "team": "Honda HRC Castrol",
+   "color": "#D01012",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 14
+     },
+     {
+      "l": "Gara",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 3
+  },
+  {
+   "name": "Jake Dixon",
+   "team": "Honda HRC Castrol",
+   "color": "#D01012",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 16
+     },
+     {
+      "l": "Gara",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 12
+     },
+     {
+      "l": "Gara",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 2
+  },
+  {
+   "name": "Michele Pirro",
+   "team": "BK8 Gresini Racing MotoGP",
+   "color": "#92A8D1",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": 21
+     },
+     {
+      "l": "Gara",
+      "p": 19
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 18
+     },
+     {
+      "l": "Gara",
+      "p": 19
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 0
+  },
+  {
+   "name": "Lorenzo Savadori",
+   "team": "SuperFile Trackhouse MotoGP Team",
+   "color": "#008DD2",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 19
+     },
+     {
+      "l": "Gara",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 0
+  },
+  {
+   "name": "Jonas Folger",
+   "team": "Red Bull KTM Tech3",
+   "color": "#E96B1E",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 0
+  },
+  {
+   "name": "Cal Crutchlow",
+   "team": "Castrol Honda LCR",
+   "color": "#E0E0E0",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 19
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 22
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 19
+     },
+     {
+      "l": "Gara",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 18
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": "R"
+     },
+     {
+      "l": "Gara",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 0
+  },
+  {
+   "name": "Aleix Espargaro",
+   "team": "Honda HRC Castrol",
+   "color": "#D01012",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "res": [
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": 20
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Sprint",
+      "p": null
+     },
+     {
+      "l": "Gara",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 0
+  }
+ ],
+ "updatedAt": "2026-11-29T15:51:24.536Z"
+}

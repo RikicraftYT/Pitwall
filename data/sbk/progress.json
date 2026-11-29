@@ -1,0 +1,5829 @@
+{
+ "series": "sbk",
+ "season": "2026",
+ "rounds": [
+  {
+   "round": 1,
+   "id": "2026-AUS",
+   "name": "Australian Round"
+  },
+  {
+   "round": 2,
+   "id": "2026-POR",
+   "name": "Pirelli Portuguese Round"
+  },
+  {
+   "round": 3,
+   "id": "2026-NED",
+   "name": "Pirelli Dutch Round"
+  },
+  {
+   "round": 4,
+   "id": "2026-HUN",
+   "name": "Motul Hungarian Round"
+  },
+  {
+   "round": 5,
+   "id": "2026-CZE",
+   "name": "Czech Round"
+  },
+  {
+   "round": 6,
+   "id": "2026-ARA",
+   "name": "Aragon Round"
+  },
+  {
+   "round": 7,
+   "id": "2026-ITA",
+   "name": "Pirelli Emilia-Romagna Round"
+  },
+  {
+   "round": 8,
+   "id": "2026-GBR",
+   "name": "Prosecco DOC UK Round"
+  },
+  {
+   "round": 9,
+   "id": "2026-FRA",
+   "name": "Acerbis French Round"
+  },
+  {
+   "round": 10,
+   "id": "2026-CRE",
+   "name": "EICMA Italian Round"
+  },
+  {
+   "round": 11,
+   "id": "2026-EST",
+   "name": "Tissot Estoril Round"
+  },
+  {
+   "round": 12,
+   "id": "2026-JER",
+   "name": "Pirelli Spanish Round"
+  }
+ ],
+ "riders": [
+  {
+   "name": "Nicolo Bulega",
+   "team": "Aruba.it Racing - Ducati",
+   "color": "#C51E14",
+   "cum": [
+    62,
+    124,
+    186,
+    248,
+    310,
+    372,
+    434,
+    491,
+    553,
+    602,
+    664,
+    726
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 1
+     },
+     {
+      "l": "Superpole Race",
+      "p": 1
+     },
+     {
+      "l": "Gara 2",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 1
+     },
+     {
+      "l": "Superpole Race",
+      "p": 1
+     },
+     {
+      "l": "Gara 2",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 1
+     },
+     {
+      "l": "Superpole Race",
+      "p": 1
+     },
+     {
+      "l": "Gara 2",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 1
+     },
+     {
+      "l": "Superpole Race",
+      "p": 1
+     },
+     {
+      "l": "Gara 2",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 1
+     },
+     {
+      "l": "Superpole Race",
+      "p": 1
+     },
+     {
+      "l": "Gara 2",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 1
+     },
+     {
+      "l": "Superpole Race",
+      "p": 1
+     },
+     {
+      "l": "Gara 2",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 1
+     },
+     {
+      "l": "Superpole Race",
+      "p": 1
+     },
+     {
+      "l": "Gara 2",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 2
+     },
+     {
+      "l": "Superpole Race",
+      "p": 1
+     },
+     {
+      "l": "Gara 2",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 1
+     },
+     {
+      "l": "Superpole Race",
+      "p": 1
+     },
+     {
+      "l": "Gara 2",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 2
+     },
+     {
+      "l": "Superpole Race",
+      "p": 2
+     },
+     {
+      "l": "Gara 2",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 1
+     },
+     {
+      "l": "Superpole Race",
+      "p": 1
+     },
+     {
+      "l": "Gara 2",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 1
+     },
+     {
+      "l": "Superpole Race",
+      "p": 1
+     },
+     {
+      "l": "Gara 2",
+      "p": 1
+     }
+    ]
+   ],
+   "wins": 21,
+   "podiums": 24,
+   "points": 726
+  },
+  {
+   "name": "Iker Lecuona",
+   "team": "Aruba.it Racing - Ducati",
+   "color": "#C51E14",
+   "cum": [
+    19,
+    68,
+    117,
+    166,
+    215,
+    264,
+    313,
+    358,
+    407,
+    469,
+    518,
+    563
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 6
+     },
+     {
+      "l": "Superpole Race",
+      "p": 9
+     },
+     {
+      "l": "Gara 2",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 2
+     },
+     {
+      "l": "Superpole Race",
+      "p": 2
+     },
+     {
+      "l": "Gara 2",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 2
+     },
+     {
+      "l": "Superpole Race",
+      "p": 2
+     },
+     {
+      "l": "Gara 2",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 2
+     },
+     {
+      "l": "Superpole Race",
+      "p": 2
+     },
+     {
+      "l": "Gara 2",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 2
+     },
+     {
+      "l": "Superpole Race",
+      "p": 2
+     },
+     {
+      "l": "Gara 2",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 2
+     },
+     {
+      "l": "Superpole Race",
+      "p": 2
+     },
+     {
+      "l": "Gara 2",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 2
+     },
+     {
+      "l": "Superpole Race",
+      "p": 2
+     },
+     {
+      "l": "Gara 2",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 1
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 2
+     },
+     {
+      "l": "Superpole Race",
+      "p": 2
+     },
+     {
+      "l": "Gara 2",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 1
+     },
+     {
+      "l": "Superpole Race",
+      "p": 1
+     },
+     {
+      "l": "Gara 2",
+      "p": 1
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 2
+     },
+     {
+      "l": "Superpole Race",
+      "p": 2
+     },
+     {
+      "l": "Gara 2",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 3
+     },
+     {
+      "l": "Superpole Race",
+      "p": 2
+     },
+     {
+      "l": "Gara 2",
+      "p": 2
+     }
+    ]
+   ],
+   "wins": 3,
+   "podiums": 22,
+   "points": 563
+  },
+  {
+   "name": "Yari Montella",
+   "team": "Barni Spark Racing Team",
+   "color": null,
+   "cum": [
+    26,
+    30,
+    48,
+    82,
+    121,
+    131,
+    170,
+    211,
+    247,
+    269,
+    290,
+    318
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 2
+     },
+     {
+      "l": "Superpole Race",
+      "p": 4
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 16
+     },
+     {
+      "l": "Superpole Race",
+      "p": 6
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 11
+     },
+     {
+      "l": "Superpole Race",
+      "p": 8
+     },
+     {
+      "l": "Gara 2",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 4
+     },
+     {
+      "l": "Superpole Race",
+      "p": 5
+     },
+     {
+      "l": "Gara 2",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 3
+     },
+     {
+      "l": "Superpole Race",
+      "p": 3
+     },
+     {
+      "l": "Gara 2",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 7
+     },
+     {
+      "l": "Superpole Race",
+      "p": 9
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 3
+     },
+     {
+      "l": "Superpole Race",
+      "p": 3
+     },
+     {
+      "l": "Gara 2",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 3
+     },
+     {
+      "l": "Superpole Race",
+      "p": 2
+     },
+     {
+      "l": "Gara 2",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 4
+     },
+     {
+      "l": "Superpole Race",
+      "p": 3
+     },
+     {
+      "l": "Gara 2",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 4
+     },
+     {
+      "l": "Gara 2",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 8
+     },
+     {
+      "l": "Superpole Race",
+      "p": 13
+     },
+     {
+      "l": "Gara 2",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 5
+     },
+     {
+      "l": "Superpole Race",
+      "p": 4
+     },
+     {
+      "l": "Gara 2",
+      "p": 5
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 10,
+   "points": 318
+  },
+  {
+   "name": "Sam Lowes",
+   "team": "ELF Marc VDS Racing Team",
+   "color": null,
+   "cum": [
+    16,
+    43,
+    82,
+    99,
+    103,
+    142,
+    148,
+    177,
+    198,
+    219,
+    225,
+    268
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 5
+     },
+     {
+      "l": "Superpole Race",
+      "p": 5
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 5
+     },
+     {
+      "l": "Superpole Race",
+      "p": 5
+     },
+     {
+      "l": "Gara 2",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 3
+     },
+     {
+      "l": "Superpole Race",
+      "p": 3
+     },
+     {
+      "l": "Gara 2",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 9
+     },
+     {
+      "l": "Superpole Race",
+      "p": 20
+     },
+     {
+      "l": "Gara 2",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 17
+     },
+     {
+      "l": "Gara 2",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 3
+     },
+     {
+      "l": "Superpole Race",
+      "p": 3
+     },
+     {
+      "l": "Gara 2",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 4
+     },
+     {
+      "l": "Superpole Race",
+      "p": 3
+     },
+     {
+      "l": "Gara 2",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 3
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 3
+     },
+     {
+      "l": "Superpole Race",
+      "p": 5
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 11
+     },
+     {
+      "l": "Superpole Race",
+      "p": 10
+     },
+     {
+      "l": "Gara 2",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 2
+     },
+     {
+      "l": "Superpole Race",
+      "p": 3
+     },
+     {
+      "l": "Gara 2",
+      "p": 3
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 8,
+   "points": 268
+  },
+  {
+   "name": "Alex Lowes",
+   "team": "bimota by Kawasaki Racing Team",
+   "color": "#C9C9C9",
+   "cum": [
+    16,
+    48,
+    69,
+    82,
+    101,
+    132,
+    156,
+    182,
+    201,
+    226,
+    237,
+    259
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 7
+     },
+     {
+      "l": "Superpole Race",
+      "p": 3
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 4
+     },
+     {
+      "l": "Superpole Race",
+      "p": 4
+     },
+     {
+      "l": "Gara 2",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 5
+     },
+     {
+      "l": "Superpole Race",
+      "p": 5
+     },
+     {
+      "l": "Gara 2",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 6
+     },
+     {
+      "l": "Superpole Race",
+      "p": 7
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 7
+     },
+     {
+      "l": "Superpole Race",
+      "p": 9
+     },
+     {
+      "l": "Gara 2",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 4
+     },
+     {
+      "l": "Superpole Race",
+      "p": 5
+     },
+     {
+      "l": "Gara 2",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 5
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 7
+     },
+     {
+      "l": "Superpole Race",
+      "p": 4
+     },
+     {
+      "l": "Gara 2",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 5
+     },
+     {
+      "l": "Superpole Race",
+      "p": 5
+     },
+     {
+      "l": "Gara 2",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 6
+     },
+     {
+      "l": "Superpole Race",
+      "p": 6
+     },
+     {
+      "l": "Gara 2",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 5
+     },
+     {
+      "l": "Superpole Race",
+      "p": 11
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 8
+     },
+     {
+      "l": "Superpole Race",
+      "p": 5
+     },
+     {
+      "l": "Gara 2",
+      "p": 7
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 259
+  },
+  {
+   "name": "Lorenzo Baldassarri",
+   "team": "Team Goeleven",
+   "color": null,
+   "cum": [
+    25,
+    40,
+    58,
+    78,
+    107,
+    117,
+    123,
+    145,
+    171,
+    193,
+    214,
+    236
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 3
+     },
+     {
+      "l": "Superpole Race",
+      "p": 8
+     },
+     {
+      "l": "Gara 2",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 11
+     },
+     {
+      "l": "Superpole Race",
+      "p": 10
+     },
+     {
+      "l": "Gara 2",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 8
+     },
+     {
+      "l": "Superpole Race",
+      "p": 13
+     },
+     {
+      "l": "Gara 2",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 3
+     },
+     {
+      "l": "Gara 2",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 6
+     },
+     {
+      "l": "Superpole Race",
+      "p": 4
+     },
+     {
+      "l": "Gara 2",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 6
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 5
+     },
+     {
+      "l": "Gara 2",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 6
+     },
+     {
+      "l": "Superpole Race",
+      "p": 6
+     },
+     {
+      "l": "Gara 2",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 6
+     },
+     {
+      "l": "Superpole Race",
+      "p": 7
+     },
+     {
+      "l": "Gara 2",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 4
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 6
+     },
+     {
+      "l": "Superpole Race",
+      "p": 9
+     },
+     {
+      "l": "Gara 2",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 7
+     },
+     {
+      "l": "Superpole Race",
+      "p": 7
+     },
+     {
+      "l": "Gara 2",
+      "p": 6
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 1,
+   "points": 236
+  },
+  {
+   "name": "Axel Bassani",
+   "team": "bimota by Kawasaki Racing Team",
+   "color": "#C9C9C9",
+   "cum": [
+    42,
+    60,
+    67,
+    67,
+    86,
+    109,
+    128,
+    153,
+    169,
+    184,
+    208,
+    222
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 4
+     },
+     {
+      "l": "Superpole Race",
+      "p": 2
+     },
+     {
+      "l": "Gara 2",
+      "p": 2
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 8
+     },
+     {
+      "l": "Superpole Race",
+      "p": 8
+     },
+     {
+      "l": "Gara 2",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 12
+     },
+     {
+      "l": "Superpole Race",
+      "p": 18
+     },
+     {
+      "l": "Gara 2",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 17
+     },
+     {
+      "l": "Superpole Race",
+      "p": 15
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 5
+     },
+     {
+      "l": "Superpole Race",
+      "p": 13
+     },
+     {
+      "l": "Gara 2",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 8
+     },
+     {
+      "l": "Superpole Race",
+      "p": 6
+     },
+     {
+      "l": "Gara 2",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 4
+     },
+     {
+      "l": "Superpole Race",
+      "p": 4
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 9
+     },
+     {
+      "l": "Superpole Race",
+      "p": 5
+     },
+     {
+      "l": "Gara 2",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 7
+     },
+     {
+      "l": "Superpole Race",
+      "p": 11
+     },
+     {
+      "l": "Gara 2",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 8
+     },
+     {
+      "l": "Superpole Race",
+      "p": 16
+     },
+     {
+      "l": "Gara 2",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 7
+     },
+     {
+      "l": "Superpole Race",
+      "p": 6
+     },
+     {
+      "l": "Gara 2",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 10
+     },
+     {
+      "l": "Superpole Race",
+      "p": 12
+     },
+     {
+      "l": "Gara 2",
+      "p": 8
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 1,
+   "points": 222
+  },
+  {
+   "name": "Alberto Surra",
+   "team": "Motocorsa Racing",
+   "color": null,
+   "cum": [
+    11,
+    12,
+    13,
+    34,
+    56,
+    72,
+    95,
+    95,
+    120,
+    140,
+    179,
+    198
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 9
+     },
+     {
+      "l": "Superpole Race",
+      "p": 12
+     },
+     {
+      "l": "Gara 2",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 15
+     },
+     {
+      "l": "Superpole Race",
+      "p": 15
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 15
+     },
+     {
+      "l": "Superpole Race",
+      "p": 12
+     },
+     {
+      "l": "Gara 2",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 8
+     },
+     {
+      "l": "Superpole Race",
+      "p": 6
+     },
+     {
+      "l": "Gara 2",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 9
+     },
+     {
+      "l": "Superpole Race",
+      "p": 5
+     },
+     {
+      "l": "Gara 2",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 14
+     },
+     {
+      "l": "Superpole Race",
+      "p": 4
+     },
+     {
+      "l": "Gara 2",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 6
+     },
+     {
+      "l": "Superpole Race",
+      "p": 7
+     },
+     {
+      "l": "Gara 2",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 8
+     },
+     {
+      "l": "Superpole Race",
+      "p": 4
+     },
+     {
+      "l": "Gara 2",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 3
+     },
+     {
+      "l": "Gara 2",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 3
+     },
+     {
+      "l": "Superpole Race",
+      "p": 3
+     },
+     {
+      "l": "Gara 2",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 6
+     },
+     {
+      "l": "Superpole Race",
+      "p": 8
+     },
+     {
+      "l": "Gara 2",
+      "p": 9
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 2,
+   "points": 198
+  },
+  {
+   "name": "Alvaro Bautista",
+   "team": "Barni Spark Racing Team",
+   "color": null,
+   "cum": [
+    19,
+    27,
+    59,
+    81,
+    81,
+    92,
+    99,
+    107,
+    119,
+    125,
+    137,
+    167
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 7
+     },
+     {
+      "l": "Gara 2",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 9
+     },
+     {
+      "l": "Superpole Race",
+      "p": 9
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 4
+     },
+     {
+      "l": "Superpole Race",
+      "p": 4
+     },
+     {
+      "l": "Gara 2",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 5
+     },
+     {
+      "l": "Superpole Race",
+      "p": 4
+     },
+     {
+      "l": "Gara 2",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 8
+     },
+     {
+      "l": "Gara 2",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 9
+     },
+     {
+      "l": "Superpole Race",
+      "p": 12
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 14
+     },
+     {
+      "l": "Superpole Race",
+      "p": 11
+     },
+     {
+      "l": "Gara 2",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 14
+     },
+     {
+      "l": "Superpole Race",
+      "p": 15
+     },
+     {
+      "l": "Gara 2",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 10
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 9
+     },
+     {
+      "l": "Superpole Race",
+      "p": 5
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 4
+     },
+     {
+      "l": "Superpole Race",
+      "p": 6
+     },
+     {
+      "l": "Gara 2",
+      "p": 4
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 1,
+   "points": 167
+  },
+  {
+   "name": "Garrett Gerloff",
+   "team": "Kawasaki WorldSBK Team",
+   "color": "#5DBB46",
+   "cum": [
+    15,
+    24,
+    24,
+    40,
+    68,
+    85,
+    91,
+    110,
+    126,
+    145,
+    160,
+    165
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 11
+     },
+     {
+      "l": "Superpole Race",
+      "p": 6
+     },
+     {
+      "l": "Gara 2",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 7
+     },
+     {
+      "l": "Superpole Race",
+      "p": 14
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 16
+     },
+     {
+      "l": "Superpole Race",
+      "p": 14
+     },
+     {
+      "l": "Gara 2",
+      "p": 18
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 13
+     },
+     {
+      "l": "Superpole Race",
+      "p": 8
+     },
+     {
+      "l": "Gara 2",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 4
+     },
+     {
+      "l": "Superpole Race",
+      "p": 6
+     },
+     {
+      "l": "Gara 2",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 9
+     },
+     {
+      "l": "Superpole Race",
+      "p": 12
+     },
+     {
+      "l": "Gara 2",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 14
+     },
+     {
+      "l": "Superpole Race",
+      "p": 14
+     },
+     {
+      "l": "Gara 2",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 8
+     },
+     {
+      "l": "Superpole Race",
+      "p": 9
+     },
+     {
+      "l": "Gara 2",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 9
+     },
+     {
+      "l": "Superpole Race",
+      "p": 13
+     },
+     {
+      "l": "Gara 2",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 5
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 10
+     },
+     {
+      "l": "Superpole Race",
+      "p": 18
+     },
+     {
+      "l": "Gara 2",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 14
+     },
+     {
+      "l": "Superpole Race",
+      "p": 13
+     },
+     {
+      "l": "Gara 2",
+      "p": 13
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 165
+  },
+  {
+   "name": "Miguel Oliveira",
+   "team": "ROKiT BMW Motorrad WorldSBK Team",
+   "color": "#1C69D4",
+   "cum": [
+    17,
+    56,
+    69,
+    85,
+    85,
+    85,
+    97,
+    106,
+    107,
+    109,
+    136,
+    142
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 8
+     },
+     {
+      "l": "Superpole Race",
+      "p": 18
+     },
+     {
+      "l": "Gara 2",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 3
+     },
+     {
+      "l": "Superpole Race",
+      "p": 3
+     },
+     {
+      "l": "Gara 2",
+      "p": 3
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 7
+     },
+     {
+      "l": "Superpole Race",
+      "p": 11
+     },
+     {
+      "l": "Gara 2",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 3
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 8
+     },
+     {
+      "l": "Superpole Race",
+      "p": 6
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 11
+     },
+     {
+      "l": "Superpole Race",
+      "p": 20
+     },
+     {
+      "l": "Gara 2",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 12
+     },
+     {
+      "l": "Gara 2",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 8
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 4
+     },
+     {
+      "l": "Superpole Race",
+      "p": 4
+     },
+     {
+      "l": "Gara 2",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 11
+     },
+     {
+      "l": "Gara 2",
+      "p": 10
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 3,
+   "points": 142
+  },
+  {
+   "name": "Andrea Locatelli",
+   "team": "Pata Maxus Yamaha",
+   "color": "#0033A0",
+   "cum": [
+    14,
+    25,
+    44,
+    53,
+    68,
+    71,
+    91,
+    99,
+    103,
+    118,
+    118,
+    121
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 13
+     },
+     {
+      "l": "Superpole Race",
+      "p": 14
+     },
+     {
+      "l": "Gara 2",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 12
+     },
+     {
+      "l": "Superpole Race",
+      "p": 11
+     },
+     {
+      "l": "Gara 2",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 6
+     },
+     {
+      "l": "Superpole Race",
+      "p": 9
+     },
+     {
+      "l": "Gara 2",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 7
+     },
+     {
+      "l": "Superpole Race",
+      "p": 13
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 8
+     },
+     {
+      "l": "Superpole Race",
+      "p": 11
+     },
+     {
+      "l": "Gara 2",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 7
+     },
+     {
+      "l": "Superpole Race",
+      "p": 8
+     },
+     {
+      "l": "Gara 2",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 13
+     },
+     {
+      "l": "Superpole Race",
+      "p": 12
+     },
+     {
+      "l": "Gara 2",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 12
+     },
+     {
+      "l": "Superpole Race",
+      "p": 10
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 7
+     },
+     {
+      "l": "Superpole Race",
+      "p": 10
+     },
+     {
+      "l": "Gara 2",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 16
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 13
+     },
+     {
+      "l": "Superpole Race",
+      "p": 20
+     },
+     {
+      "l": "Gara 2",
+      "p": 16
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 121
+  },
+  {
+   "name": "Xavi Vierge",
+   "team": "Pata Maxus Yamaha",
+   "color": "#0033A0",
+   "cum": [
+    0,
+    15,
+    34,
+    44,
+    53,
+    56,
+    65,
+    80,
+    95,
+    95,
+    108,
+    113
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 6
+     },
+     {
+      "l": "Superpole Race",
+      "p": 7
+     },
+     {
+      "l": "Gara 2",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 10
+     },
+     {
+      "l": "Superpole Race",
+      "p": 6
+     },
+     {
+      "l": "Gara 2",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 10
+     },
+     {
+      "l": "Superpole Race",
+      "p": 10
+     },
+     {
+      "l": "Gara 2",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 12
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 13
+     },
+     {
+      "l": "Superpole Race",
+      "p": 10
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 12
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 10
+     },
+     {
+      "l": "Superpole Race",
+      "p": 8
+     },
+     {
+      "l": "Gara 2",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 10
+     },
+     {
+      "l": "Superpole Race",
+      "p": 9
+     },
+     {
+      "l": "Gara 2",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 12
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 13
+     },
+     {
+      "l": "Superpole Race",
+      "p": 7
+     },
+     {
+      "l": "Gara 2",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 9
+     },
+     {
+      "l": "Gara 2",
+      "p": 12
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 113
+  },
+  {
+   "name": "Thomas Bridewell",
+   "team": "Superbike Advocates",
+   "color": null,
+   "cum": [
+    0,
+    3,
+    6,
+    8,
+    19,
+    40,
+    45,
+    59,
+    63,
+    66,
+    71,
+    83
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 19
+     },
+     {
+      "l": "Gara 2",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 13
+     },
+     {
+      "l": "Superpole Race",
+      "p": 15
+     },
+     {
+      "l": "Gara 2",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 14
+     },
+     {
+      "l": "Superpole Race",
+      "p": 12
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 13
+     },
+     {
+      "l": "Superpole Race",
+      "p": 8
+     },
+     {
+      "l": "Gara 2",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 5
+     },
+     {
+      "l": "Superpole Race",
+      "p": 7
+     },
+     {
+      "l": "Gara 2",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 13
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 5
+     },
+     {
+      "l": "Superpole Race",
+      "p": 7
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 6
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 7
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 17
+     },
+     {
+      "l": "Superpole Race",
+      "p": 12
+     },
+     {
+      "l": "Gara 2",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 9
+     },
+     {
+      "l": "Superpole Race",
+      "p": 10
+     },
+     {
+      "l": "Gara 2",
+      "p": 11
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 83
+  },
+  {
+   "name": "Tarran Mackenzie",
+   "team": "MGM Optical Express Racing",
+   "color": null,
+   "cum": [
+    17,
+    19,
+    32,
+    45,
+    53,
+    64,
+    81,
+    81,
+    81,
+    81,
+    81,
+    81
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 12
+     },
+     {
+      "l": "Superpole Race",
+      "p": 11
+     },
+     {
+      "l": "Gara 2",
+      "p": 4
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 14
+     },
+     {
+      "l": "Superpole Race",
+      "p": 13
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 9
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 12
+     },
+     {
+      "l": "Superpole Race",
+      "p": 9
+     },
+     {
+      "l": "Gara 2",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 11
+     },
+     {
+      "l": "Superpole Race",
+      "p": 7
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 10
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 11
+     },
+     {
+      "l": "Superpole Race",
+      "p": 9
+     },
+     {
+      "l": "Gara 2",
+      "p": 5
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 81
+  },
+  {
+   "name": "Remy Gardner",
+   "team": "GYTR GRT Yamaha WorldSBK Team",
+   "color": "#0033A0",
+   "cum": [
+    3,
+    12,
+    16,
+    23,
+    26,
+    30,
+    38,
+    45,
+    53,
+    57,
+    62,
+    63
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 16
+     },
+     {
+      "l": "Gara 2",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 13
+     },
+     {
+      "l": "Superpole Race",
+      "p": 16
+     },
+     {
+      "l": "Gara 2",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 14
+     },
+     {
+      "l": "Superpole Race",
+      "p": 10
+     },
+     {
+      "l": "Gara 2",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 16
+     },
+     {
+      "l": "Superpole Race",
+      "p": 11
+     },
+     {
+      "l": "Gara 2",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 15
+     },
+     {
+      "l": "Superpole Race",
+      "p": 12
+     },
+     {
+      "l": "Gara 2",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 17
+     },
+     {
+      "l": "Superpole Race",
+      "p": 13
+     },
+     {
+      "l": "Gara 2",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 13
+     },
+     {
+      "l": "Gara 2",
+      "p": 8
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 12
+     },
+     {
+      "l": "Superpole Race",
+      "p": 15
+     },
+     {
+      "l": "Gara 2",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 8
+     },
+     {
+      "l": "Gara 2",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 12
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 15
+     },
+     {
+      "l": "Superpole Race",
+      "p": 15
+     },
+     {
+      "l": "Gara 2",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 15
+     },
+     {
+      "l": "Superpole Race",
+      "p": 17
+     },
+     {
+      "l": "Gara 2",
+      "p": 19
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 63
+  },
+  {
+   "name": "Danilo Petrucci",
+   "team": "ROKiT BMW Motorrad WorldSBK Team",
+   "color": "#1C69D4",
+   "cum": [
+    16,
+    31,
+    41,
+    46,
+    46,
+    46,
+    46,
+    48,
+    55,
+    61,
+    61,
+    61
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 10
+     },
+     {
+      "l": "Superpole Race",
+      "p": 10
+     },
+     {
+      "l": "Gara 2",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 10
+     },
+     {
+      "l": "Superpole Race",
+      "p": 12
+     },
+     {
+      "l": "Gara 2",
+      "p": 7
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 18
+     },
+     {
+      "l": "Superpole Race",
+      "p": 7
+     },
+     {
+      "l": "Gara 2",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 11
+     },
+     {
+      "l": "Superpole Race",
+      "p": 16
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 15
+     },
+     {
+      "l": "Superpole Race",
+      "p": 19
+     },
+     {
+      "l": "Gara 2",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 13
+     },
+     {
+      "l": "Superpole Race",
+      "p": 16
+     },
+     {
+      "l": "Gara 2",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 14
+     },
+     {
+      "l": "Superpole Race",
+      "p": 11
+     },
+     {
+      "l": "Gara 2",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 18
+     },
+     {
+      "l": "Superpole Race",
+      "p": 16
+     },
+     {
+      "l": "Gara 2",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 17
+     },
+     {
+      "l": "Superpole Race",
+      "p": 19
+     },
+     {
+      "l": "Gara 2",
+      "p": 20
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 61
+  },
+  {
+   "name": "Stefano Manzi",
+   "team": "GYTR GRT Yamaha WorldSBK Team",
+   "color": "#0033A0",
+   "cum": [
+    2,
+    7,
+    8,
+    15,
+    22,
+    28,
+    34,
+    34,
+    34,
+    44,
+    46,
+    46
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 13
+     },
+     {
+      "l": "Gara 2",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 17
+     },
+     {
+      "l": "Superpole Race",
+      "p": 17
+     },
+     {
+      "l": "Gara 2",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 19
+     },
+     {
+      "l": "Superpole Race",
+      "p": 16
+     },
+     {
+      "l": "Gara 2",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 15
+     },
+     {
+      "l": "Superpole Race",
+      "p": 14
+     },
+     {
+      "l": "Gara 2",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 10
+     },
+     {
+      "l": "Superpole Race",
+      "p": 14
+     },
+     {
+      "l": "Gara 2",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 12
+     },
+     {
+      "l": "Superpole Race",
+      "p": 14
+     },
+     {
+      "l": "Gara 2",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 10
+     },
+     {
+      "l": "Superpole Race",
+      "p": 10
+     },
+     {
+      "l": "Gara 2",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 16
+     },
+     {
+      "l": "Superpole Race",
+      "p": 13
+     },
+     {
+      "l": "Gara 2",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 18
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 11
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 22
+     },
+     {
+      "l": "Superpole Race",
+      "p": 14
+     },
+     {
+      "l": "Gara 2",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 18
+     },
+     {
+      "l": "Superpole Race",
+      "p": 14
+     },
+     {
+      "l": "Gara 2",
+      "p": 17
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 46
+  },
+  {
+   "name": "Jake Dixon",
+   "team": "Honda HRC",
+   "color": "#D01012",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    5,
+    23,
+    35,
+    41
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 16
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 18
+     },
+     {
+      "l": "Superpole Race",
+      "p": 17
+     },
+     {
+      "l": "Gara 2",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 11
+     },
+     {
+      "l": "Superpole Race",
+      "p": 14
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 9
+     },
+     {
+      "l": "Superpole Race",
+      "p": 9
+     },
+     {
+      "l": "Gara 2",
+      "p": 6
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 12
+     },
+     {
+      "l": "Superpole Race",
+      "p": 8
+     },
+     {
+      "l": "Gara 2",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 11
+     },
+     {
+      "l": "Superpole Race",
+      "p": 15
+     },
+     {
+      "l": "Gara 2",
+      "p": 15
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 41
+  },
+  {
+   "name": "Somkiat Chantra",
+   "team": "Honda HRC",
+   "color": "#D01012",
+   "cum": [
+    0,
+    1,
+    1,
+    2,
+    2,
+    4,
+    8,
+    8,
+    10,
+    16,
+    21,
+    23
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 18
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 19
+     },
+     {
+      "l": "Superpole Race",
+      "p": 19
+     },
+     {
+      "l": "Gara 2",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 17
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 18
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 15
+     },
+     {
+      "l": "Superpole Race",
+      "p": 18
+     },
+     {
+      "l": "Gara 2",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 15
+     },
+     {
+      "l": "Superpole Race",
+      "p": 15
+     },
+     {
+      "l": "Gara 2",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 20
+     },
+     {
+      "l": "Superpole Race",
+      "p": 18
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 17
+     },
+     {
+      "l": "Gara 2",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 13
+     },
+     {
+      "l": "Superpole Race",
+      "p": 13
+     },
+     {
+      "l": "Gara 2",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 14
+     },
+     {
+      "l": "Superpole Race",
+      "p": 20
+     },
+     {
+      "l": "Gara 2",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 16
+     },
+     {
+      "l": "Superpole Race",
+      "p": 18
+     },
+     {
+      "l": "Gara 2",
+      "p": 14
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 23
+  },
+  {
+   "name": "Michael van der Mark",
+   "team": "ROKiT BMW Motorrad WorldSBK Team",
+   "color": "#1C69D4",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    5,
+    16,
+    23,
+    23,
+    23,
+    23,
+    23,
+    23
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 14
+     },
+     {
+      "l": "Superpole Race",
+      "p": 10
+     },
+     {
+      "l": "Gara 2",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 11
+     },
+     {
+      "l": "Superpole Race",
+      "p": 11
+     },
+     {
+      "l": "Gara 2",
+      "p": 10
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 11
+     },
+     {
+      "l": "Gara 2",
+      "p": 9
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 23
+  },
+  {
+   "name": "Tetsuta Nagashima",
+   "team": "Honda HRC",
+   "color": "#D01012",
+   "cum": [
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7,
+    7
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 14
+     },
+     {
+      "l": "Superpole Race",
+      "p": 17
+     },
+     {
+      "l": "Gara 2",
+      "p": 11
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 7
+  },
+  {
+   "name": "Loris Baz",
+   "team": "MGM Optical Express Racing",
+   "color": null,
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    3,
+    3,
+    7
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 15
+     },
+     {
+      "l": "Superpole Race",
+      "p": 15
+     },
+     {
+      "l": "Gara 2",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 19
+     },
+     {
+      "l": "Superpole Race",
+      "p": 17
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 12
+     },
+     {
+      "l": "Superpole Race",
+      "p": 16
+     },
+     {
+      "l": "Gara 2",
+      "p": 18
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 7
+  },
+  {
+   "name": "Jonathan Rea",
+   "team": "Honda HRC",
+   "color": "#D01012",
+   "cum": [
+    0,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    6,
+    6,
+    6,
+    6,
+    6
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 19
+     },
+     {
+      "l": "Superpole Race",
+      "p": 18
+     },
+     {
+      "l": "Gara 2",
+      "p": 12
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 17
+     },
+     {
+      "l": "Superpole Race",
+      "p": 17
+     },
+     {
+      "l": "Gara 2",
+      "p": 19
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 10
+     },
+     {
+      "l": "Gara 2",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 6
+  },
+  {
+   "name": "Bahattin Sofuoglu",
+   "team": "Motoxracing WorldSBK Team",
+   "color": null,
+   "cum": [
+    1,
+    1,
+    1,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 16
+     },
+     {
+      "l": "Superpole Race",
+      "p": 19
+     },
+     {
+      "l": "Gara 2",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 20
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 20
+     },
+     {
+      "l": "Superpole Race",
+      "p": 20
+     },
+     {
+      "l": "Gara 2",
+      "p": 20
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 18
+     },
+     {
+      "l": "Superpole Race",
+      "p": 18
+     },
+     {
+      "l": "Gara 2",
+      "p": 13
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 16
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 18
+     },
+     {
+      "l": "Superpole Race",
+      "p": 16
+     },
+     {
+      "l": "Gara 2",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 16
+     },
+     {
+      "l": "Superpole Race",
+      "p": 16
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 17
+     },
+     {
+      "l": "Superpole Race",
+      "p": 14
+     },
+     {
+      "l": "Gara 2",
+      "p": 19
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 4
+  },
+  {
+   "name": "Mattia Rato",
+   "team": "Motoxracing WorldSBK Team",
+   "color": null,
+   "cum": [
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 17
+     },
+     {
+      "l": "Superpole Race",
+      "p": 20
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 21
+     },
+     {
+      "l": "Superpole Race",
+      "p": 20
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 22
+     },
+     {
+      "l": "Superpole Race",
+      "p": 19
+     },
+     {
+      "l": "Gara 2",
+      "p": 21
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 20
+     },
+     {
+      "l": "Superpole Race",
+      "p": 17
+     },
+     {
+      "l": "Gara 2",
+      "p": 14
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 18
+     },
+     {
+      "l": "Superpole Race",
+      "p": 15
+     },
+     {
+      "l": "Gara 2",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 19
+     },
+     {
+      "l": "Superpole Race",
+      "p": 17
+     },
+     {
+      "l": "Gara 2",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 17
+     },
+     {
+      "l": "Superpole Race",
+      "p": 18
+     },
+     {
+      "l": "Gara 2",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 19
+     },
+     {
+      "l": "Superpole Race",
+      "p": 16
+     },
+     {
+      "l": "Gara 2",
+      "p": 18
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 16
+     },
+     {
+      "l": "Superpole Race",
+      "p": 14
+     },
+     {
+      "l": "Gara 2",
+      "p": 15
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 20
+     },
+     {
+      "l": "Superpole Race",
+      "p": 19
+     },
+     {
+      "l": "Gara 2",
+      "p": 17
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 20
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 22
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 3
+  },
+  {
+   "name": "Ryan Vickers",
+   "team": "Honda HRC",
+   "color": "#D01012",
+   "cum": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": 15
+     },
+     {
+      "l": "Superpole Race",
+      "p": 15
+     },
+     {
+      "l": "Gara 2",
+      "p": "R"
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 17
+     },
+     {
+      "l": "Gara 2",
+      "p": 18
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 1
+  },
+  {
+   "name": "Twan Smits",
+   "team": "Motoxracing WorldSBK Team",
+   "color": null,
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 21
+     },
+     {
+      "l": "Superpole Race",
+      "p": 21
+     },
+     {
+      "l": "Gara 2",
+      "p": 22
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 17
+     },
+     {
+      "l": "Superpole Race",
+      "p": "R"
+     },
+     {
+      "l": "Gara 2",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 21
+     },
+     {
+      "l": "Superpole Race",
+      "p": 21
+     },
+     {
+      "l": "Gara 2",
+      "p": 18
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 19
+     },
+     {
+      "l": "Superpole Race",
+      "p": 21
+     },
+     {
+      "l": "Gara 2",
+      "p": 21
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 0
+  },
+  {
+   "name": "Yuki Kunii",
+   "team": "Honda HRC",
+   "color": "#D01012",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": 21
+     },
+     {
+      "l": "Superpole Race",
+      "p": 21
+     },
+     {
+      "l": "Gara 2",
+      "p": 16
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 16
+     },
+     {
+      "l": "Gara 2",
+      "p": 19
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 0
+  },
+  {
+   "name": "Hannes Soomer",
+   "team": "ROKiT BMW Motorrad WorldSBK Team",
+   "color": "#1C69D4",
+   "cum": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "res": [
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": "R"
+     },
+     {
+      "l": "Superpole Race",
+      "p": 15
+     },
+     {
+      "l": "Gara 2",
+      "p": 18
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ],
+    [
+     {
+      "l": "Gara 1",
+      "p": null
+     },
+     {
+      "l": "Superpole Race",
+      "p": null
+     },
+     {
+      "l": "Gara 2",
+      "p": null
+     }
+    ]
+   ],
+   "wins": 0,
+   "podiums": 0,
+   "points": 0
+  }
+ ],
+ "updatedAt": "2026-11-29T15:51:34.884Z"
+}

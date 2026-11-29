@@ -3,6 +3,7 @@
  "sessions": {
   "FP1": {
    "final": true,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -11,7 +12,9 @@
      "team": "SuperFile Trackhouse MotoGP Team",
      "color": "#008DD2",
      "value": "1:20.829",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -19,7 +22,9 @@
      "team": "Ducati Lenovo Team",
      "color": "#C51E14",
      "value": "+0.051",
-     "out": false
+     "out": false,
+     "gapMs": 51,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -27,7 +32,9 @@
      "team": "Pertamina Enduro VR46 Racing Team",
      "color": "#CCFF00",
      "value": "+0.107",
-     "out": false
+     "out": false,
+     "gapMs": 107,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -35,7 +42,9 @@
      "team": "Honda HRC Castrol",
      "color": "#D01012",
      "value": "+0.115",
-     "out": false
+     "out": false,
+     "gapMs": 115,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -43,7 +52,9 @@
      "team": "Prima Pramac Yamaha MotoGP",
      "color": "#1A53D8",
      "value": "+0.171",
-     "out": false
+     "out": false,
+     "gapMs": 171,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -51,7 +62,9 @@
      "team": "BK8 Gresini Racing MotoGP",
      "color": "#92A8D1",
      "value": "+0.173",
-     "out": false
+     "out": false,
+     "gapMs": 173,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -59,7 +72,9 @@
      "team": "Monster Energy Yamaha MotoGP Team",
      "color": "#0033A0",
      "value": "+0.488",
-     "out": false
+     "out": false,
+     "gapMs": 488,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -67,7 +82,9 @@
      "team": "Aprilia Racing",
      "color": "#8A2BE2",
      "value": "+0.541",
-     "out": false
+     "out": false,
+     "gapMs": 541,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -75,7 +92,9 @@
      "team": "Pertamina Enduro VR46 Racing Team",
      "color": "#CCFF00",
      "value": "+0.552",
-     "out": false
+     "out": false,
+     "gapMs": 552,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -83,7 +102,9 @@
      "team": "Aprilia Racing",
      "color": "#8A2BE2",
      "value": "+0.663",
-     "out": false
+     "out": false,
+     "gapMs": 663,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -91,7 +112,9 @@
      "team": "Red Bull KTM Tech3",
      "color": "#E96B1E",
      "value": "+0.671",
-     "out": false
+     "out": false,
+     "gapMs": 671,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -99,7 +122,9 @@
      "team": "Red Bull KTM Factory Racing",
      "color": "#F37021",
      "value": "+0.756",
-     "out": false
+     "out": false,
+     "gapMs": 756,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -107,7 +132,9 @@
      "team": "Red Bull KTM Factory Racing",
      "color": "#F37021",
      "value": "+0.760",
-     "out": false
+     "out": false,
+     "gapMs": 760,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -115,7 +142,9 @@
      "team": "Red Bull KTM Tech3",
      "color": "#E96B1E",
      "value": "+0.764",
-     "out": false
+     "out": false,
+     "gapMs": 764,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -123,7 +152,9 @@
      "team": "Monster Energy Yamaha MotoGP Team",
      "color": "#0033A0",
      "value": "+0.856",
-     "out": false
+     "out": false,
+     "gapMs": 856,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -131,7 +162,9 @@
      "team": "Prima Pramac Yamaha MotoGP",
      "color": "#1A53D8",
      "value": "+0.897",
-     "out": false
+     "out": false,
+     "gapMs": 897,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -139,7 +172,9 @@
      "team": "SuperFile Trackhouse MotoGP Team",
      "color": "#008DD2",
      "value": "+0.921",
-     "out": false
+     "out": false,
+     "gapMs": 921,
+     "lapsBehind": 0
     },
     {
      "pos": 18,
@@ -147,7 +182,9 @@
      "team": "Pro Honda LCR",
      "color": "#E0E0E0",
      "value": "+0.921",
-     "out": false
+     "out": false,
+     "gapMs": 921,
+     "lapsBehind": 0
     },
     {
      "pos": 19,
@@ -155,7 +192,9 @@
      "team": "Ducati Lenovo Team",
      "color": "#C51E14",
      "value": "+0.936",
-     "out": false
+     "out": false,
+     "gapMs": 936,
+     "lapsBehind": 0
     },
     {
      "pos": 20,
@@ -163,7 +202,9 @@
      "team": "Honda HRC Castrol",
      "color": "#D01012",
      "value": "+0.960",
-     "out": false
+     "out": false,
+     "gapMs": 960,
+     "lapsBehind": 0
     },
     {
      "pos": 21,
@@ -171,12 +212,20 @@
      "team": "Castrol Honda LCR",
      "color": "#E0E0E0",
      "value": "+1.754",
-     "out": false
+     "out": false,
+     "gapMs": 1754,
+     "lapsBehind": 0
     }
-   ]
+   ],
+   "lapRecord": {
+    "name": "Fabio Di Giannantonio",
+    "time": "1:19.071",
+    "year": 2025
+   }
   },
   "PR": {
    "final": true,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -185,7 +234,9 @@
      "team": "Ducati Lenovo Team",
      "color": "#C51E14",
      "value": "1:19.394",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -193,7 +244,9 @@
      "team": "SuperFile Trackhouse MotoGP Team",
      "color": "#008DD2",
      "value": "+0.166",
-     "out": false
+     "out": false,
+     "gapMs": 166,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -201,7 +254,9 @@
      "team": "Pertamina Enduro VR46 Racing Team",
      "color": "#CCFF00",
      "value": "+0.280",
-     "out": false
+     "out": false,
+     "gapMs": 280,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -209,7 +264,9 @@
      "team": "BK8 Gresini Racing MotoGP",
      "color": "#92A8D1",
      "value": "+0.317",
-     "out": false
+     "out": false,
+     "gapMs": 317,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -217,7 +274,9 @@
      "team": "Prima Pramac Yamaha MotoGP",
      "color": "#1A53D8",
      "value": "+0.447",
-     "out": false
+     "out": false,
+     "gapMs": 447,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -225,7 +284,9 @@
      "team": "SuperFile Trackhouse MotoGP Team",
      "color": "#008DD2",
      "value": "+0.512",
-     "out": false
+     "out": false,
+     "gapMs": 512,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -233,7 +294,9 @@
      "team": "Aprilia Racing",
      "color": "#8A2BE2",
      "value": "+0.602",
-     "out": false
+     "out": false,
+     "gapMs": 602,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -241,7 +304,9 @@
      "team": "Aprilia Racing",
      "color": "#8A2BE2",
      "value": "+0.617",
-     "out": false
+     "out": false,
+     "gapMs": 617,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -249,7 +314,9 @@
      "team": "Red Bull KTM Factory Racing",
      "color": "#F37021",
      "value": "+0.632",
-     "out": false
+     "out": false,
+     "gapMs": 632,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -257,7 +324,9 @@
      "team": "Pertamina Enduro VR46 Racing Team",
      "color": "#CCFF00",
      "value": "+0.638",
-     "out": false
+     "out": false,
+     "gapMs": 638,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -265,7 +334,9 @@
      "team": "Red Bull KTM Tech3",
      "color": "#E96B1E",
      "value": "+0.651",
-     "out": false
+     "out": false,
+     "gapMs": 651,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -273,7 +344,9 @@
      "team": "Red Bull KTM Factory Racing",
      "color": "#F37021",
      "value": "+0.674",
-     "out": false
+     "out": false,
+     "gapMs": 674,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -281,7 +354,9 @@
      "team": "Ducati Lenovo Team",
      "color": "#C51E14",
      "value": "+0.738",
-     "out": false
+     "out": false,
+     "gapMs": 738,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -289,7 +364,9 @@
      "team": "Honda HRC Castrol",
      "color": "#D01012",
      "value": "+0.820",
-     "out": false
+     "out": false,
+     "gapMs": 820,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -297,7 +374,9 @@
      "team": "Monster Energy Yamaha MotoGP Team",
      "color": "#0033A0",
      "value": "+0.824",
-     "out": false
+     "out": false,
+     "gapMs": 824,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -305,7 +384,9 @@
      "team": "Honda HRC Castrol",
      "color": "#D01012",
      "value": "+0.834",
-     "out": false
+     "out": false,
+     "gapMs": 834,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -313,7 +394,9 @@
      "team": "Pro Honda LCR",
      "color": "#E0E0E0",
      "value": "+0.928",
-     "out": false
+     "out": false,
+     "gapMs": 928,
+     "lapsBehind": 0
     },
     {
      "pos": 18,
@@ -321,7 +404,9 @@
      "team": "Red Bull KTM Tech3",
      "color": "#E96B1E",
      "value": "+1.157",
-     "out": false
+     "out": false,
+     "gapMs": 1157,
+     "lapsBehind": 0
     },
     {
      "pos": 19,
@@ -329,7 +414,9 @@
      "team": "Prima Pramac Yamaha MotoGP",
      "color": "#1A53D8",
      "value": "+1.467",
-     "out": false
+     "out": false,
+     "gapMs": 1467,
+     "lapsBehind": 0
     },
     {
      "pos": 20,
@@ -337,7 +424,9 @@
      "team": "Monster Energy Yamaha MotoGP Team",
      "color": "#0033A0",
      "value": "+1.620",
-     "out": false
+     "out": false,
+     "gapMs": 1620,
+     "lapsBehind": 0
     },
     {
      "pos": 21,
@@ -345,12 +434,20 @@
      "team": "Castrol Honda LCR",
      "color": "#E0E0E0",
      "value": "+1.727",
-     "out": false
+     "out": false,
+     "gapMs": 1727,
+     "lapsBehind": 0
     }
-   ]
+   ],
+   "lapRecord": {
+    "name": "Fabio Di Giannantonio",
+    "time": "1:19.071",
+    "year": 2025
+   }
   },
   "FP2": {
    "final": true,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -359,7 +456,9 @@
      "team": "BK8 Gresini Racing MotoGP",
      "color": "#92A8D1",
      "value": "1:20.333",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -367,7 +466,9 @@
      "team": "SuperFile Trackhouse MotoGP Team",
      "color": "#008DD2",
      "value": "+0.321",
-     "out": false
+     "out": false,
+     "gapMs": 321,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -375,7 +476,9 @@
      "team": "Aprilia Racing",
      "color": "#8A2BE2",
      "value": "+0.326",
-     "out": false
+     "out": false,
+     "gapMs": 326,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -383,7 +486,9 @@
      "team": "Red Bull KTM Factory Racing",
      "color": "#F37021",
      "value": "+0.383",
-     "out": false
+     "out": false,
+     "gapMs": 383,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -391,7 +496,9 @@
      "team": "Ducati Lenovo Team",
      "color": "#C51E14",
      "value": "+0.444",
-     "out": false
+     "out": false,
+     "gapMs": 444,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -399,7 +506,9 @@
      "team": "Ducati Lenovo Team",
      "color": "#C51E14",
      "value": "+0.511",
-     "out": false
+     "out": false,
+     "gapMs": 511,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -407,7 +516,9 @@
      "team": "SuperFile Trackhouse MotoGP Team",
      "color": "#008DD2",
      "value": "+0.518",
-     "out": false
+     "out": false,
+     "gapMs": 518,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -415,7 +526,9 @@
      "team": "Monster Energy Yamaha MotoGP Team",
      "color": "#0033A0",
      "value": "+0.587",
-     "out": false
+     "out": false,
+     "gapMs": 587,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -423,7 +536,9 @@
      "team": "Aprilia Racing",
      "color": "#8A2BE2",
      "value": "+0.675",
-     "out": false
+     "out": false,
+     "gapMs": 675,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -431,7 +546,9 @@
      "team": "Prima Pramac Yamaha MotoGP",
      "color": "#1A53D8",
      "value": "+0.687",
-     "out": false
+     "out": false,
+     "gapMs": 687,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -439,7 +556,9 @@
      "team": "Honda HRC Castrol",
      "color": "#D01012",
      "value": "+0.698",
-     "out": false
+     "out": false,
+     "gapMs": 698,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -447,7 +566,9 @@
      "team": "Red Bull KTM Factory Racing",
      "color": "#F37021",
      "value": "+0.727",
-     "out": false
+     "out": false,
+     "gapMs": 727,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -455,7 +576,9 @@
      "team": "Honda HRC Castrol",
      "color": "#D01012",
      "value": "+0.734",
-     "out": false
+     "out": false,
+     "gapMs": 734,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -463,7 +586,9 @@
      "team": "Pertamina Enduro VR46 Racing Team",
      "color": "#CCFF00",
      "value": "+0.750",
-     "out": false
+     "out": false,
+     "gapMs": 750,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -471,7 +596,9 @@
      "team": "Monster Energy Yamaha MotoGP Team",
      "color": "#0033A0",
      "value": "+0.857",
-     "out": false
+     "out": false,
+     "gapMs": 857,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -479,7 +606,9 @@
      "team": "Red Bull KTM Tech3",
      "color": "#E96B1E",
      "value": "+0.873",
-     "out": false
+     "out": false,
+     "gapMs": 873,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -487,7 +616,9 @@
      "team": "Pro Honda LCR",
      "color": "#E0E0E0",
      "value": "+0.910",
-     "out": false
+     "out": false,
+     "gapMs": 910,
+     "lapsBehind": 0
     },
     {
      "pos": 18,
@@ -495,7 +626,9 @@
      "team": "Pertamina Enduro VR46 Racing Team",
      "color": "#CCFF00",
      "value": "+0.985",
-     "out": false
+     "out": false,
+     "gapMs": 985,
+     "lapsBehind": 0
     },
     {
      "pos": 19,
@@ -503,7 +636,9 @@
      "team": "Prima Pramac Yamaha MotoGP",
      "color": "#1A53D8",
      "value": "+1.246",
-     "out": false
+     "out": false,
+     "gapMs": 1246,
+     "lapsBehind": 0
     },
     {
      "pos": 20,
@@ -511,7 +646,9 @@
      "team": "Castrol Honda LCR",
      "color": "#E0E0E0",
      "value": "+1.882",
-     "out": false
+     "out": false,
+     "gapMs": 1882,
+     "lapsBehind": 0
     },
     {
      "pos": 21,
@@ -519,12 +656,20 @@
      "team": "Red Bull KTM Tech3",
      "color": "#E96B1E",
      "value": "+1.921",
-     "out": false
+     "out": false,
+     "gapMs": 1921,
+     "lapsBehind": 0
     }
-   ]
+   ],
+   "lapRecord": {
+    "name": "Fabio Di Giannantonio",
+    "time": "1:19.071",
+    "year": 2025
+   }
   },
   "Q1": {
    "final": true,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -533,7 +678,9 @@
      "team": "Ducati Lenovo Team",
      "color": "#C51E14",
      "value": "1:19.753",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -541,7 +688,9 @@
      "team": "Monster Energy Yamaha MotoGP Team",
      "color": "#0033A0",
      "value": "+0.111",
-     "out": false
+     "out": false,
+     "gapMs": 111,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -549,7 +698,9 @@
      "team": "Honda HRC Castrol",
      "color": "#D01012",
      "value": "+0.235",
-     "out": false
+     "out": false,
+     "gapMs": 235,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -557,7 +708,9 @@
      "team": "Honda HRC Castrol",
      "color": "#D01012",
      "value": "+0.245",
-     "out": false
+     "out": false,
+     "gapMs": 245,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -565,7 +718,9 @@
      "team": "Pro Honda LCR",
      "color": "#E0E0E0",
      "value": "+0.331",
-     "out": false
+     "out": false,
+     "gapMs": 331,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -573,7 +728,9 @@
      "team": "Red Bull KTM Factory Racing",
      "color": "#F37021",
      "value": "+0.431",
-     "out": false
+     "out": false,
+     "gapMs": 431,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -581,7 +738,9 @@
      "team": "Red Bull KTM Tech3",
      "color": "#E96B1E",
      "value": "+0.617",
-     "out": false
+     "out": false,
+     "gapMs": 617,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -589,7 +748,9 @@
      "team": "Prima Pramac Yamaha MotoGP",
      "color": "#1A53D8",
      "value": "+0.832",
-     "out": false
+     "out": false,
+     "gapMs": 832,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -597,7 +758,9 @@
      "team": "Monster Energy Yamaha MotoGP Team",
      "color": "#0033A0",
      "value": "+0.847",
-     "out": false
+     "out": false,
+     "gapMs": 847,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -605,7 +768,9 @@
      "team": "Red Bull KTM Tech3",
      "color": "#E96B1E",
      "value": "+1.028",
-     "out": false
+     "out": false,
+     "gapMs": 1028,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -613,12 +778,20 @@
      "team": "Castrol Honda LCR",
      "color": "#E0E0E0",
      "value": "+1.200",
-     "out": false
+     "out": false,
+     "gapMs": 1200,
+     "lapsBehind": 0
     }
-   ]
+   ],
+   "lapRecord": {
+    "name": "Fabio Di Giannantonio",
+    "time": "1:19.071",
+    "year": 2025
+   }
   },
   "Q2": {
    "final": true,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -627,7 +800,9 @@
      "team": "Ducati Lenovo Team",
      "color": "#C51E14",
      "value": "1:19.041",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -635,7 +810,9 @@
      "team": "BK8 Gresini Racing MotoGP",
      "color": "#92A8D1",
      "value": "+0.061",
-     "out": false
+     "out": false,
+     "gapMs": 61,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -643,7 +820,9 @@
      "team": "Pertamina Enduro VR46 Racing Team",
      "color": "#CCFF00",
      "value": "+0.147",
-     "out": false
+     "out": false,
+     "gapMs": 147,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -651,7 +830,9 @@
      "team": "SuperFile Trackhouse MotoGP Team",
      "color": "#008DD2",
      "value": "+0.151",
-     "out": false
+     "out": false,
+     "gapMs": 151,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -659,7 +840,9 @@
      "team": "SuperFile Trackhouse MotoGP Team",
      "color": "#008DD2",
      "value": "+0.307",
-     "out": false
+     "out": false,
+     "gapMs": 307,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -667,7 +850,9 @@
      "team": "Monster Energy Yamaha MotoGP Team",
      "color": "#0033A0",
      "value": "+0.342",
-     "out": false
+     "out": false,
+     "gapMs": 342,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -675,7 +860,9 @@
      "team": "Pertamina Enduro VR46 Racing Team",
      "color": "#CCFF00",
      "value": "+0.491",
-     "out": false
+     "out": false,
+     "gapMs": 491,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -683,7 +870,9 @@
      "team": "Aprilia Racing",
      "color": "#8A2BE2",
      "value": "+0.572",
-     "out": false
+     "out": false,
+     "gapMs": 572,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -691,7 +880,9 @@
      "team": "Aprilia Racing",
      "color": "#8A2BE2",
      "value": "+0.687",
-     "out": false
+     "out": false,
+     "gapMs": 687,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -699,7 +890,9 @@
      "team": "Red Bull KTM Factory Racing",
      "color": "#F37021",
      "value": "+0.699",
-     "out": false
+     "out": false,
+     "gapMs": 699,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -707,7 +900,9 @@
      "team": "Ducati Lenovo Team",
      "color": "#C51E14",
      "value": "+0.712",
-     "out": false
+     "out": false,
+     "gapMs": 712,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -715,12 +910,20 @@
      "team": "Prima Pramac Yamaha MotoGP",
      "color": "#1A53D8",
      "value": "+0.740",
-     "out": false
+     "out": false,
+     "gapMs": 740,
+     "lapsBehind": 0
     }
-   ]
+   ],
+   "lapRecord": {
+    "name": "Marc Marquez",
+    "time": "1:19.041",
+    "year": 2026
+   }
   },
   "SPR": {
    "final": true,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -730,6 +933,8 @@
      "color": "#C51E14",
      "value": "20:12.978",
      "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0,
      "points": 12,
      "maker": "Ducati"
     },
@@ -740,6 +945,8 @@
      "color": "#92A8D1",
      "value": "+0.368",
      "out": false,
+     "gapMs": 368,
+     "lapsBehind": 0,
      "points": 9,
      "maker": "Ducati"
     },
@@ -750,6 +957,8 @@
      "color": "#CCFF00",
      "value": "+0.813",
      "out": false,
+     "gapMs": 813,
+     "lapsBehind": 0,
      "points": 7,
      "maker": "Ducati"
     },
@@ -760,6 +969,8 @@
      "color": "#008DD2",
      "value": "+3.019",
      "out": false,
+     "gapMs": 3019,
+     "lapsBehind": 0,
      "points": 6,
      "maker": "Aprilia"
     },
@@ -770,6 +981,8 @@
      "color": "#008DD2",
      "value": "+5.454",
      "out": false,
+     "gapMs": 5454,
+     "lapsBehind": 0,
      "points": 5,
      "maker": "Aprilia"
     },
@@ -780,6 +993,8 @@
      "color": "#8A2BE2",
      "value": "+6.155",
      "out": false,
+     "gapMs": 6155,
+     "lapsBehind": 0,
      "points": 4,
      "maker": "Aprilia"
     },
@@ -790,6 +1005,8 @@
      "color": "#C51E14",
      "value": "+7.751",
      "out": false,
+     "gapMs": 7751,
+     "lapsBehind": 0,
      "points": 3,
      "maker": "Ducati"
     },
@@ -800,6 +1017,8 @@
      "color": "#F37021",
      "value": "+8.968",
      "out": false,
+     "gapMs": 8968,
+     "lapsBehind": 0,
      "points": 2,
      "maker": "KTM"
     },
@@ -810,6 +1029,8 @@
      "color": "#0033A0",
      "value": "+10.855",
      "out": false,
+     "gapMs": 10855,
+     "lapsBehind": 0,
      "points": 1,
      "maker": "Yamaha"
     },
@@ -820,6 +1041,8 @@
      "color": "#E0E0E0",
      "value": "+13.279",
      "out": false,
+     "gapMs": 13279,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Honda"
     },
@@ -830,6 +1053,8 @@
      "color": "#D01012",
      "value": "+13.406",
      "out": false,
+     "gapMs": 13406,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Honda"
     },
@@ -840,6 +1065,8 @@
      "color": "#F37021",
      "value": "+14.111",
      "out": false,
+     "gapMs": 14111,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "KTM"
     },
@@ -850,6 +1077,8 @@
      "color": "#1A53D8",
      "value": "+15.007",
      "out": false,
+     "gapMs": 15007,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Yamaha"
     },
@@ -860,6 +1089,8 @@
      "color": "#E96B1E",
      "value": "+15.398",
      "out": false,
+     "gapMs": 15398,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "KTM"
     },
@@ -870,6 +1101,8 @@
      "color": "#D01012",
      "value": "+17.977",
      "out": false,
+     "gapMs": 17977,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Honda"
     },
@@ -880,6 +1113,8 @@
      "color": "#0033A0",
      "value": "+18.137",
      "out": false,
+     "gapMs": 18137,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Yamaha"
     },
@@ -890,6 +1125,8 @@
      "color": "#1A53D8",
      "value": "+22.622",
      "out": false,
+     "gapMs": 22622,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Yamaha"
     },
@@ -900,6 +1137,8 @@
      "color": "#E0E0E0",
      "value": "+22.929",
      "out": false,
+     "gapMs": 22929,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "Honda"
     },
@@ -910,6 +1149,8 @@
      "color": "#E96B1E",
      "value": "+31.185",
      "out": false,
+     "gapMs": 31185,
+     "lapsBehind": 0,
      "points": 0,
      "maker": "KTM"
     },
@@ -920,13 +1161,20 @@
      "color": "#CCFF00",
      "value": "Ritirato",
      "out": true,
+     "laps": 5,
      "points": 0,
      "maker": "Ducati"
     }
-   ]
+   ],
+   "lapRecord": {
+    "name": "Marc Marquez",
+    "time": "1:19.041",
+    "year": 2026
+   }
   },
   "RAC": {
    "final": true,
+   "v": 2,
    "source": "MotoGP.com",
    "rows": [
     {
@@ -936,8 +1184,11 @@
      "color": "#C51E14",
      "value": "40:53.148",
      "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0,
      "points": 25,
-     "maker": "Ducati"
+     "maker": "Ducati",
+     "fastest": true
     },
     {
      "pos": 2,
@@ -946,6 +1197,8 @@
      "color": "#008DD2",
      "value": "+1.996",
      "out": false,
+     "gapMs": 1996,
+     "lapsBehind": 0,
      "points": 20,
      "maker": "Aprilia"
     },
@@ -956,6 +1209,8 @@
      "color": "#008DD2",
      "value": "+5.104",
      "out": false,
+     "gapMs": 5104,
+     "lapsBehind": 0,
      "points": 16,
      "maker": "Aprilia"
     },
@@ -966,6 +1221,8 @@
      "color": "#F37021",
      "value": "+7.684",
      "out": false,
+     "gapMs": 7684,
+     "lapsBehind": 0,
      "points": 13,
      "maker": "KTM"
     },
@@ -976,6 +1233,8 @@
      "color": "#8A2BE2",
      "value": "+11.372",
      "out": false,
+     "gapMs": 11372,
+     "lapsBehind": 0,
      "points": 11,
      "maker": "Aprilia"
     },
@@ -986,6 +1245,8 @@
      "color": "#C51E14",
      "value": "+11.495",
      "out": false,
+     "gapMs": 11495,
+     "lapsBehind": 0,
      "points": 10,
      "maker": "Ducati"
     },
@@ -996,6 +1257,8 @@
      "color": "#0033A0",
      "value": "+17.560",
      "out": false,
+     "gapMs": 17560,
+     "lapsBehind": 0,
      "points": 9,
      "maker": "Yamaha"
     },
@@ -1006,6 +1269,8 @@
      "color": "#D01012",
      "value": "+18.683",
      "out": false,
+     "gapMs": 18683,
+     "lapsBehind": 0,
      "points": 8,
      "maker": "Honda"
     },
@@ -1016,6 +1281,8 @@
      "color": "#E96B1E",
      "value": "+19.140",
      "out": false,
+     "gapMs": 19140,
+     "lapsBehind": 0,
      "points": 7,
      "maker": "KTM"
     },
@@ -1026,6 +1293,8 @@
      "color": "#F37021",
      "value": "+22.137",
      "out": false,
+     "gapMs": 22137,
+     "lapsBehind": 0,
      "points": 6,
      "maker": "KTM"
     },
@@ -1036,6 +1305,8 @@
      "color": "#E0E0E0",
      "value": "+22.280",
      "out": false,
+     "gapMs": 22280,
+     "lapsBehind": 0,
      "points": 5,
      "maker": "Honda"
     },
@@ -1046,6 +1317,8 @@
      "color": "#1A53D8",
      "value": "+26.154",
      "out": false,
+     "gapMs": 26154,
+     "lapsBehind": 0,
      "points": 4,
      "maker": "Yamaha"
     },
@@ -1056,6 +1329,8 @@
      "color": "#CCFF00",
      "value": "+30.910",
      "out": false,
+     "gapMs": 30910,
+     "lapsBehind": 0,
      "points": 3,
      "maker": "Ducati"
     },
@@ -1066,6 +1341,8 @@
      "color": "#0033A0",
      "value": "+31.511",
      "out": false,
+     "gapMs": 31511,
+     "lapsBehind": 0,
      "points": 2,
      "maker": "Yamaha"
     },
@@ -1076,6 +1353,8 @@
      "color": "#1A53D8",
      "value": "+38.122",
      "out": false,
+     "gapMs": 38122,
+     "lapsBehind": 0,
      "points": 1,
      "maker": "Yamaha"
     },
@@ -1086,6 +1365,7 @@
      "color": "#E96B1E",
      "value": "Ritirato",
      "out": true,
+     "laps": 26,
      "points": 0,
      "maker": "KTM"
     },
@@ -1096,6 +1376,7 @@
      "color": "#E0E0E0",
      "value": "Ritirato",
      "out": true,
+     "laps": 21,
      "points": 0,
      "maker": "Honda"
     },
@@ -1106,6 +1387,7 @@
      "color": "#92A8D1",
      "value": "Ritirato",
      "out": true,
+     "laps": 8,
      "points": 0,
      "maker": "Ducati"
     },
@@ -1116,6 +1398,7 @@
      "color": "#D01012",
      "value": "Ritirato",
      "out": true,
+     "laps": 6,
      "points": 0,
      "maker": "Honda"
     },
@@ -1126,11 +1409,22 @@
      "color": "#CCFF00",
      "value": "Ritirato",
      "out": true,
+     "laps": 3,
      "points": 0,
      "maker": "Ducati"
     }
-   ]
+   ],
+   "fastestLap": {
+    "name": "Marc Marquez",
+    "time": "1:21.088",
+    "lap": 3
+   },
+   "lapRecord": {
+    "name": "Marc Marquez",
+    "time": "1:19.041",
+    "year": 2026
+   }
   }
  },
- "updatedAt": "2026-10-28T17:36:21.479Z"
+ "updatedAt": "2026-11-29T15:50:52.275Z"
 }

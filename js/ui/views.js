@@ -63,6 +63,20 @@
   const wxIcon = kind => `<svg class="wx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WX[kind] || WX.cloud}</svg>`;
   const deg = t => `${Math.round(t)}°`;
 
+  /* Colori del grafico: contrasto con lo sfondo e distanza tra due colori */
+  const rgbOf = hex => { const h = String(hex).replace('#', ''); return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16) || 0); };
+  const hexOf = rgb => '#' + rgb.map(v => Math.round(Math.max(0, Math.min(255, v))).toString(16).padStart(2, '0')).join('');
+  const lum = rgb => { const c = rgb.map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+  const contrast = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  /** Schiarisce (su sfondo scuro) o scurisce (su sfondo chiaro) un colore finché si legge: contrasto almeno 3:1 */
+  function readableOn(hex, surface) {
+    let c = rgbOf(hex);
+    const toward = lum(surface) < 0.2 ? [255, 255, 255] : [0, 0, 0];
+    for (let k = 0; k < 12 && contrast(c, surface) < 3; k++) c = c.map((v, i) => v + (toward[i] - v) * 0.12);
+    return hexOf(c);
+  }
+  const colorDistance = (a, b) => { const [p, q] = [rgbOf(a), rgbOf(b)]; return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); };
+
   /** "4554" metri -> "4,55 km" */
   const km = m => (m / 1000).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' km';
   const meters = m => Number(m).toLocaleString(locale) + ' m';
@@ -381,74 +395,92 @@
     /**
      * Grafico dell'andamento: punti progressivi dei primi 4, gara per gara.
      * Si disegna dopo che la pagina è a schermo, alla larghezza vera del riquadro.
-     * Colori: 4 posizioni fisse di una palette validata per daltonici (--c1..--c4),
-     * non i colori delle squadre (due compagni avrebbero lo stesso colore).
+     * - Colori delle squadre, schiariti o scuriti quanto basta per leggersi sullo sfondo;
+     *   due compagni di squadra (colori uguali o quasi) si distinguono con la linea tratteggiata.
+     * - Passando sopra (o toccando): linea verticale e punti sul round; i valori compaiono
+     *   nel pannello sotto il grafico, che non copre mai le linee. Senza puntare: l'ultimo round.
+     * @param rows      i primi della classifica [{ name, color }]
+     * @param roundName i -> nome breve del round (es. "Spagna")
      */
-    drawProgress(el, progress, names) {
+    drawProgress(el, progress, rows, roundName = i => progress.rounds[i].name) {
       const W = Math.round(el.clientWidth);
       if (!W) return;
-      const series = names.map(n => progress.riders.find(r => r.name === n)).filter(Boolean).slice(0, 4);
+      const series = rows.map(r => {
+        const p = progress.riders.find(x => x.name === r.name);
+        return p ? { ...p, color: r.color || p.color } : null;
+      }).filter(Boolean).slice(0, 4);
       const n = progress.rounds.length;
       if (n < 2 || series.length < 2) { el.closest('.progress').hidden = true; return; }
 
+      // Colori leggibili sullo sfondo del riquadro (contrasto almeno 3:1)
+      const surface = (getComputedStyle(el.closest('.card') || el).backgroundColor.match(/\d+/g) || [255, 255, 255]).slice(0, 3).map(Number);
+      series.forEach(s => { s.stroke = readableOn(s.color || '#888888', surface); });
+      // Stesso colore (o quasi) di uno già usato: linea tratteggiata
+      series.forEach((s, k) => { s.dashed = series.slice(0, k).some(o => colorDistance(o.stroke, s.stroke) < 60); });
+
       const surname = s => s.name.split(' ').slice(-1)[0];
-      // Margine destro per le etichette in fondo alle linee: quanto il cognome più lungo
-      const H = 210, m = { t: 10, r: Math.max(64, Math.max(...series.map(s => surname(s).length)) * 7.4 + 24), b: 24, l: 36 };
+      const H = 200, m = { t: 10, r: Math.max(56, Math.max(...series.map(s => surname(s).length)) * 7 + 18), b: 24, l: 34 };
       const top = Math.max(...series.flatMap(s => s.cum));
-      const step = [10, 20, 25, 50, 100, 200, 250].find(x => top / x <= 5) || 500;
+      const step = [10, 20, 25, 50, 100, 200, 250].find(v => top / v <= 5) || 500;
       const maxY = Math.max(step, Math.ceil(top / step) * step);
       const x = i => m.l + i * (W - m.l - m.r) / (n - 1);
       const y = v => m.t + (1 - v / maxY) * (H - m.t - m.b);
+      const dash = s => s.dashed ? ' stroke-dasharray="6 4"' : '';
 
       const grid = [];
       for (let v = 0; v <= maxY; v += step) {
         grid.push(`<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`);
       }
       const every = Math.ceil(n / 6);
-      // Numeri dei round sull'asse: uno ogni tanto, più l'ultimo (senza toccare il precedente)
       const xs = progress.rounds.map((r, i) => ((i % every === 0 && n - 1 - i >= every / 2) || i === n - 1)
         ? `<text class="axis" x="${x(i)}" y="${H - 6}" text-anchor="middle">${r.round}</text>` : '').join('');
+      const lines = series.map(s =>
+        `<path class="line" stroke="${s.stroke}"${dash(s)} d="M${s.cum.map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('L')}"/>`).join('');
 
-      const lines = series.map((s, k) =>
-        `<path class="line" style="stroke:var(--c${k + 1})" d="M${s.cum.map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('L')}"/>`).join('');
-
-      // Etichette in fondo alle linee: cognome, distanziate perché non si sovrappongano
-      const ends = series.map((s, k) => ({ k, label: surname(s), y: y(s.cum[n - 1]) })).sort((a, b) => a.y - b.y);
+      // Cognomi in fondo alle linee, distanziati perché non si sovrappongano
+      const ends = series.map(s => ({ s, y: y(s.cum[n - 1]) })).sort((a, b) => a.y - b.y);
       for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 14);
-      const labels = ends.map(e => `<text class="end" x="${W - m.r + 6}" y="${e.y + 4}"><tspan class="dot" style="fill:var(--c${e.k + 1})">●</tspan> ${esc(e.label)}</text>`).join('');
+      const labels = ends.map(e => `<text class="end" x="${W - m.r + 8}" y="${e.y + 4}">${esc(surname(e.s))}</text>`).join('');
+
+      const swatch = s => `<svg class="ro-swatch" viewBox="0 0 22 8" aria-hidden="true"><line x1="1" y1="4" x2="21" y2="4" stroke="${s.stroke}" stroke-width="3" stroke-linecap="round"${s.dashed ? ' stroke-dasharray="5 4"' : ''}/></svg>`;
 
       el.innerHTML = `
         <svg width="${W}" height="${H}" role="img" aria-label="${esc('Punti dopo ogni round: ' + series.map(s => `${s.name} ${U.points(s.cum[n - 1])}`).join(', '))}">
-          ${grid.join('')}${xs}${lines}${labels}
+          ${grid.join('')}${xs}
           <line class="cross" y1="${m.t}" y2="${H - m.b}" hidden/>
-          ${series.map((s, k) => `<circle class="hover-dot" r="4" style="fill:var(--c${k + 1})" hidden/>`).join('')}
-          <rect class="hit" x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H}"/>
+          ${lines}${labels}
+          ${series.map(s => `<circle class="hover-dot" r="4.5" fill="${s.stroke}" hidden/>`).join('')}
+          <rect class="hit" x="${m.l}" y="0" width="${W - m.l - m.r + 6}" height="${H}"/>
         </svg>
-        <div class="chart-tip" hidden></div>
-        <p class="chart-legend">${series.map((s, k) => `<span><i style="background:var(--c${k + 1})"></i>${esc(s.name)}</span>`).join('')}</p>
-        <p class="chart-axis-note">Punti dopo ogni round</p>`;
+        <div class="readout">
+          <p class="ro-head"></p>
+          <ul class="ro-list">${series.map(s => `<li>${swatch(s)}<span class="ro-name">${esc(s.name)}</span><b class="ro-val"></b></li>`).join('')}</ul>
+        </div>`;
 
-      // Passando sopra (o toccando): linea verticale e punti di quel round
-      const svg = el.querySelector('svg'), cross = el.querySelector('.cross'), tip = el.querySelector('.chart-tip');
+      const svg = el.querySelector('svg'), cross = el.querySelector('.cross');
       const dots = [...el.querySelectorAll('.hover-dot')];
-      const show = ev => {
-        const r = svg.getBoundingClientRect();
-        const i = Math.max(0, Math.min(n - 1, Math.round((ev.clientX - r.left - m.l) / ((W - m.l - m.r) / (n - 1)))));
-        cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.hidden = false;
-        dots.forEach((d, k) => { d.setAttribute('cx', x(i)); d.setAttribute('cy', y(series[k].cum[i])); d.hidden = false; });
-        const rows = series.map((s, k) => ({ s, k, v: s.cum[i] })).sort((a, b) => b.v - a.v);
-        tip.innerHTML = `<b>${progress.rounds[i].round}. ${esc(progress.rounds[i].name)}</b>` +
-          rows.map(o => `<span><i style="background:var(--c${o.k + 1})"></i>${esc(surname(o.s))} <b>${U.points(o.v)}</b></span>`).join('');
-        tip.hidden = false;
-        const left = Math.min(Math.max(x(i) - tip.offsetWidth / 2, 0), W - tip.offsetWidth);
-        tip.style.left = left + 'px';
+      const head = el.querySelector('.ro-head'), vals = [...el.querySelectorAll('.ro-val')];
+      const show = (i, pointing) => {
+        head.innerHTML = `<b>Dopo il round ${progress.rounds[i].round}</b> · ${esc(roundName(i))}`;
+        vals.forEach((v, k) => { v.textContent = U.points(series[k].cum[i]); });
+        // Negli SVG "hidden" è solo un attributo (non una proprietà come negli elementi HTML)
+        const vis = (node, on) => (on ? node.removeAttribute('hidden') : node.setAttribute('hidden', ''));
+        vis(cross, pointing);
+        dots.forEach(d => vis(d, pointing));
+        if (pointing) {
+          cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i));
+          dots.forEach((d, k) => { d.setAttribute('cx', x(i)); d.setAttribute('cy', y(series[k].cum[i])); });
+        }
       };
-      const hide = () => { cross.hidden = true; dots.forEach(d => { d.hidden = true; }); tip.hidden = true; };
-      svg.addEventListener('pointermove', show);
-      svg.addEventListener('pointerdown', show);
-      svg.addEventListener('pointerleave', hide);
+      const at = ev => {
+        const r = svg.getBoundingClientRect();
+        return Math.max(0, Math.min(n - 1, Math.round((ev.clientX - r.left - m.l) / ((W - m.l - m.r) / (n - 1)))));
+      };
+      svg.addEventListener('pointermove', ev => show(at(ev), true));
+      svg.addEventListener('pointerdown', ev => show(at(ev), true));
+      svg.addEventListener('pointerleave', () => show(n - 1, false));
+      show(n - 1, false);
     },
-
 
     /* ---------------- Meteo ---------------- */
 
@@ -597,7 +629,6 @@
             <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}>${href ? `<a class="rider-link" href="${esc(href)}" data-nav><b>${nameHtml}</b></a>` : `<b>${nameHtml}</b>`}${r.team ? `<small>${esc(U.shortTeam(r.team))}</small>` : ''}</td>
             ${hasStats ? `<td class="vp">${p ? `${p.wins}<small>V</small> ${p.podiums}<small>P</small>` : ''}</td>` : ''}
             <td class="pts">${U.points(r.points)}${gap > 0 ? `<small class="gap"><span aria-hidden="true">−</span><span class="sr-only">a </span>${U.points(gap)}<span class="sr-only"> punti dal primo</span></small>` : ''}</td>
-            ${hasStats ? `<td class="go" aria-hidden="true">${href ? '›' : ''}</td>` : ''}
           </tr>`;
       }).join('');
 
@@ -608,7 +639,7 @@
         <div class="card">
           <table class="board">
             <caption class="sr-only">Classifica ${esc(t.label)}</caption>
-            <thead><tr><th scope="col" class="pos">Pos.</th><th scope="col">Nome</th>${hasStats ? '<th scope="col" class="vp"><abbr title="Vittorie e podi">V · P</abbr></th>' : ''}<th scope="col" class="pts">Punti</th>${hasStats ? '<th class="go"><span class="sr-only">Apri</span></th>' : ''}</tr></thead>
+            <thead><tr><th scope="col" class="pos">Pos.</th><th scope="col">Nome</th>${hasStats ? '<th scope="col" class="vp"><abbr title="Vittorie e podi">V · P</abbr></th>' : ''}<th scope="col" class="pts">Punti</th></tr></thead>
             <tbody>${body || `<tr><td colspan="3">${this.message('Classifica non ancora disponibile')}</td></tr>`}</tbody>
           </table>
           ${more}

@@ -721,20 +721,8 @@ legend { font-weight: 700; margin-bottom: var(--s2); padding: 0; }
 .progress-chart .grid { stroke: var(--line); stroke-width: 1; }
 .progress-chart .axis { fill: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
 .progress-chart .line { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-.progress-chart .end { fill: var(--text); font-size: 12px; font-weight: 600; }
 .progress-chart .cross { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 3; }
-.progress-chart .hover-dot { stroke: var(--surface); stroke-width: 2; }
 .progress-chart .hit { fill: transparent; cursor: crosshair; }
-.chart-tip {
-  position: absolute; top: 0; z-index: 2; pointer-events: none;
-  display: grid; gap: .1rem; min-width: 9rem; padding: var(--s2) var(--s3);
-  border-radius: var(--radius-md); background: var(--surface-2); color: var(--text);
-  box-shadow: 0 6px 20px rgba(0,0,0,.25); font-size: .8rem;
-}
-.chart-tip span, .chart-legend span { display: inline-flex; align-items: center; gap: .35rem; }
-.chart-tip i, .chart-legend i { width: .6rem; height: .6rem; border-radius: 50%; flex: none; }
-.chart-legend { display: flex; flex-wrap: wrap; gap: .2rem var(--s3); margin: var(--s2) var(--s1) 0; font-size: .8rem; color: var(--text); }
-.chart-axis-note { margin: .2rem var(--s1) 0; color: var(--muted); font-size: .75rem; }
 
 /* ---------- Mondiale: vittorie, podi e scheda del pilota ---------- */
 .rider-team { margin: 0 0 var(--s3); color: var(--muted); }
@@ -823,8 +811,6 @@ h2.sec { margin: var(--s5) 0 var(--s2) var(--s1); font-size: 1rem; font-weight: 
 .show-all:hover { background: var(--surface-2); }
 .board .vp { width: 6rem; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .board .vp small { font-size: .7rem; margin-left: .05rem; }
-.board .go { width: 1.75rem; padding-left: 0; color: var(--muted); font-size: 1.2rem; }
-.board th.vp, .board th.go { text-align: right; }
 .rider-link { display: block; }
 .rider-link:hover b { text-decoration: underline; text-underline-offset: 3px; }
 .board tr:has(.rider-link) { cursor: pointer; }
@@ -849,7 +835,6 @@ h2.sec { margin: var(--s5) 0 var(--s2) var(--s1); font-size: 1rem; font-weight: 
 .up-feat-area .now { margin-bottom: 0; }
 .board .champion .who b { display: block; }
 .board .who b .crown { display: inline-block; vertical-align: -.15em; margin-right: .3rem; }
-.board .go { width: 1.25rem; }
 
 /* ---------- Font dei titoli (Unbounded: largo, va usato un po' più leggero e stretto) ---------- */
 .brand, .page-head h1, .hero h1, .detail-head h1, .detail-head h2, .now-t, .now-pts, .now-big, h2.sec, .feat-count {
@@ -859,3 +844,16 @@ h2.sec { margin: var(--s5) 0 var(--s2) var(--s1); font-size: 1rem; font-weight: 
 .page-head h1, .hero h1, .detail-head h1, .detail-head h2 { font-weight: 700; letter-spacing: -0.03em; }
 .now-t, .brand, .now-pts, .now-big { font-weight: 700; letter-spacing: -0.02em; }
 h2.sec { font-weight: 600; }
+
+/* ---------- Grafico dell'andamento: pannello dei valori sotto il grafico ---------- */
+.board th.vp { text-align: right; }
+.progress-chart .end { fill: var(--text); font-size: 12px; font-weight: 600; }
+.progress-chart .hover-dot { stroke: var(--surface); stroke-width: 2; }
+.readout { margin: var(--s2) var(--s1) 0; padding-top: var(--s2); border-top: 1px solid var(--line); }
+.ro-head { margin: 0 0 var(--s2); color: var(--muted); font-size: .85rem; }
+.ro-head b { color: var(--text); font-weight: 600; }
+.ro-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .3rem var(--s4); }
+.ro-list li { display: flex; align-items: center; gap: var(--s2); min-width: 0; font-size: .9rem; }
+.ro-swatch { width: 1.4rem; height: .5rem; flex: none; }
+.ro-name { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ro-val { margin-left: auto; font-variant-numeric: tabular-nums; }

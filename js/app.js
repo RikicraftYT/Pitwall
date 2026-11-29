@@ -575,7 +575,9 @@
     if (!st?.progress) return;
     document.querySelectorAll('[data-chart]').forEach(el => {
       const t = st.tables.find(x => x.id === el.dataset.chart);
-      if (t) V.drawProgress(el, st.progress, t.rows.slice(0, 4).map(r => r.name));
+      const weekends = current()?.weekends || [];
+      const roundName = i => weekends.find(w => w.id === st.progress.rounds[i].id)?.country || st.progress.rounds[i].name;
+      if (t) V.drawProgress(el, st.progress, t.rows.slice(0, 4), roundName);
     });
   }
 

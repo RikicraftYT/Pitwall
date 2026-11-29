@@ -123,19 +123,58 @@
           openf1.sessionResult(match.session_key, ttl),
           openf1.drivers(match.session_key, ttl),
         ]);
-        if (res.length) return { rows: fromOpenF1(res, drivers, session.kind), source: 'OpenF1' };
+        if (res.length) {
+          const rows = fromOpenF1(res, drivers, session.kind);
+          // Gara e sprint: griglia e giro più veloce ci sono solo su Jolpica (se è già aggiornata)
+          const jr = await jolpicaFor(season, weekend, session, ttl).catch(() => null);
+          return { rows: jr ? mergeJolpica(rows, jr, session.kind) : rows, source: jr ? 'OpenF1 e Jolpica' : 'OpenF1', fastestLap: jr ? fastestOf(jr, session.kind) : null };
+        }
       }
     } catch (e) {
       console.warn('[F1] OpenF1 non disponibile, passo a Jolpica', e);
     }
 
     // 2) Jolpica: solo qualifiche, sprint e gara
-    let race = null;
-    if (session.kind === 'race')   race = await jolpica.raceResults(season, weekend.round, ttl);
-    if (session.kind === 'sprint') race = await jolpica.sprintResults(season, weekend.round, ttl);
-    if (session.kind === 'quali')  race = await jolpica.qualifyingResults(season, weekend.round, ttl);
+    const race = await jolpicaFor(season, weekend, session, ttl);
     if (!race) return { rows: [], source: null };
-    return { rows: fromJolpica(race, session.kind), source: 'Jolpica' };
+    return { rows: fromJolpica(race, session.kind), source: 'Jolpica', fastestLap: fastestOf(race, session.kind) };
+  }
+
+  function jolpicaFor(season, weekend, session, ttl) {
+    if (session.kind === 'race')   return jolpica.raceResults(season, weekend.round, ttl);
+    if (session.kind === 'sprint') return jolpica.sprintResults(season, weekend.round, ttl);
+    if (session.kind === 'quali')  return jolpica.qualifyingResults(season, weekend.round, ttl);
+    return Promise.resolve(null);
+  }
+
+  const resultsOf = (race, kind) =>
+    (kind === 'quali' ? race.QualifyingResults : kind === 'sprint' ? race.SprintResults : race.Results) || [];
+
+  /** Aggiunge alle righe di OpenF1 griglia, giro più veloce e tempi Q1-Q3 di Jolpica (stesso numero di gara) */
+  function mergeJolpica(rows, race, kind) {
+    const byNum = {};
+    resultsOf(race, kind).forEach(r => { byNum[r.number] = r; });
+    return rows.map(row => {
+      const j = byNum[row.num];
+      return j ? { ...row, ...extrasJolpica(j, kind) } : row;
+    });
+  }
+
+  /** Griglia, giro più veloce (gara e sprint) e tempi Q1-Q3 (qualifiche) di una riga Jolpica */
+  function extrasJolpica(r, kind) {
+    if (kind === 'quali') return { q: [r.Q1, r.Q2, r.Q3].filter(Boolean) };
+    const grid = Number(r.grid);
+    return {
+      ...(grid > 0 ? { grid } : {}),
+      ...(r.FastestLap?.rank === '1' ? { fastest: true } : {}),
+    };
+  }
+
+  /** Giro più veloce della gara (o della sprint): { name, time, lap } */
+  function fastestOf(race, kind) {
+    if (kind !== 'race' && kind !== 'sprint') return null;
+    const r = resultsOf(race, kind).find(x => x.FastestLap?.rank === '1');
+    return r ? { name: r.Driver.familyName, time: r.FastestLap.Time?.time, lap: Number(r.FastestLap.lap) || null } : null;
   }
 
   /* --- Conversione dati OpenF1 -> righe di classifica --- */
@@ -165,12 +204,22 @@
           value = formatGap(gap);
         }
 
+        // Distacco numerico dal primo (per "da chi precede"): OpenF1 lo dà in secondi o come "+1 LAP"
+        const g = Array.isArray(r.gap_to_leader) ? r.gap_to_leader.at(-1) : r.gap_to_leader;
+        const lapsM = typeof g === 'string' && /(\d+)\s*LAP/i.exec(g);
+        const timing = out ? { laps: Number(r.number_of_laps) || 0 }
+          : r.position === 1 ? { gapMs: 0, lapsBehind: 0 }
+          : typeof g === 'number' ? { gapMs: Math.round(g * 1000), lapsBehind: 0 }
+          : lapsM ? { gapMs: 0, lapsBehind: Number(lapsM[1]) } : {};
+        const q = isQuali && Array.isArray(r.duration) ? { q: r.duration.filter(t => t != null).map(U.lapTime) } : {};
+
         return {
           pos: r.position ?? '–',
+          num: String(r.driver_number),
           name: U.titleCase(d.last_name || d.broadcast_name || ('#' + r.driver_number)),
           team: d.team_name || '',
           color: d.team_colour ? '#' + d.team_colour : null,
-          value, out,
+          value, out, ...timing, ...q,
         };
       });
   }
@@ -187,18 +236,30 @@
                : kind === 'sprint' ? race.SprintResults
                : race.Results;
 
+    const leaderMs = Number(list?.[0]?.Time?.millis) || null;
     return (list || []).map(r => {
       let value = '', out = false;
       if (kind === 'quali') value = r.Q3 || r.Q2 || r.Q1 || '';
       else if (r.Time?.time) value = r.Time.time;
       else ({ value, out } = translateStatus(r.status));
 
+      // Distacco numerico dal primo e giri di distacco (gara e sprint)
+      let timing = {};
+      if (kind !== 'quali') {
+        const laps = /^\+(\d+) Laps?$/.exec(r.status || '');
+        if (out) timing = { laps: Number(r.laps) || 0 };
+        else if (r.position === '1') timing = { gapMs: 0, lapsBehind: 0 };
+        else if (r.Time?.millis && leaderMs) timing = { gapMs: Number(r.Time.millis) - leaderMs, lapsBehind: 0 };
+        else if (laps) timing = { gapMs: 0, lapsBehind: Number(laps[1]) };
+      }
+
       return {
         pos: r.position,
+        num: String(r.number),
         name: r.Driver.familyName,
         team: r.Constructor?.name || '',
         color: TEAM_COLORS[r.Constructor?.constructorId] || null,
-        value, out,
+        value, out, ...timing, ...extrasJolpica(r, kind),
       };
     });
   }
@@ -217,12 +278,31 @@
 
   async function getStandings(season) {
     const ttl = 30 * MIN;
-    const [drivers, teams] = await Promise.all([
+    const [{ round, list: drivers }, teams] = await Promise.all([
       jolpica.driverStandings(season, ttl),
       jolpica.constructorStandings(season, ttl),
     ]);
+
+    // Quali sessioni sono già dentro la classifica (serve a capire se il titolo è già deciso).
+    // Jolpica indica il round della classifica, ma può già essere quello del weekend in corso
+    // prima della gara: i round precedenti sì; nel round stesso gara e sprint solo se hanno i risultati.
+    const has = r => !!r && ((r.Results?.length || 0) + (r.SprintResults?.length || 0)) > 0;
+    const [raceIn, sprintIn] = round ? await Promise.all([
+      jolpica.raceResults(season, round, 10 * MIN).then(has, () => false),
+      jolpica.sprintResults(season, round, 10 * MIN).then(has, () => false),
+    ]) : [false, false];
+    const includes = (weekend, session) =>
+      weekend.round < round ||
+      (weekend.round === round && (session.kind === 'race' ? raceIn : session.kind === 'sprint' ? sprintIn : true));
+
+    // Andamento del Mondiale piloti: punti gara per gara (non indispensabile: se manca, niente grafico)
+    const cal = await getCalendar().catch(() => null);
+    const progress = await f1Progress(season, cal).catch(err => { console.warn('[F1] andamento non disponibile', err); return null; });
+
     return {
       season,
+      includes,
+      progress,
       tables: [
         {
           id: 'drivers', label: 'Piloti',
@@ -250,6 +330,33 @@
       ],
       source: 'Jolpica',
     };
+  }
+
+  /** Punti progressivi e risultati gara per gara (js/core/progress.js), dai risultati di Jolpica */
+  async function f1Progress(season, cal) {
+    if (!cal || cal.season !== String(season)) return null;
+    const [races, sprints] = await Promise.all([
+      jolpica.seasonResults(season, 'results', H),
+      jolpica.seasonResults(season, 'sprint', H),
+    ]);
+    const toRow = r => ({
+      pos: Number(r.position),
+      name: `${r.Driver.givenName} ${r.Driver.familyName}`,
+      team: r.Constructor?.name || '',
+      color: TEAM_COLORS[r.Constructor?.constructorId] || null,
+      points: Number(r.points) || 0,
+      out: !/^\d+$/.test(r.positionText || ''),       // R, D, W, N...: ritirato, squalificato, non partito
+    });
+    const raceBy = new Map(races.map(r => [Number(r.round), r.Results]));
+    const sprintBy = new Map(sprints.map(r => [Number(r.round), r.SprintResults]));
+    const rounds = cal.weekends.map(w => ({
+      round: w.round, id: w.id, name: w.name,
+      sessions: w.sessions.filter(s => s.kind === 'race' || s.kind === 'sprint').map(s => {
+        const list = (s.kind === 'race' ? raceBy : sprintBy).get(w.round);
+        return { label: s.label, kind: s.kind, rows: list ? list.map(toRow) : undefined };
+      }),
+    }));
+    return Paddock.progress.build(rounds);
   }
 
   /* ---------------- Registrazione ---------------- */

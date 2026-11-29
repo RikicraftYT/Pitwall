@@ -150,6 +150,20 @@
       return (s || '').toLowerCase().replace(/(^|[\s-])\S/g, c => c.toUpperCase());
     },
 
+    /** Codice meteo WMO (Open-Meteo) -> { kind (per l'icona), label in italiano } */
+    weather(code) {
+      const c = Number(code);
+      if (c === 0) return { kind: 'sun', label: 'Sereno' };
+      if (c <= 2) return { kind: 'partly', label: 'Poco nuvoloso' };
+      if (c === 3) return { kind: 'cloud', label: 'Nuvoloso' };
+      if (c === 45 || c === 48) return { kind: 'fog', label: 'Nebbia' };
+      if (c >= 51 && c <= 57) return { kind: 'rain', label: 'Pioviggine' };
+      if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return { kind: 'rain', label: 'Pioggia' };
+      if ((c >= 71 && c <= 77) || c === 85 || c === 86) return { kind: 'snow', label: 'Neve' };
+      if (c >= 95) return { kind: 'storm', label: 'Temporale' };
+      return { kind: 'cloud', label: 'Nuvoloso' };
+    },
+
     /** Stato di una sessione rispetto all'ora attuale */
     sessionStatus(session, now = new Date()) {
       if (now >= session.end) return 'done';

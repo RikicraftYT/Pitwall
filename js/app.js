@@ -25,6 +25,8 @@
   const $status = document.getElementById('status');
   const $dialog = document.getElementById('settings');
   const $season = document.getElementById('season');
+  const $circuit = document.getElementById('circuit');
+  const $rider = document.getElementById('rider');
 
   const wideMQ = window.matchMedia('(min-width: 960px)');
   const isWide = () => wideMQ.matches;
@@ -50,11 +52,13 @@
     filter: { ...DEFAULT_FILTER, ...(store.get('paddock:filter') || {}) },
     upcoming: store.get('paddock:upcoming') || {},       // campionati nascosti in "Prossimi", es. { moto3: false }
     theme: store.get('paddock:theme') || 'auto',
+    gapMode: store.get('paddock:gapmode') === 'prev' ? 'prev' : 'first',   // distacco dal primo o da chi precede
     weekendBy: {},          // weekend scelto per gruppo, uguale per tutte le classi (assente = quello attuale)
     sessionIdx: null,       // sessione aperta (null = nessuna scelta esplicita)
     standingsTab: {},       // tabella mondiale scelta per campionato (telefono)
     data: {},               // calendari caricati, per campionato
     status: null,           // stato del robot (data/status.json), null se non c'è
+    circuits: null,         // circuiti (data/circuits.json): Map nome normalizzato -> circuito
     statusAt: 0,            // quando è stato letto
     standings: {},          // classifiche mondiali caricate, per campionato
   };
@@ -160,6 +164,68 @@
     try { state.status = await Paddock.api.paddockData.status(5 * MIN); } catch (e) { /* niente avvisi */ }
     state.statusAt = Date.now();
   }
+
+  /* ---------------- Circuiti ---------------- */
+
+  const normName = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+  /** Circuiti: si leggono una volta (cambiano raramente). Se mancano, niente scheda */
+  async function ensureCircuits() {
+    if (state.circuits) return;
+    try {
+      const data = await Paddock.api.paddockData.circuits(DAY);
+      const map = new Map();
+      (data.circuits || []).forEach(c => c.names.forEach(n => map.set(normName(n), c)));
+      state.circuits = map;
+    } catch (e) { /* file non ancora creato */ }
+  }
+
+  /* ---------------- Meteo (Open-Meteo) ---------------- */
+
+  /**
+   * Previsioni per un weekend vicino (entro 7 giorni, non ancora finito), sul circuito.
+   * Le schermate hanno già i segnaposto: qui si riempiono quando le previsioni arrivano,
+   * senza ridisegnare la pagina. Se qualcosa manca (circuito senza coordinate, rete), niente meteo.
+   */
+  async function fillWeather(w) {
+    const now = Date.now();
+    const start = U.weekendStart(w)?.getTime(), end = U.weekendEnd(w)?.getTime();
+    if (!start || start - now > 7 * DAY || end < now || !w.sessions.length) return;
+    await ensureCircuits();
+    const c = circuitOf(w);
+    if (!c || !Number.isFinite(c.lat)) return;
+    let fc;
+    try { fc = await Paddock.api.weather.forecast(c.lat, c.lng); } catch (e) { return; }
+
+    // Giorni del weekend (data locale del circuito) che hanno ancora sessioni da correre
+    const dates = [...new Set(w.sessions.filter(s => s.end.getTime() > now).map(s => fc.localDay(s.start.getTime())))];
+    const days = dates.map(date => ({ date, w: fc.days.get(date) })).filter(d => d.w);
+    const $days = document.querySelector('[data-weather-days]');
+    if ($days && days.length) { $days.innerHTML = V.weatherDays(days); $days.hidden = false; }
+
+    document.querySelectorAll('[data-wx]').forEach(el => {
+      const h = fc.at(Number(el.dataset.wx));
+      if (h) el.innerHTML = V.weatherAt(h);
+    });
+  }
+  // Sul computer la pagina viene scritta subito dopo: si aspetta un attimo
+  const fillWeatherLater = w => setTimeout(() => fillWeather(w), 0);
+
+  /** Il circuito di un weekend, dal nome scritto nel calendario */
+  const circuitOf = w => state.circuits?.get(normName(w.circuit)) || null;
+
+  function openCircuit() {
+    const d = current();
+    const c = d && circuitOf(d.weekends[d.index]);
+    if (!c) return;
+    $circuit.innerHTML = V.circuitSheet(c);
+    $circuit.showModal();
+    $circuit.querySelector('[data-close]')?.focus();
+  }
+
+  $circuit.addEventListener('click', e => {
+    if (e.target === $circuit || e.target.closest('[data-close]')) $circuit.close();
+  });
 
   /* ---------------- Salute dei dati del robot ---------------- */
 
@@ -380,6 +446,7 @@
       selected: detailIdx,
       isCurrent: d.index === d.currentIndex,
       seasonEnd: d.index === d.currentIndex ? seasonEndInfo(d) : null,
+      circuit: circuitOf(w),
       notices: healthNotices([seriesId()]),
       source: series().source,
       // MotoGP e SBK: l'ultima volta che il robot ha controllato i siti ufficiali; F1: quando l'app ha scaricato i dati
@@ -390,12 +457,14 @@
 
     if (!isWide()) {
       $app.innerHTML = `<div class="pane-weekend">${weekendHtml}</div>`;
+      fillWeather(w);
       return;
     }
 
     const detail = detailIdx === null
       ? V.message('Nessuna sessione', 'Il filtro nasconde tutte le sessioni.')
       : V.sessionShell(w, w.sessions[detailIdx], series());
+    fillWeatherLater(w);
     $app.innerHTML = `
       <div class="layout">
         <div class="pane-weekend">${weekendHtml}</div>
@@ -405,6 +474,7 @@
   }
 
   let resultsToken = 0;
+  let lastResults = null;       // l'ultima classifica mostrata: si ridisegna cambiando il tipo di distacco
   async function loadResults(weekend, session) {
     const $res = document.getElementById('results');
     if (!$res) return;
@@ -422,7 +492,7 @@
     const token = ++resultsToken;
     const s = series();
     try {
-      const { rows, source } = await s.getResults(current().season, weekend, session);
+      const { rows, source, fastestLap, lapRecord } = await s.getResults(current().season, weekend, session);
       if (token !== resultsToken) return;           // nel frattempo hai aperto altro
       if (!rows.length) {
         $res.innerHTML = status === 'live'
@@ -431,7 +501,8 @@
         announce('Classifica non ancora disponibile');
         return;
       }
-      $res.innerHTML = V.results(rows, source, `Classifica ${session.label}, ${weekend.name}`, s.advance?.[session.id]);
+      lastResults = { rows, source, fastestLap, lapRecord, caption: `Classifica ${session.label}, ${weekend.name}`, advance: s.advance?.[session.id] };
+      $res.innerHTML = V.results({ ...lastResults, gapMode: state.gapMode });
       announce(`Classifica ${session.label} caricata, ${rows.length} piloti`);
     } catch (err) {
       console.error(err);
@@ -459,8 +530,46 @@
       updatedAt: st.updatedAt,
       active,
       notices: healthNotices([id]),
+      champions: Paddock.titles.champions(id, st, current()),
+      contenders: Paddock.titles.contenders(id, st, current()),
+      progress: st.progress,
+    });
+    drawCharts();
+  }
+
+  /** Grafici dell'andamento: si disegnano a pagina pronta, alla larghezza vera */
+  function drawCharts() {
+    const st = state.standings[seriesId()];
+    if (!st?.progress) return;
+    document.querySelectorAll('[data-chart]').forEach(el => {
+      const t = st.tables.find(x => x.id === el.dataset.chart);
+      if (t) V.drawProgress(el, st.progress, t.rows.slice(0, 4).map(r => r.name));
     });
   }
+
+  // Finestra ridimensionata (computer): il grafico si ridisegna alla nuova larghezza
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (state.view === 'standings') drawCharts(); }, 150);
+  });
+
+  /** Scheda del pilota: risultati gara per gara */
+  function openRider(name) {
+    const st = state.standings[seriesId()];
+    const p = st?.progress?.riders.find(r => r.name === name);
+    if (!p) return;
+    const row = st.tables[0]?.rows.find(r => r.name === name);
+    const weekends = current()?.weekends || [];
+    const weekendOf = wid => weekends.find(w => w.id === wid) || null;
+    $rider.innerHTML = V.riderSheet(p, row, st.progress.rounds, weekendOf);
+    $rider.showModal();
+    $rider.querySelector('[data-close]')?.focus();
+  }
+
+  $rider.addEventListener('click', e => {
+    if (e.target === $rider || e.target.closest('[data-close]')) $rider.close();
+  });
 
   /** Carica ciò che serve alla sezione aperta e disegna */
   // Ogni show() ha un numero: se nel frattempo ne è partito un altro (hai cambiato
@@ -491,7 +600,7 @@
       announce('Caricamento');
     }
     try {
-      await Promise.all([ensureCalendar(seriesId(), force), ensureStatus(force)]);
+      await Promise.all([ensureCalendar(seriesId(), force), ensureStatus(force), state.view === 'races' ? ensureCircuits() : null]);
       if (state.view === 'standings') await ensureStandings(force);
       // A stagione finita Gare mostra il campione: serve la classifica (se non arriva, pazienza)
       else if (seasonOver(current())) await ensureStandings(force).catch(err => console.warn(err));
@@ -500,11 +609,7 @@
       console.error(err);
       if (token !== showToken) return;
       const what = state.view === 'standings' ? 'la classifica mondiale' : 'il calendario';
-      // Aperta con doppio clic ma la cartella data/ (creata dal robot su GitHub) non c'è
-      const hint = err.localDataMissing
-        ? `Mancano i dati ${series().fullName} nella cartella data/: li crea il robot su GitHub. Scarica la cartella data/ dal tuo repository e mettila accanto a index.html, oppure apri l'app dal sito GitHub Pages.`
-        : 'Controlla la connessione e riprova.';
-      $app.innerHTML = V.message(`Impossibile caricare ${what}`, hint, RETRY);
+      $app.innerHTML = V.message(`Impossibile caricare ${what}`, 'Controlla la connessione e riprova.', RETRY);
       announce(`Impossibile caricare ${what}`);
     }
   }
@@ -599,6 +704,8 @@
 
     if (e.target.closest('[data-open-season]')) { openSeason(); return; }
 
+    if (e.target.closest('[data-open-circuit]')) { openCircuit(); return; }
+
     if (e.target.closest('[data-retry]')) { refresh(); return; }
 
     const sess = e.target.closest('[data-session]');
@@ -632,6 +739,19 @@
       show().then(() => focusEl('#page-title'));
       return;
     }
+
+    const gm = e.target.closest('[data-gap-mode]');
+    if (gm && lastResults) {
+      state.gapMode = gm.dataset.gapMode;
+      store.set('paddock:gapmode', state.gapMode);
+      const $res = document.getElementById('results');
+      if ($res) $res.innerHTML = V.results({ ...lastResults, gapMode: state.gapMode });
+      focusEl(`[data-gap-mode="${state.gapMode}"]`);
+      return;
+    }
+
+    const rb = e.target.closest('[data-rider]');
+    if (rb) { openRider(rb.dataset.rider); return; }
 
     const tab = e.target.closest('[data-table]');
     if (tab) {

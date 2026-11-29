@@ -15,8 +15,8 @@ Paddock.config = {
 
   // Dove si trovano i file preparati dal robot (cartella data/).
   // Vuoto = accanto all'app, che è il caso normale su GitHub Pages.
-  // Per provare l'app aprendo index.html dal computer, metti qui l'indirizzo
-  // del tuo sito, ad esempio 'https://tuonome.github.io/pitwall/'.
+  // Per provare in locale la grafica con i dati del sito pubblicato, metti qui
+  // l'indirizzo del sito, ad esempio 'https://tuonome.github.io/pitwall/'.
   dataBase: '',
 
   // Unità di tempo in millisecondi, comode per le durate della cache

@@ -152,7 +152,12 @@ export function sbkResultsReader({ year, fetchJSON }) {
   return async function read(weekend, session) {
     const url = `${BASE}/wsbk-results/v1/seasons/${year}/categories/SBK/rounds/${weekend.code}/sessions/${session.sourceId}/results`;
     const data = await fetchJSON(url);
-    return toRows(data, session.kind);
+    const rows = toRows(data, session.kind);
+    // Giro più veloce della gara, come per la MotoGP
+    const f = rows.find(r => r.fastest);
+    const fastestLap = f ? { name: f.name, time: f.fastestTime, ...(f.fastestLapNo ? { lap: f.fastestLapNo } : {}) } : null;
+    rows.forEach(r => { delete r.fastestTime; delete r.fastestLapNo; });
+    return { rows, fastestLap };
   };
 }
 
@@ -191,12 +196,44 @@ function toRows(data, kind) {
       else value = gapFromMs(a.time - leader.time);
     }
 
+    // Distacco numerico dal primo (per "da chi precede"), giri di distacco e giro più veloce
+    const lapsBehind = isRace && leader.laps ? Math.max(0, leader.laps - (a.laps || 0)) : 0;
+    const timing = out ? { laps: Number(a.laps) || 0 }
+      : a.position === 1 ? { gapMs: 0, lapsBehind: 0 }
+      // a volte il servizio dà tempi incoerenti (gare interrotte): distacco negativo = niente distacco
+      : a.time && leader.time && (lapsBehind || a.time >= leader.time) ? { gapMs: lapsBehind ? 0 : a.time - leader.time, lapsBehind } : {};
+
     return {
       pos: a.position ?? '–',
       name: [rider.name, rider.surname].filter(Boolean).join(' ') || ('#' + a.number),
       team: team.name || '',
       color: makerColor(team.name),
-      value, out,
+      value, out, ...timing,
+      ...(isRace && Number(a.fastest_lap_position) === 1 && a.fastest_lap_time
+        ? { fastest: true, fastestTime: lapFromMs(packedToMs(a.fastest_lap_time)), fastestLapNo: a.fastest_lap_number || null } : {}),
     };
   });
+}
+
+/* ---------------- Circuiti (per scripts/build-circuits.mjs) ---------------- */
+
+/** Circuiti dei round SBK di un anno. name è lo stesso del calendario (weekend.circuit). */
+export async function sbkCircuits({ year, fetchJSON }) {
+  const rounds = await fetchJSON(`${BASE}/wsbk-events/v1/seasons/${year}/rounds`);
+  const circuits = {};
+  (rounds.included || []).filter(x => x.type === 'circuits').forEach(c => { circuits[c.id] = c.attributes; });
+  return rounds.data
+    .filter(r => r.relationships?.categories?.data?.some(c => c.id === 'SBK'))
+    .map(r => {
+      const a = r.attributes;
+      const c = circuits[r.relationships?.circuit?.data?.id] || {};
+      return {
+        name: c.description || a.name || '',
+        altNames: [c.name, a.name].filter(Boolean),
+        country: iso2(a.country_iso),
+        locality: c.locality || '',
+        length: Number(c.length) || null,
+      };
+    })
+    .filter(c => c.name);
 }

@@ -77,6 +77,12 @@
   <!-- Calendario della stagione: contenuto generato da js/app.js -->
   <dialog id="season" class="sheet" aria-labelledby="season-title"></dialog>
 
+  <!-- Scheda del pilota (Mondiale): contenuto generato da js/app.js -->
+  <dialog id="rider" class="sheet" aria-labelledby="rider-title"></dialog>
+
+  <!-- Scheda del circuito: contenuto generato da js/app.js -->
+  <dialog id="circuit" class="sheet" aria-labelledby="circuit-title"></dialog>
+
   <!-- Impostazioni: filtro sessioni e tema -->
   <dialog id="settings" class="sheet" aria-labelledby="settings-title">
     <form method="dialog">
@@ -131,7 +137,7 @@
             <ul>
               <li><b>Nessun cookie, nessun account, nessuna statistica.</b> L'app non usa strumenti di tracciamento né pubblicità.</li>
               <li>Le preferenze (campionato, filtro, tema), una copia dei dati scaricati e i file dell'app (per aprirla anche senza rete) sono salvati solo nella memoria del tuo browser. Non vengono inviate a nessuno e puoi cancellarle dalle impostazioni del browser.</li>
-              <li>Il sito è ospitato da GitHub Pages; per la Formula 1 il browser si collega anche a <code>api.jolpi.ca</code> e <code>api.openf1.org</code>. Come ogni sito web, questi servizi ricevono l'indirizzo IP del tuo dispositivo e lo trattano secondo le proprie informative (ad esempio la <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">privacy di GitHub</a>).</li>
+              <li>Il sito è ospitato da GitHub Pages; per la Formula 1 il browser si collega anche a <code>api.jolpi.ca</code> e <code>api.openf1.org</code>, e per il meteo dei weekend di gara a <code>api.open-meteo.com</code> (inviando solo le coordinate del circuito). Come ogni sito web, questi servizi ricevono l'indirizzo IP del tuo dispositivo e lo trattano secondo le proprie informative (ad esempio la <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">privacy di GitHub</a>).</li>
             </ul>
           </details>
 
@@ -140,7 +146,9 @@
             <ul>
               <li>Pitwall non ha legami con Formula One Group, FIA, Dorna Sports, MotoGP o WorldSBK. Nomi, loghi e marchi citati appartengono ai rispettivi proprietari e sono usati solo per identificare i campionati.</li>
               <li><b>Dati</b>: Jolpica, OpenF1, MotoGP.com e WorldSBK.com. Restano di proprietà dei rispettivi titolari e sono mostrati a scopo personale e non commerciale. Se sei titolare di questi dati e vuoi che vengano rimossi, <a href="https://github.com/RikicraftYT/Pitwall/issues" target="_blank" rel="noopener">apri una segnalazione</a>.</li>
-              <li><b>Codice</b>: licenza MIT. <b>Bandiere</b>: flag-icons, licenza MIT. <b>Font</b>: Inter, licenza SIL Open Font License 1.1. L'app è fornita "così com'è", senza garanzie.</li>
+              <li><b>Meteo</b>: previsioni di <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo.com</a> (licenza CC BY 4.0).</li>
+        <li><b>Circuiti</b>: sagome da OpenStreetMap (© OpenStreetMap contributors, licenza ODbL) e dall'archivio f1-circuits (licenza MIT); dati tecnici da MotoGP.com, WorldSBK.com e Wikidata; descrizioni da Wikipedia (licenza CC BY-SA 4.0), con il link alla voce.</li>
+        <li><b>Codice</b>: licenza MIT. <b>Bandiere</b>: flag-icons, licenza MIT. <b>Font</b>: Inter, licenza SIL Open Font License 1.1. L'app è fornita "così com'è", senza garanzie.</li>
             </ul>
           </details>
           <p class="footer-links">
@@ -161,15 +169,18 @@
   <!--
     Ordine di caricamento: moduli di base, client delle API,
     campionati, infine interfaccia e avvio.
-    Script classici (non moduli ES) così l'app si apre anche con un doppio clic.
+    Script classici (non moduli ES): nessun passaggio di build, si pubblicano così come sono.
   -->
   <script src="js/core/config.js"></script>
   <script src="js/core/utils.js"></script>
   <script src="js/core/cache.js"></script>
+  <script src="js/core/titles.js"></script>
+  <script src="js/core/progress.js"></script>
 
   <script src="js/api/jolpica.js"></script>
   <script src="js/api/openf1.js"></script>
   <script src="js/api/paddock-data.js"></script>
+  <script src="js/api/weather.js"></script>
 
   <script src="js/series/registry.js"></script>
   <script src="js/series/f1.js"></script>
@@ -180,7 +191,7 @@
   <script src="js/ui/views.js"></script>
   <script src="js/app.js"></script>
 
-  <!-- Funziona anche offline (sw.js). Non con il doppio clic: i service worker vogliono un sito vero -->
+  <!-- Funziona anche offline (sw.js) -->
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('sw.js').catch(function (e) { console.warn('Service worker non attivo', e); });

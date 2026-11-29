@@ -8,6 +8,9 @@
   const esc = U.esc;
   const { locale } = Paddock.config;
 
+  // Corona per i campioni (decorativa: il testo per VoiceOver è accanto)
+  const CROWN = '<svg class="crown" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8.5l4.5 3.5L12 5l4.5 7L21 8.5 19.2 18H4.8L3 8.5z" fill="currentColor"/><rect x="4.8" y="19.2" width="14.4" height="1.8" rx=".9" fill="currentColor"/></svg>';
+
   const KIND_IT = { practice: 'Prove libere', quali: 'Qualifiche', sprintQuali: 'Qualifiche', sprint: 'Sprint', race: 'Gara' };
 
   const fmtDayHead = d => {
@@ -42,6 +45,27 @@
   /** Etichetta del campionato: piena, tenue o solo bordo secondo il tema */
   const seriesBadge = s =>
     `<span class="badge-series is-${esc(s.theme.badge || 'solid')}" style="${seriesVars(s.theme)}">${esc(s.name)}</span>`;
+
+  /** Sagoma del circuito (decorativa: il nome è sempre scritto accanto) */
+  const trackSvg = o =>
+    `<svg class="track" viewBox="${esc(o.viewBox)}" aria-hidden="true"><path d="${esc(o.d)}"/></svg>`;
+
+  /** Icone meteo semplici, nel colore del testo (decorative: accanto c'è sempre la descrizione) */
+  const WX = {
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    partly: '<path d="M8 3v1M3.5 5.5l.7.7M2 10h1M12.5 5.5l-.7.7"/><path d="M5.3 11.5A3.5 3.5 0 1 1 11 7.6"/><path d="M8 20h9a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 8 20z"/>',
+    cloud: '<path d="M7 19h10a4.5 4.5 0 0 0 .5-9 6 6 0 0 0-11.5 1.8A3.6 3.6 0 0 0 7 19z"/>',
+    fog: '<path d="M4 9h16M3 13h18M5 17h14"/>',
+    rain: '<path d="M7 15h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M8 18l-1 3M12 18l-1 3M16 18l-1 3"/>',
+    snow: '<path d="M7 15h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M8 19h.01M12 21h.01M16 19h.01"/>',
+    storm: '<path d="M7 15h10a4 4 0 0 0 .5-8 5.5 5.5 0 0 0-10.6 1.5A3.3 3.3 0 0 0 7 15z"/><path d="M12 15l-2 4h4l-2 4"/>',
+  };
+  const wxIcon = kind => `<svg class="wx-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${WX[kind] || WX.cloud}</svg>`;
+  const deg = t => `${Math.round(t)}°`;
+
+  /** "4554" metri -> "4,55 km" */
+  const km = m => (m / 1000).toLocaleString(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' km';
+  const meters = m => Number(m).toLocaleString(locale) + ' m';
 
   Paddock.ui.views = {
     /**
@@ -216,7 +240,7 @@
             ${isNext ? `data-aria-until="${s.start.getTime()}" data-aria-tpl="${esc(label)}"` : ''}
             aria-label="${esc(label.replace('{t}', badge))}">
             <span class="time" aria-hidden="true">${s.tbc ? 'da def.' : U.fmtTime(s.start)}</span>
-            <span class="name" aria-hidden="true">${esc(s.label)}</span>
+            <span class="name" aria-hidden="true">${esc(s.label)}${st !== 'done' ? `<small class="wx" data-wx="${s.start.getTime()}"></small>` : ''}</span>
             ${badge ? `<span class="badge" aria-hidden="true"${until}>${esc(badge)}</span>` : ''}
             ${st === 'done' ? '<span class="done-mark" aria-hidden="true">Risultati</span>' : ''}
             <span class="chev" aria-hidden="true">›</span>
@@ -268,13 +292,17 @@
         ${!o.isCurrent ? `<button type="button" class="link-btn today-btn" data-go-current>Torna al weekend attuale</button>` : ''}
         <section class="hero" aria-labelledby="weekend-title">
           <div class="hero-flag" aria-hidden="true">${w.flag}</div>
-          <div>
+          <div class="hero-text">
             <h1 id="weekend-title" tabindex="-1">${esc(w.name)}</h1>
             <p class="hero-when">${esc(U.dateRange(w))}${w.city ? ' · ' + esc(w.city) : ''}</p>
-            ${w.circuit ? `<p>${esc(w.circuit)}</p>` : ''}
+            ${w.circuit ? (o.circuit
+              ? `<p><button type="button" class="circuit-link" data-open-circuit aria-haspopup="dialog">${esc(w.circuit)}<span aria-hidden="true"> ›</span><span class="sr-only">, apri la scheda del circuito</span></button></p>`
+              : `<p>${esc(w.circuit)}</p>`) : ''}
           </div>
+          ${o.circuit?.outline ? `<button type="button" class="hero-track" data-open-circuit aria-hidden="true" tabindex="-1">${trackSvg(o.circuit.outline)}</button>` : ''}
         </section>
         ${winners}
+        <div class="wx-days" data-weather-days hidden></div>
         ${nextUp}
         ${list}
         ${note}
@@ -337,6 +365,182 @@
         <ol class="list season-list" aria-labelledby="season-title">${items}</ol>`;
     },
 
+    /* ---------------- Mondiale: titolo, andamento, pilota ---------------- */
+
+    /** "In corsa per il titolo": chi può ancora raggiungere il primo */
+    titleRace(c) {
+      const what = [c.races ? `${c.races} ${c.races === 1 ? 'gara' : 'gare'}` : '', c.sprints ? `${c.sprints} ${c.sprints === 1 ? 'sprint' : 'sprint'}` : '']
+        .filter(Boolean).join(' e ');
+      const last = n => esc(String(n).split(' ').slice(-1)[0]);
+      return `
+        <div class="title-race">
+          <p class="tr-head">In corsa per il titolo</p>
+          <p class="tr-list">${c.list.map(x => `<span><b>${last(x.name)}</b> <span class="muted">a −${U.points(x.behind)}</span></span>`).join('')}</p>
+          <p class="tr-left">Restano ${U.points(c.points)} punti in palio: ${what}.</p>
+        </div>`;
+    },
+
+    /**
+     * Grafico dell'andamento: punti progressivi dei primi 4, gara per gara.
+     * Si disegna dopo che la pagina è a schermo, alla larghezza vera del riquadro.
+     * Colori: 4 posizioni fisse di una palette validata per daltonici (--c1..--c4),
+     * non i colori delle squadre (due compagni avrebbero lo stesso colore).
+     */
+    drawProgress(el, progress, names) {
+      const W = Math.round(el.clientWidth);
+      if (!W) return;
+      const series = names.map(n => progress.riders.find(r => r.name === n)).filter(Boolean).slice(0, 4);
+      const n = progress.rounds.length;
+      if (n < 2 || series.length < 2) { el.closest('.progress').hidden = true; return; }
+
+      const surname = s => s.name.split(' ').slice(-1)[0];
+      // Margine destro per le etichette in fondo alle linee: quanto il cognome più lungo
+      const H = 210, m = { t: 10, r: Math.max(64, Math.max(...series.map(s => surname(s).length)) * 7.4 + 24), b: 24, l: 36 };
+      const top = Math.max(...series.flatMap(s => s.cum));
+      const step = [10, 20, 25, 50, 100, 200, 250].find(x => top / x <= 5) || 500;
+      const maxY = Math.max(step, Math.ceil(top / step) * step);
+      const x = i => m.l + i * (W - m.l - m.r) / (n - 1);
+      const y = v => m.t + (1 - v / maxY) * (H - m.t - m.b);
+
+      const grid = [];
+      for (let v = 0; v <= maxY; v += step) {
+        grid.push(`<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`);
+      }
+      const every = Math.ceil(n / 6);
+      // Numeri dei round sull'asse: uno ogni tanto, più l'ultimo (senza toccare il precedente)
+      const xs = progress.rounds.map((r, i) => ((i % every === 0 && n - 1 - i >= every / 2) || i === n - 1)
+        ? `<text class="axis" x="${x(i)}" y="${H - 6}" text-anchor="middle">${r.round}</text>` : '').join('');
+
+      const lines = series.map((s, k) =>
+        `<path class="line" style="stroke:var(--c${k + 1})" d="M${s.cum.map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('L')}"/>`).join('');
+
+      // Etichette in fondo alle linee: cognome, distanziate perché non si sovrappongano
+      const ends = series.map((s, k) => ({ k, label: surname(s), y: y(s.cum[n - 1]) })).sort((a, b) => a.y - b.y);
+      for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 14);
+      const labels = ends.map(e => `<text class="end" x="${W - m.r + 6}" y="${e.y + 4}"><tspan class="dot" style="fill:var(--c${e.k + 1})">●</tspan> ${esc(e.label)}</text>`).join('');
+
+      el.innerHTML = `
+        <svg width="${W}" height="${H}" role="img" aria-label="${esc('Punti dopo ogni round: ' + series.map(s => `${s.name} ${U.points(s.cum[n - 1])}`).join(', '))}">
+          ${grid.join('')}${xs}${lines}${labels}
+          <line class="cross" y1="${m.t}" y2="${H - m.b}" hidden/>
+          ${series.map((s, k) => `<circle class="hover-dot" r="4" style="fill:var(--c${k + 1})" hidden/>`).join('')}
+          <rect class="hit" x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H}"/>
+        </svg>
+        <div class="chart-tip" hidden></div>
+        <p class="chart-legend">${series.map((s, k) => `<span><i style="background:var(--c${k + 1})"></i>${esc(s.name)}</span>`).join('')}</p>
+        <p class="chart-axis-note">Punti dopo ogni round</p>`;
+
+      // Passando sopra (o toccando): linea verticale e punti di quel round
+      const svg = el.querySelector('svg'), cross = el.querySelector('.cross'), tip = el.querySelector('.chart-tip');
+      const dots = [...el.querySelectorAll('.hover-dot')];
+      const show = ev => {
+        const r = svg.getBoundingClientRect();
+        const i = Math.max(0, Math.min(n - 1, Math.round((ev.clientX - r.left - m.l) / ((W - m.l - m.r) / (n - 1)))));
+        cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.hidden = false;
+        dots.forEach((d, k) => { d.setAttribute('cx', x(i)); d.setAttribute('cy', y(series[k].cum[i])); d.hidden = false; });
+        const rows = series.map((s, k) => ({ s, k, v: s.cum[i] })).sort((a, b) => b.v - a.v);
+        tip.innerHTML = `<b>${progress.rounds[i].round}. ${esc(progress.rounds[i].name)}</b>` +
+          rows.map(o => `<span><i style="background:var(--c${o.k + 1})"></i>${esc(surname(o.s))} <b>${U.points(o.v)}</b></span>`).join('');
+        tip.hidden = false;
+        const left = Math.min(Math.max(x(i) - tip.offsetWidth / 2, 0), W - tip.offsetWidth);
+        tip.style.left = left + 'px';
+      };
+      const hide = () => { cross.hidden = true; dots.forEach(d => { d.hidden = true; }); tip.hidden = true; };
+      svg.addEventListener('pointermove', show);
+      svg.addEventListener('pointerdown', show);
+      svg.addEventListener('pointerleave', hide);
+    },
+
+    /** Scheda del pilota: risultati gara per gara */
+    riderSheet(p, row, rounds, weekendOf) {
+      const cell = r => r.p == null ? '<span class="muted">–</span>' : r.p === 'R' ? '<span class="muted">Rit.</span>' : r.p <= 3 ? `<b>${r.p}°</b>` : `${r.p}°`;
+      const list = rounds.map((rd, i) => {
+        const res = p.res[i] || [];
+        return `<li>
+          <span class="rs-flag" aria-hidden="true">${weekendOf(rd.id)?.flag || ''}</span>
+          <span class="rs-name">${esc(weekendOf(rd.id)?.country || rd.name)}</span>
+          <span class="rs-res">${res.map(r => `<span><small>${esc(r.l)}</small> ${cell(r)}</span>`).join('')}</span>
+          <span class="rs-pts">${U.points(p.cum[i])}</span>
+        </li>`;
+      }).reverse().join('');
+      return `
+        <div class="sheet-head">
+          <h2 id="rider-title">${esc(p.name)}</h2>
+          <button type="button" class="icon-btn" data-close aria-label="Chiudi">✕</button>
+        </div>
+        <div class="circuit-body">
+          <p class="rider-team">${esc(U.shortTeam(row?.team || p.team))}</p>
+          <dl class="facts facts-4">
+            <div><dt>Posizione</dt><dd>${esc(row?.pos ?? '–')}°</dd></div>
+            <div><dt>Punti</dt><dd>${U.points(row?.points ?? p.points)}</dd></div>
+            <div><dt>Vittorie</dt><dd>${p.wins}</dd></div>
+            <div><dt>Podi</dt><dd>${p.podiums}</dd></div>
+          </dl>
+          <h3 class="group-head">Gara per gara</h3>
+          <ol class="rider-rounds" reversed>${list}</ol>
+          <p class="circuit-sources">Ultimo round in alto. A destra i punti in classifica dopo il round.</p>
+        </div>`;
+    },
+
+    /* ---------------- Meteo ---------------- */
+
+    /** Giorni del weekend: icona, massima/minima, probabilità di pioggia */
+    weatherDays(days) {
+      const name = d => new Date(d + 'T12:00:00Z').toLocaleDateString(Paddock.config.locale, { weekday: 'short', timeZone: 'UTC' });
+      return `
+        <p class="wx-head"><span>Meteo previsto</span><span class="wx-src">Open-Meteo</span></p>
+        <ul class="wx-list">${days.map(({ date, w }) => {
+          const info = U.weather(w.code);
+          return `<li aria-label="${esc(`${name(date)}: ${info.label}, massima ${deg(w.max)}, minima ${deg(w.min)}, pioggia ${w.rain ?? 0}%`)}">
+            <span class="wx-day" aria-hidden="true">${esc(name(date))}</span>
+            ${wxIcon(info.kind)}
+            <span class="wx-temp" aria-hidden="true"><b>${deg(w.max)}</b> ${deg(w.min)}</span>
+            <span class="wx-rain${w.rain >= 50 ? ' wet' : ''}" aria-hidden="true">${w.rain ?? 0}%</span>
+          </li>`;
+        }).join('')}</ul>`;
+    },
+
+    /** Meteo all'ora di una sessione: "☁ 18° · pioggia 30%" */
+    weatherAt(h) {
+      const info = U.weather(h.code);
+      return `${wxIcon(info.kind)}<span>${deg(h.temp)}${h.rain >= 20 ? ` · pioggia ${h.rain}%` : ''}</span><span class="sr-only">, meteo previsto: ${esc(info.label)}, ${deg(h.temp)}, pioggia ${h.rain}%</span>`;
+    },
+
+    /* ---------------- Scheda del circuito ---------------- */
+
+    circuitSheet(c) {
+      const f = c.facts || {};
+      const corners = f.cornersLeft != null && f.cornersRight != null
+        ? `${f.cornersLeft + f.cornersRight} <small>(${f.cornersLeft} a sinistra, ${f.cornersRight} a destra)</small>` : null;
+      const facts = [
+        ['Lunghezza', f.length ? km(f.length) : null],
+        ['Curve', corners],
+        ['Rettilineo più lungo', f.longestStraight ? meters(f.longestStraight) : null],
+        ['Larghezza', f.width ? meters(f.width) : null],
+        ['Costruito nel', f.opened || null],
+        ['Progettista', f.designer ? esc(f.designer) : null],
+      ].filter(([, v]) => v != null && v !== '');
+
+      const sources = [
+        c.outline ? `Tracciato: ${c.outline.source === 'openstreetmap' ? '© OpenStreetMap contributors' : 'f1-circuits'}` : '',
+        facts.length ? `Dati: ${esc(f.source || '')}` : '',
+        c.wiki ? `Testo: Wikipedia, licenza CC BY-SA` : '',
+      ].filter(Boolean).join(' · ');
+
+      return `
+        <div class="sheet-head">
+          <h2 id="circuit-title">${esc(c.name)}</h2>
+          <button type="button" class="icon-btn" data-close aria-label="Chiudi">✕</button>
+        </div>
+        <div class="circuit-body">
+          ${c.outline ? `<div class="circuit-track">${trackSvg(c.outline)}</div>` : ''}
+          ${facts.length ? `<dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
+          ${c.wiki ? `<p class="circuit-text" lang="${esc(c.wiki.lang)}">${esc(c.wiki.extract)}</p>
+            <p><a class="wiki-link" href="${esc(c.wiki.url)}" target="_blank" rel="noopener">Leggi su Wikipedia${c.wiki.lang === 'en' ? ' (in inglese)' : ''}</a></p>` : ''}
+          ${sources ? `<p class="circuit-sources">${sources}</p>` : ''}
+        </div>`;
+    },
+
     /* ---------------- Dettaglio sessione ---------------- */
 
     /** Intestazione della sessione; la classifica arriva dopo in #results */
@@ -353,33 +557,79 @@
     },
 
     /** Classifica di una sessione; `advance` = quanti passano al turno dopo (Q1 → Q2) */
-    results(rows, source, caption, advance = 0) {
-      const body = rows.map(r => {
+    /**
+     * Classifica di una sessione.
+     * @param o.rows      [{ pos, name, team, color, value, out, gapMs?, lapsBehind?, laps?, grid?, fastest?, q? }]
+     * @param o.advance   quanti passano al turno dopo (Q1 -> Q2), per evidenziarli
+     * @param o.gapMode   'first' (distacco dal primo) o 'prev' (da chi precede)
+     * @param o.fastestLap, o.lapRecord  { name, time, lap?, year? }
+     */
+    results(o) {
+      const { rows, source, caption, advance = 0, gapMode = 'first', fastestLap, lapRecord } = o;
+      // Il selettore del distacco serve solo se ci sono distacchi numerici
+      const hasGaps = rows.filter(r => r.gapMs != null).length > 2;
+      const mode = hasGaps ? gapMode : 'first';
+
+      const body = rows.map((r, i) => {
         const pos = Number(r.pos);
         const cls = advance ? (pos <= advance ? 'through' : '') : (pos <= 3 ? 'podium' : '');
+
+        // Distacco da chi precede: differenza tra i distacchi dal primo (stesso giro)
+        let value = r.value;
+        const prev = rows[i - 1];
+        if (mode === 'prev' && i > 0 && !r.out && r.gapMs != null && !r.lapsBehind && prev?.gapMs != null && !prev.lapsBehind && r.gapMs >= prev.gapMs) {
+          value = '+' + ((r.gapMs - prev.gapMs) / 1000).toFixed(3);
+        }
+
+        // Posizioni guadagnate o perse rispetto alla griglia (solo dove c'è la griglia ufficiale)
+        let delta = '';
+        if (r.grid && pos > 0 && !r.out) {
+          const d = r.grid - pos;
+          delta = d > 0 ? `<small class="delta up" aria-hidden="true">▲${d}</small><span class="sr-only">, ${d} ${d === 1 ? 'posizione guadagnata' : 'posizioni guadagnate'}</span>`
+            : d < 0 ? `<small class="delta down" aria-hidden="true">▼${-d}</small><span class="sr-only">, ${-d} ${d === -1 ? 'posizione persa' : 'posizioni perse'}</span>`
+            : '';
+        }
+
+        const fast = r.fastest ? `<span class="tag-fast">Giro veloce</span>` : '';
+        // Sotto la squadra: i turni precedenti delle qualifiche. Sotto il tempo: i giri fatti dai ritirati
+        const qs = r.q?.length > 1 ? r.q.slice(0, -1).map((t, k) => `<span>Q${k + 1} ${esc(t)}</span>`).join(' ') : '';
+        const sub = r.out && r.laps ? `dopo ${r.laps} ${r.laps === 1 ? 'giro' : 'giri'}` : '';
+
         return `
         <tr${cls ? ` class="${cls}"` : ''}>
-          <td class="pos">${esc(r.pos)}${cls === 'through' ? '<span class="sr-only">, passa in Q2</span>' : ''}</td>
-          <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}><b>${esc(r.name)}</b><small>${esc(U.shortTeam(r.team))}</small></td>
-          <td class="val${r.out ? ' out' : ''}">${esc(r.value)}</td>
+          <td class="pos">${esc(r.pos)}${cls === 'through' ? '<span class="sr-only">, passa in Q2</span>' : ''}${delta}</td>
+          <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}><b>${esc(r.name)}</b>${fast}<small>${esc(U.shortTeam(r.team))}</small>${qs ? `<small class="q-times">${qs}</small>` : ''}</td>
+          <td class="val${r.out ? ' out' : ''}">${esc(value)}${sub ? `<small class="val-sub">${sub}</small>` : ''}</td>
         </tr>`;
       }).join('');
+
       const note = advance ? `<p class="board-note"><span class="through-key" aria-hidden="true"></span>I primi ${advance} passano in Q2</p>` : '';
+      const toggle = hasGaps ? `
+        <div class="seg seg-sub gap-mode" role="group" aria-label="Distacco">
+          ${this.seg([{ id: 'first', label: 'Dal primo' }, { id: 'prev', label: 'Da chi precede' }], mode, 'gap-mode')}
+        </div>` : '';
+      const lap = (l, label) => l ? `<p class="lap-note"><span>${label}</span> <b>${esc(l.name)}</b> ${esc(l.time)}${l.lap ? ` <span class="muted">· giro ${l.lap}</span>` : ''}${l.year ? ` <span class="muted">· ${l.year}</span>` : ''}</p>` : '';
+
       return `
         ${note}
+        ${toggle}
         <div class="card">
           <table class="board">
             <caption class="sr-only">${esc(caption)}</caption>
-            <thead><tr><th scope="col" class="pos">Pos.</th><th scope="col">Pilota</th><th scope="col" class="val">Tempo</th></tr></thead>
+            <thead><tr><th scope="col" class="pos">Pos.</th><th scope="col">Pilota</th><th scope="col" class="val">${mode === 'prev' ? 'Intervallo' : 'Tempo'}</th></tr></thead>
             <tbody>${body}</tbody>
           </table>
         </div>
+        ${lap(fastestLap, 'Giro più veloce')}
+        ${lap(lapRecord, 'Record della pista')}
         ${this.source(source)}`;
     },
 
     /* ---------------- Classifica mondiale ---------------- */
 
-    standings({ series, season, tables, source, updatedAt, active, notices }) {
+    standings({ series, season, tables, source, updatedAt, active, notices, champions = {}, contenders = {}, progress = null }) {
+      // Vittorie e podi dei piloti (dall'andamento gara per gara), per la prima tabella
+      const stats = new Map((progress?.riders || []).map(r => [r.name, r]));
       const tabs = tables.length > 1
         ? `<div class="seg seg-sub standings-tabs" role="group" aria-label="Tipo di classifica">
              ${this.seg(tables.map(t => ({ id: t.id, label: t.label })), active, 'table')}
@@ -390,16 +640,33 @@
         const lead = Number(t.rows[0]?.points) || 0;
         const body = t.rows.map((r, i) => {
           const gap = i > 0 ? lead - (Number(r.points) || 0) : 0;
+          // Campione già matematico: riga in oro con la corona
+          const champ = i === 0 && champions[t.id];
+          const cls = [Number(r.pos) <= 3 ? 'podium' : '', champ ? 'champion' : ''].filter(Boolean).join(' ');
+          // Prima tabella (piloti): vittorie, podi e scheda del pilota
+          const p = t === tables[0] ? stats.get(r.name) : null;
+          const record = p && (p.wins || p.podiums)
+            ? `<small class="record">${p.wins ? `${p.wins} ${p.wins === 1 ? 'vittoria' : 'vittorie'}` : ''}${p.wins && p.podiums ? ' · ' : ''}${p.podiums ? `${p.podiums} ${p.podiums === 1 ? 'podio' : 'podi'}` : ''}</small>` : '';
+          const nameHtml = `${champ ? CROWN : ''}${esc(r.name)}${champ ? `<span class="sr-only">, campione del mondo ${esc(season)}</span>` : ''}`;
+          const name = p
+            ? `<button type="button" class="rider-btn" data-rider="${esc(r.name)}" aria-haspopup="dialog"><b>${nameHtml}</b></button>`
+            : `<b>${nameHtml}</b>`;
           return `
-          <tr${Number(r.pos) <= 3 ? ' class="podium"' : ''}>
+          <tr${cls ? ` class="${cls}"` : ''}>
             <td class="pos">${esc(r.pos)}</td>
-            <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}><b>${esc(r.name)}</b>${r.team ? `<small>${esc(U.shortTeam(r.team))}</small>` : ''}</td>
+            <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}>${name}${champ ? `<span class="champ-label" aria-hidden="true">Campione del mondo</span>` : ''}${r.team ? `<small>${esc(U.shortTeam(r.team))}</small>` : ''}${record}</td>
             <td class="pts">${U.points(r.points)}${gap > 0 ? `<small class="gap"><span aria-hidden="true">−</span><span class="sr-only">a </span>${U.points(gap)}<span class="sr-only"> punti dal primo</span></small>` : ''}</td>
           </tr>`;
         }).join('');
         return `
           <section aria-labelledby="t-${esc(t.id)}" class="${t.id !== active ? 'is-off' : ''}">
             <h2 id="t-${esc(t.id)}" class="group-head">${esc(t.label)}</h2>
+            ${contenders[t.id] ? this.titleRace(contenders[t.id]) : ''}
+            ${t === tables[0] && progress?.rounds?.length > 1 ? `
+              <figure class="card progress" aria-label="Andamento dei punti dei primi quattro, gara per gara">
+                <figcaption class="progress-title">Andamento</figcaption>
+                <div class="progress-chart" data-chart="${esc(t.id)}"></div>
+              </figure>` : ''}
             <div class="card">
               <table class="board">
                 <thead><tr><th scope="col" class="pos">Pos.</th><th scope="col">Nome</th><th scope="col" class="pts">Punti</th></tr></thead>

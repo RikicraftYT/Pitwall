@@ -12,6 +12,10 @@ Pensata per l'iPhone (si installa nella schermata Home), funziona anche su compu
 - **Mondiale**: piloti, costruttori e (per MotoGP, Moto2, Moto3) squadre, con il distacco dal primo. Il Mondiale costruttori MotoGP è calcolato dal robot come da regolamento: in ogni gara e sprint ogni casa prende i punti del suo pilota meglio piazzato.
 - **Filtro sessioni**: mostra solo prove libere, qualifiche, sprint e/o gare.
 - **Fine stagione**: in Gare il campione e quando riparte la stagione successiva; in Prossimi la data di ripartenza di ogni campionato. La stagione nuova prende il posto della vecchia 14 giorni prima del primo weekend.
+- **Circuiti**: sagoma, dati tecnici e descrizione da Wikipedia, toccando il nome del circuito.
+- **Meteo**: nei weekend entro 7 giorni, previsioni per giorno e all'ora di ogni sessione (Open-Meteo).
+- **Classifiche di sessione**: distacco dal primo o da chi precede, giro più veloce, ritirati; in F1 anche posizioni guadagnate e tempi Q1–Q3.
+- **Mondiale**: andamento dei primi quattro, chi è ancora in corsa per il titolo, campione già matematico in oro, vittorie e podi, scheda di ogni pilota.
 - **Offline**: installata sulla schermata Home si apre anche senza rete, con gli ultimi dati scaricati.
 - **Tema** chiaro, scuro o automatico.
 - **Accessibile**: buoni contrasti, testo che segue le impostazioni del telefono, supporto a VoiceOver.
@@ -39,13 +43,19 @@ js/api/               Client dei servizi dati
 js/series/            Un file per campionato
 js/ui/views.js        Schermate
 js/app.js             Avvio e navigazione
-scripts/              Il robot (Node 18+)
+scripts/              Il robot (Node 18+) e i test (scripts/tests)
 data/                 Creata dal robot, non modificarla a mano
 ```
 
 ## Usarla in locale
 
-Doppio clic su `index.html`. La F1 funziona subito; per MotoGP e SBK serve la cartella `data/`, che arriva con `git pull`.
+Serve un piccolo server locale (i browser non leggono i file di dati da una pagina aperta con doppio clic). Dalla cartella del progetto:
+
+```bash
+python3 -m http.server 8000      # poi apri http://localhost:8000
+```
+
+La cartella `data/` arriva con `git pull`.
 
 Il robot si può lanciare anche dal computer con Node 18 o più recente:
 
@@ -53,9 +63,19 @@ Il robot si può lanciare anche dal computer con Node 18 o più recente:
 node scripts/update-data.mjs
 ```
 
+## Test
+
+```bash
+node --test scripts/tests/*.test.mjs
+```
+
+Controllano le funzioni del robot, la scelta della stagione, il calcolo dei campioni e il formato dei file in `data/`.
+Su GitHub partono da soli a ogni modifica del codice; il controllo dei dati gira anche nel robot prima di ogni commit.
+
 ## Note
 
 - Il robot salva in `data/status.json` quando ha girato e se ogni campionato è a posto; l'app lo usa per avvisare se i dati sono fermi. Lo stato si salva quando cambia qualcosa, e comunque ogni ora nei weekend di gara e ogni 12 ore nel resto del tempo (questo tiene attivo il repository anche d'inverno).
+- I circuiti (sagome, dati tecnici, descrizioni) li prepara `scripts/build-circuits.mjs` in `data/circuits.json`, una volta al mese o a mano da **Actions → Aggiorna circuiti**. Le sagome vengono dall'archivio [f1-circuits](https://github.com/bacinger/f1-circuits) (MIT) o da OpenStreetMap (ODbL): tra i tratti di pista intorno al circuito lo script sceglie il giro chiuso con la lunghezza più vicina a quella ufficiale; se nessuno si avvicina, il circuito resta senza sagoma. Le descrizioni vengono da Wikipedia (CC BY-SA).
 - Il robot fa un commit solo quando i dati cambiano. Prima di fare push delle tue modifiche, esegui `git pull --rebase`.
 - GitHub sospende i workflow programmati dopo 60 giorni senza attività (succede nella pausa invernale): per riattivarlo vai su **Actions → Aggiorna dati → Enable workflow**.
 - Il service worker (`sw.js`) prende sempre dalla rete i file dell'app, se risponde: le modifiche arrivano subito. Se aggiungi un file JavaScript o CSS, aggiungilo anche all'elenco `SHELL` in `sw.js`.

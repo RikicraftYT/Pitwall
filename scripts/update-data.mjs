@@ -17,31 +17,34 @@
        data/<campionato>/standings.json     classifica mondiale
    e in comune:
        data/status.json                     quando ha girato il robot e se ogni campionato è a posto
-   Ognuno ha un gemello .js per aprire l'app con doppio clic.
    ========================================================== */
 
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { dirname, join, relative } from 'node:path';
+import { readFile, writeFile, mkdir, readdir, unlink } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { motogpCalendar, motogpResultsReader, motogpStandings, motogpTeams, motogpConstructors } from './sources/motogp.mjs';
 import { makerColor } from './lib/format.mjs';
+import { chooseSeason } from './lib/season.mjs';
+import { buildProgress } from './lib/progress.mjs';
 import { sbkCalendar, sbkResultsReader, sbkStandings } from './sources/sbk.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'data');
 const FORCED_YEAR = Number(process.env.YEAR) || null;
-
-// La stagione nuova prende il posto della vecchia 14 giorni prima del primo weekend.
-// Fino ad allora l'app mostra la stagione appena finita (con il campione e la classifica
-// finale) e, se il calendario è già uscito, quando riparte quella nuova.
-const SWITCH_BEFORE_MS = 14 * 24 * 3600e3;
 const ONLY = process.env.SERIES ? process.env.SERIES.split(',') : null;
 
 // Una classifica di sessione si considera definitiva 3 ore dopo la fine:
 // da lì in poi non viene più riscaricata. Se dopo 3 giorni è ancora vuota
 // (sessione annullata) si smette comunque di chiederla.
 const FINAL_AFTER_MS = 3 * 3600e3;
+
+// Versione delle classifiche di sessione: se si aggiungono campi (distacchi, giro più veloce...)
+// si aumenta, e le classifiche già salvate si riscaricano, al massimo STALE_PER_RUN per giro
+// del robot (così non supera il tempo massimo del workflow)
+const ROWS_VERSION = 2;
+const STALE_PER_RUN = 120;
+let staleBudget = STALE_PER_RUN;
 const GIVE_UP_AFTER_MS = 3 * 24 * 3600e3;
 
 const motoClass = classId => ({
@@ -98,26 +101,29 @@ async function readJSON(path) {
   try { return JSON.parse(await readFile(path, 'utf8')); } catch { return null; }
 }
 
-/**
- * Scrive solo se il contenuto è cambiato (così il robot non fa commit inutili).
- * Accanto a ogni .json scrive un gemello .js con gli stessi dati: il browser non
- * permette di leggere i .json da una pagina aperta con doppio clic (file://),
- * ma carica senza problemi uno <script>. Vedi js/api/paddock-data.js.
- */
+/** Scrive solo se il contenuto è cambiato (così il robot non fa commit inutili) */
 async function writeIfChanged(path, data) {
   const prev = await readJSON(path);
-  const jsPath = path.replace(/\.json$/, '.js');
   const strip = o => JSON.stringify({ ...o, updatedAt: undefined });
-  const same = prev && strip(prev) === strip(data);
-  if (same && (await readFile(jsPath).then(() => true, () => false))) return false;
-
-  const full = same ? prev : { ...data, updatedAt: new Date().toISOString() };
-  const key = relative(DATA, path).replace(/\\/g, '/').replace(/\.json$/, '');
+  if (prev && strip(prev) === strip(data)) return false;
   await mkdir(dirname(path), { recursive: true });
-  await writeFile(path, JSON.stringify(full, null, 1) + '\n');
-  await writeFile(jsPath, `Paddock.receiveData(${JSON.stringify(key)}, ${JSON.stringify(full)});\n`);
+  await writeFile(path, JSON.stringify({ ...data, updatedAt: new Date().toISOString() }, null, 1) + '\n');
   wroteData = true;
   return true;
+}
+
+/**
+ * Cancella i vecchi gemelli .js dei file di dati: servivano ad aprire l'app con
+ * doppio clic, modalità che non c'è più. Dopo il primo giro non trova più niente.
+ */
+async function removeOldTwins(dir = DATA) {
+  let n = 0;
+  for (const entry of await readdir(dir, { withFileTypes: true }).catch(() => [])) {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) n += await removeOldTwins(p);
+    else if (entry.name.endsWith('.js')) { await unlink(p); n++; }
+  }
+  return n;
 }
 
 /* ---------------- Lavoro per campionato ---------------- */
@@ -144,52 +150,9 @@ function mergeTeams(rows, teamOf) {
     .map((r, i) => ({ ...r, pos: i + 1, points: Math.round(r.points * 10) / 10 }));
 }
 
-/* ---------------- Quale stagione ---------------- */
+/* ---------------- Quale stagione (scripts/lib/season.mjs) ---------------- */
 
-/** Inizio del primo weekend: la prima sessione, o il giorno di inizio se gli orari non ci sono ancora */
-function seasonStart(cal) {
-  const times = cal.weekends.map(w => w.sessions[0]?.start || (w.dateStart && `${w.dateStart}T00:00:00Z`)).filter(Boolean);
-  return times.length ? times.sort()[0] : null;
-}
-
-/** Calendario leggero di un anno, o null se non c'è (non ancora pubblicato o errore) */
-async function lightCalendar(def, year) {
-  try {
-    const cal = await def.calendar({ year, fetchJSON, light: true });
-    return cal.weekends.length ? cal : null;
-  } catch {
-    return null;
-  }
-}
-
-/**
- * Sceglie la stagione da mostrare: la più recente già iniziata, o che inizia entro 14 giorni.
- * A gennaio, prima che esca il calendario nuovo, resta quella dell'anno prima.
- * Restituisce anche un riassunto della stagione successiva, se il suo calendario è già uscito.
- */
-async function pickSeason(def) {
-  const now = Date.now();
-  let year = FORCED_YEAR;
-  if (!year) {
-    const y = new Date().getUTCFullYear();
-    for (const cand of [y + 1, y, y - 1]) {
-      const cal = await lightCalendar(def, cand);
-      const start = cal && seasonStart(cal);
-      if (start && new Date(start).getTime() - SWITCH_BEFORE_MS <= now) { year = cand; break; }
-    }
-    if (!year) year = y;
-  }
-  const calendar = await def.calendar({ year, fetchJSON });
-  const nextCal = await lightCalendar(def, year + 1);
-  const first = nextCal?.weekends[0];
-  const next = first ? {
-    season: String(year + 1),
-    rounds: nextCal.weekends.length,
-    start: seasonStart(nextCal),
-    first: { name: first.name, country: first.country, dateStart: first.dateStart, dateEnd: first.dateEnd },
-  } : null;
-  return { year, calendar, next };
-}
+const pickSeason = def => chooseSeason(def, { fetchJSON, forcedYear: FORCED_YEAR });
 
 /**
  * Aggiorna un campionato.
@@ -217,6 +180,7 @@ async function updateSeries(id, def, prev = {}) {
   let recentRace = false;
   const winners = {};       // weekend -> [{ label, name }], per il calendario della stagione
   const raceRows = [];      // classifiche di gare e sprint, per il Mondiale costruttori
+  const progressRounds = []; // gare e sprint di ogni weekend, per l'andamento del Mondiale
   const isRace = s => s.kind === 'race' || s.kind === 'sprint';
 
   for (const w of calendar.weekends) {
@@ -231,13 +195,18 @@ async function updateSeries(id, def, prev = {}) {
       // Gare e sprint salvate prima che le righe avessero punti e costruttore: si riscaricano una volta
       const old = prev.sessions[s.id];
       const missing = def.constructors && isRace(s) && old?.rows?.length > 0 && !('maker' in old.rows[0]);
-      if (old?.final && !missing) continue;
+      const stale = old?.final && old.v !== ROWS_VERSION;
+      if (old?.final && !missing && !stale) continue;
+      if (stale && !missing && staleBudget-- <= 0) continue;
       if (s.kind === 'race' || s.kind === 'sprint') recentRace = true;
       try {
-        const rows = await read(w, s);
+        const got = await read(w, s);
+        const { rows, ...extra } = Array.isArray(got) ? { rows: got } : got;
         const age = now - new Date(s.end).getTime();
         const final = (rows.length > 0 && age > FINAL_AFTER_MS) || age > GIVE_UP_AFTER_MS;
-        next.sessions[s.id] = { final, source: def.source, rows };
+        // fastestLap / lapRecord solo se ci sono
+        Object.keys(extra).forEach(k => { if (extra[k] == null) delete extra[k]; });
+        next.sessions[s.id] = { final, v: ROWS_VERSION, source: def.source, rows, ...extra };
       } catch (err) {
         log(`classifica ${w.id} ${s.id} non disponibile:`, err.message);
       }
@@ -246,6 +215,8 @@ async function updateSeries(id, def, prev = {}) {
     if (await writeIfChanged(path, next)) log(`classifiche ${w.id} aggiornate`);
 
     w.sessions.filter(isRace).forEach(s => { if (next.sessions[s.id]) raceRows.push(next.sessions[s.id].rows || []); });
+    progressRounds.push({ round: w.round, id: w.id, name: w.name,
+      sessions: w.sessions.filter(isRace).map(s => ({ label: s.label, kind: s.kind, rows: next.sessions[s.id]?.rows })) });
 
     winners[w.id] = w.sessions
       .filter(s => s.kind === 'race')
@@ -306,6 +277,16 @@ async function updateSeries(id, def, prev = {}) {
     if (await writeIfChanged(standingsPath, rest)) log('mondiale aggiornato');
   }
 
+  /* Andamento del Mondiale piloti (grafico e scheda del pilota nell'app) */
+  const progress = buildProgress(progressRounds, id === 'sbk');
+  if (await writeIfChanged(join(dir, 'progress.json'), { series: id, season: String(year), ...progress })) log('andamento aggiornato');
+  // Controllo: i punti sommati gara per gara dovrebbero coincidere con la classifica ufficiale
+  const official = (await readJSON(standingsPath))?.tables?.[0]?.rows || [];
+  official.slice(0, 3).forEach(o => {
+    const mine = progress.riders.find(r => r.name === o.name);
+    if (mine && Math.abs(mine.points - Number(o.points)) > 0.01) log(`andamento: ${o.name} ${mine.points} punti, in classifica ${o.points}`);
+  });
+
   // Weekend in corso o vicino (da un giorno e mezzo prima a un giorno dopo): il robot salva lo stato più spesso
   const active = calendar.weekends.some(w => w.sessions.some(s =>
     now > new Date(s.start).getTime() - 36 * 3600e3 && now < new Date(s.end).getTime() + 24 * 3600e3));
@@ -330,7 +311,6 @@ async function writeStatus(prev, next) {
   const due = age >= (next.active ? HEARTBEAT_ACTIVE_MS : HEARTBEAT_IDLE_MS) - 5 * 60e3;   // 5 minuti di tolleranza
   if (!wroteData && !due && shape(prev) === shape(next)) return false;
   await writeFile(path, JSON.stringify(next, null, 1) + '\n');
-  await writeFile(path.replace(/\.json$/, '.js'), `Paddock.receiveData("status", ${JSON.stringify(next)});\n`);
   return true;
 }
 
@@ -338,6 +318,8 @@ async function writeStatus(prev, next) {
 
 let failures = 0;
 const ids = Object.keys(SOURCES).filter(id => !ONLY || ONLY.includes(id));
+const removed = await removeOldTwins();
+if (removed) { console.log(`cancellati ${removed} vecchi file .js in data/`); wroteData = true; }
 const prevStatus = (await readJSON(join(DATA, 'status.json'))) || {};
 const runAt = new Date().toISOString();
 const status = { run: runAt, active: false, series: { ...(prevStatus.series || {}) } };

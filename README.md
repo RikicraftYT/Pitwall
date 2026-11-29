@@ -20,6 +20,21 @@ Pensata per l'iPhone (si installa nella schermata Home), funziona anche su compu
 - **Tema** chiaro, scuro o automatico.
 - **Accessibile**: buoni contrasti, testo che segue le impostazioni del telefono, supporto a VoiceOver.
 
+## Indirizzi
+
+Ogni schermata ha il suo indirizzo: si può ricaricare, condividere o salvare, e il tasto indietro (anche lo swipe su iPhone) torna alla schermata prima.
+
+| Indirizzo | Schermata |
+|---|---|
+| `#/prossimi` | Prossimi |
+| `#/gare/motogp` · `#/gare/motogp/2026-VAL` | Weekend attuale o un weekend preciso |
+| `#/gare/motogp/2026-VAL/RAC` | Classifica di una sessione |
+| `#/circuito/motogp/2026-VAL` | Scheda del circuito |
+| `#/mondiale/motogp` · `#/mondiale/motogp/teams` | Mondiale (piloti, squadre, costruttori) |
+| `#/pilota/motogp/Marc%20Marquez` | Risultati di un pilota gara per gara |
+
+Campionati: `f1`, `motogp`, `moto2`, `moto3`, `sbk`.
+
 ## Come funziona
 
 | Campionato | Fonte dati | Come arrivano |

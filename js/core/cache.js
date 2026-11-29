@@ -49,8 +49,18 @@
   }
   prune();
 
+  // Ora in cui è stato scaricato ogni dato restituito (per "scaricati alle ...")
+  const times = new WeakMap();
+  const stamp = (data, t) => { if (data && typeof data === 'object') times.set(data, t); return data; };
+
   Paddock.cache = {
     store,
+
+    /** Quando è stato scaricato un dato restituito da getJSON (Date), o null */
+    fetchedAt(data) {
+      const t = data && typeof data === 'object' ? times.get(data) : null;
+      return t ? new Date(t) : null;
+    },
 
     /**
      * Scarica un JSON usando la cache.
@@ -61,7 +71,7 @@
     async getJSON(url, ttl, fetchOptions) {
       const key = PREFIX + url;
       const cached = store.get(key);
-      if (cached && Date.now() - cached.t < ttl) return cached.d;
+      if (cached && Date.now() - cached.t < ttl) return stamp(cached.d, cached.t);
 
       try {
         const res = await fetch(url, fetchOptions);
@@ -69,9 +79,9 @@
         const data = await res.json();
         const isEmpty = Array.isArray(data) && data.length === 0;
         if (!isEmpty) save(key, { t: Date.now(), d: data });
-        return data;
+        return stamp(data, Date.now());
       } catch (err) {
-        if (cached) return cached.d;   // offline: meglio un dato vecchio che niente
+        if (cached) return stamp(cached.d, cached.t);   // offline: meglio un dato vecchio che niente
         throw err;
       }
     },

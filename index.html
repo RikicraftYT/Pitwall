@@ -12,6 +12,7 @@
   <meta name="theme-color" content="#0e0e10" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f2f2f5" media="(prefers-color-scheme: light)">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="icon" href="assets/icon-180.png" type="image/png">
   <link rel="manifest" href="manifest.webmanifest">
 
   <!-- App personale: non farla comparire nei motori di ricerca -->
@@ -55,51 +56,9 @@
 
   <main id="app" tabindex="-1"></main>
 
-  <!-- Note su dati, privacy e licenze: chiuse di base, si aprono con un tocco -->
+  <!-- Una riga sola: i dettagli su dati, privacy e licenze sono nelle Impostazioni -->
   <footer class="site-footer" id="footer">
-    <p class="footer-lead">
-      <b>Pitwall</b> è un'app personale e <b>non ufficiale</b>.
-      Orari e classifiche possono arrivare in ritardo o contenere errori: per le informazioni ufficiali fai riferimento ai siti dei campionati.
-    </p>
-
-    <div class="footer-sections">
-    <details>
-      <summary>Quando arrivano i dati</summary>
-      <ul>
-        <li><b>Orari</b>: sono mostrati nel fuso orario del tuo dispositivo. Gli organizzatori possono cambiarli anche all'ultimo momento.</li>
-        <li><b>Formula 1</b>: l'app chiede i dati direttamente a OpenF1 e Jolpica. Le classifiche di solito compaiono da pochi minuti a qualche ora dopo la fine della sessione; qualifiche, sprint e gara su Jolpica possono richiedere qualche ora in più.</li>
-        <li><b>MotoGP, Moto2, Moto3 e Superbike</b>: i dati sono copiati dai siti ufficiali da un programma automatico che gira ogni 15 minuti su GitHub. GitHub può ritardarne l'avvio, quindi una classifica compare di solito tra 15 e 45 minuti dopo la pubblicazione sul sito ufficiale.</li>
-        <li><b>Correzioni</b>: penalità e reclami possono cambiare i risultati dopo la sessione. Per MotoGP e Superbike le classifiche vengono ricontrollate per 3 ore dalla fine della sessione, e il Mondiale dopo ogni gara e comunque ogni 6 ore.</li>
-        <li><b>Sul tuo dispositivo</b> le classifiche appena concluse restano in memoria per qualche minuto: il pulsante <i>Aggiorna</i> in alto le riscarica subito.</li>
-      </ul>
-    </details>
-
-    <details>
-      <summary>Privacy e cookie</summary>
-      <ul>
-        <li><b>Nessun cookie, nessun account, nessuna statistica.</b> L'app non usa strumenti di tracciamento né pubblicità.</li>
-        <li>Le preferenze (campionato, filtro, tema), una copia dei dati scaricati e i file dell'app (per aprirla anche senza rete) sono salvati solo nella memoria del tuo browser. Non vengono inviate a nessuno e puoi cancellarle dalle impostazioni del browser.</li>
-        <li>Il sito è ospitato da GitHub Pages; per la Formula 1 il browser si collega anche a <code>api.jolpi.ca</code> e <code>api.openf1.org</code>. Come ogni sito web, questi servizi ricevono l'indirizzo IP del tuo dispositivo e lo trattano secondo le proprie informative (ad esempio la <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">privacy di GitHub</a>).</li>
-      </ul>
-    </details>
-
-    <details>
-      <summary>Note legali e licenze</summary>
-      <ul>
-        <li>Pitwall non ha legami con Formula One Group, FIA, Dorna Sports, MotoGP o WorldSBK. Nomi, loghi e marchi citati appartengono ai rispettivi proprietari e sono usati solo per identificare i campionati.</li>
-        <li><b>Dati</b>: Jolpica, OpenF1, MotoGP.com e WorldSBK.com. Restano di proprietà dei rispettivi titolari e sono mostrati a scopo personale e non commerciale. Se sei titolare di questi dati e vuoi che vengano rimossi, <a href="https://github.com/RikicraftYT/Pitwall/issues" target="_blank" rel="noopener">apri una segnalazione</a>.</li>
-        <li><b>Codice</b>: licenza MIT. <b>Bandiere</b>: flag-icons, licenza MIT. <b>Font</b>: Inter, licenza SIL Open Font License 1.1. L'app è fornita "così com'è", senza garanzie.</li>
-      </ul>
-    </details>
-    </div>
-
-    <p class="footer-links">
-      <a href="https://github.com/RikicraftYT/Pitwall" target="_blank" rel="noopener">Codice su GitHub</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://github.com/RikicraftYT/Pitwall/blob/main/LICENSE" target="_blank" rel="noopener">Licenza</a>
-      <span aria-hidden="true">·</span>
-      <a href="https://github.com/RikicraftYT/Pitwall/issues" target="_blank" rel="noopener">Segnala un problema</a>
-    </p>
+    <p>Pitwall è un'app personale e non ufficiale. <button type="button" class="link-btn" data-open-about>Dati, privacy e licenze</button></p>
   </footer>
 
   <!-- Annunci per VoiceOver (caricamenti, errori) -->
@@ -139,10 +98,48 @@
           <label class="opt"><input type="radio" name="theme" value="dark"> Scuro</label>
         </fieldset>
 
-        <section class="about" aria-labelledby="about-title">
+        <section class="about" id="about" aria-labelledby="about-title">
           <h3 id="about-title">Informazioni</h3>
-          <p>App personale e non ufficiale. I dati possono arrivare in ritardo o contenere errori.</p>
-          <p>Dettagli su dati, privacy e licenze in fondo alla pagina.</p>
+          <p class="about-lead">
+            <b>Pitwall</b> è un'app personale e <b>non ufficiale</b>.
+            Orari e classifiche possono arrivare in ritardo o contenere errori: per le informazioni ufficiali fai riferimento ai siti dei campionati.
+          </p>
+
+          <details>
+            <summary>Quando arrivano i dati</summary>
+            <ul>
+              <li><b>Orari</b>: sono mostrati nel fuso orario del tuo dispositivo. Gli organizzatori possono cambiarli anche all'ultimo momento.</li>
+              <li><b>Formula 1</b>: l'app chiede i dati direttamente a OpenF1 e Jolpica. Le classifiche di solito compaiono da pochi minuti a qualche ora dopo la fine della sessione; qualifiche, sprint e gara su Jolpica possono richiedere qualche ora in più.</li>
+              <li><b>MotoGP, Moto2, Moto3 e Superbike</b>: i dati sono copiati dai siti ufficiali da un programma automatico che gira ogni 15 minuti su GitHub. GitHub può ritardarne l'avvio, quindi una classifica compare di solito tra 15 e 45 minuti dopo la pubblicazione sul sito ufficiale.</li>
+              <li><b>Correzioni</b>: penalità e reclami possono cambiare i risultati dopo la sessione. Per MotoGP e Superbike le classifiche vengono ricontrollate per 3 ore dalla fine della sessione, e il Mondiale dopo ogni gara e comunque ogni 6 ore.</li>
+              <li><b>Sul tuo dispositivo</b> le classifiche appena concluse restano in memoria per qualche minuto: il pulsante <i>Aggiorna</i> in alto le riscarica subito.</li>
+            </ul>
+          </details>
+
+          <details>
+            <summary>Privacy e cookie</summary>
+            <ul>
+              <li><b>Nessun cookie, nessun account, nessuna statistica.</b> L'app non usa strumenti di tracciamento né pubblicità.</li>
+              <li>Le preferenze (campionato, filtro, tema), una copia dei dati scaricati e i file dell'app (per aprirla anche senza rete) sono salvati solo nella memoria del tuo browser. Non vengono inviate a nessuno e puoi cancellarle dalle impostazioni del browser.</li>
+              <li>Il sito è ospitato da GitHub Pages; per la Formula 1 il browser si collega anche a <code>api.jolpi.ca</code> e <code>api.openf1.org</code>. Come ogni sito web, questi servizi ricevono l'indirizzo IP del tuo dispositivo e lo trattano secondo le proprie informative (ad esempio la <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">privacy di GitHub</a>).</li>
+            </ul>
+          </details>
+
+          <details>
+            <summary>Note legali e licenze</summary>
+            <ul>
+              <li>Pitwall non ha legami con Formula One Group, FIA, Dorna Sports, MotoGP o WorldSBK. Nomi, loghi e marchi citati appartengono ai rispettivi proprietari e sono usati solo per identificare i campionati.</li>
+              <li><b>Dati</b>: Jolpica, OpenF1, MotoGP.com e WorldSBK.com. Restano di proprietà dei rispettivi titolari e sono mostrati a scopo personale e non commerciale. Se sei titolare di questi dati e vuoi che vengano rimossi, <a href="https://github.com/RikicraftYT/Pitwall/issues" target="_blank" rel="noopener">apri una segnalazione</a>.</li>
+              <li><b>Codice</b>: licenza MIT. <b>Bandiere</b>: flag-icons, licenza MIT. <b>Font</b>: Inter, licenza SIL Open Font License 1.1. L'app è fornita "così com'è", senza garanzie.</li>
+            </ul>
+          </details>
+          <p class="footer-links">
+            <a href="https://github.com/RikicraftYT/Pitwall" target="_blank" rel="noopener">Codice su GitHub</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/RikicraftYT/Pitwall/blob/main/LICENSE" target="_blank" rel="noopener">Licenza</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/RikicraftYT/Pitwall/issues" target="_blank" rel="noopener">Segnala un problema</a>
+          </p>
         </section>
       </div>
       <div class="dialog-actions">

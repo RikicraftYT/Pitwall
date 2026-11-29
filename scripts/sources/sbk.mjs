@@ -22,7 +22,8 @@ const SESSIONS = {
 
 /* ---------------- Calendario ---------------- */
 
-export async function sbkCalendar({ year, fetchJSON }) {
+/** light = solo l'elenco dei round con le date, senza scaricare le sessioni (per la stagione successiva) */
+export async function sbkCalendar({ year, fetchJSON, light = false }) {
   const rounds = await fetchJSON(`${BASE}/wsbk-events/v1/seasons/${year}/rounds`);
   const circuits = {};
   (rounds.included || []).filter(x => x.type === 'circuits').forEach(c => { circuits[c.id] = c.attributes; });
@@ -35,7 +36,7 @@ export async function sbkCalendar({ year, fetchJSON }) {
   for (const r of list) {
     const a = r.attributes;
     const circuit = circuits[r.relationships?.circuit?.data?.id] || {};
-    const res = await fetchJSON(`${BASE}/wsbk-events/v1/seasons/${year}/rounds/${a.source_id}/sessions`);
+    const res = light ? { data: [] } : await fetchJSON(`${BASE}/wsbk-events/v1/seasons/${year}/rounds/${a.source_id}/sessions`);
 
     const sessions = pickOnePerSession((res.data || [])
       .filter(s => s.relationships?.category?.data?.id === 'SBK'))
@@ -59,6 +60,8 @@ export async function sbkCalendar({ year, fetchJSON }) {
       country: iso2(a.country_iso),
       city: circuit.locality || a.brief_description || '',
       circuit: circuit.description || a.name || '',
+      dateStart: String(a.start_date || '').slice(0, 10),
+      dateEnd: String(a.end_date || a.start_date || '').slice(0, 10),
       sessions,
     });
   }

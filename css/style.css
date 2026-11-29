@@ -513,10 +513,36 @@ legend { font-weight: 700; margin-bottom: var(--s2); padding: 0; }
 }
 .opt:hover { background: var(--surface-2); }
 .opt input { width: 1.25rem; height: 1.25rem; accent-color: var(--accent); margin: 0; }
-.about { border-top: 1px solid var(--line); padding-top: var(--s4); color: var(--muted); font-size: .85rem; }
+/* Informazioni: dati, privacy e licenze (prima erano in fondo alla pagina) */
+.about { border-top: 1px solid var(--line); padding-top: var(--s4); color: var(--muted); font-size: .85rem; line-height: 1.5; scroll-margin-top: var(--s4); }
 .about h3 { font-size: 1rem; color: var(--text); margin-bottom: var(--s2); }
 .about p { margin: 0 0 var(--s2); }
+.about b { color: var(--text); font-weight: 600; }
 .about a { color: var(--accent-text); font-weight: 600; text-underline-offset: 3px; }
+.about code { font-size: .8rem; }
+.about details { border-bottom: 1px solid var(--line); }
+.about summary {
+  display: flex; align-items: center; justify-content: space-between;
+  min-height: var(--tap);
+  color: var(--text); font-weight: 600; cursor: pointer;
+  list-style: none;
+}
+.about summary::-webkit-details-marker { display: none; }
+.about summary::after { content: "+"; font-size: 1.2rem; color: var(--muted); }
+.about details[open] summary::after { content: "−"; }
+.about ul { margin: 0 0 var(--s4); padding-left: 1.1rem; }
+.about li + li { margin-top: var(--s2); }
+.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s4); margin: var(--s3) 0 0; }
+.footer-links span { display: none; }      /* separatori: andando a capo resterebbero soli a fine riga */
+.footer-links a { display: inline-flex; align-items: center; min-height: var(--tap); }
+
+/* Impostazioni lunghe: la finestra scorre, il pulsante "Fatto" resta in basso */
+#settings { overflow-y: auto; overscroll-behavior: contain; }
+#settings .dialog-actions {
+  position: sticky; bottom: 0;
+  padding-top: var(--s3);
+  background: var(--surface);
+}
 .dialog-actions { display: flex; justify-content: flex-end; padding: 0 var(--s5) var(--s5); }
 .btn {
   min-height: var(--tap); padding: 0 1.5rem;
@@ -552,37 +578,35 @@ legend { font-weight: 700; margin-bottom: var(--s2); padding: 0; }
 .season-row.is-current .name { font-weight: 800; }
 .season-row.is-current .season-round { color: var(--text); }
 
-/* ---------- Footer: note su dati, privacy e licenze ---------- */
+/* ---------- Footer: una riga, i dettagli sono nelle Impostazioni ---------- */
 .site-footer {
-  margin-top: 3rem; padding: var(--s5) var(--s1) 0;
+  margin-top: 3rem; padding-top: var(--s3);
   border-top: 1px solid var(--line);
-  color: var(--muted); font-size: .85rem; line-height: 1.5;
+  color: var(--muted); font-size: .85rem;
 }
-.footer-lead { max-width: 60rem; }
-/* Computer e tablet: le tre sezioni affiancate */
-@media (min-width: 768px) {
-  .footer-sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--s6); align-items: start; }
-}
-.site-footer b { color: var(--text); font-weight: 600; }
-.site-footer a { color: var(--accent-text); font-weight: 600; text-underline-offset: 3px; }
-.site-footer code { font-size: .8rem; }
-.footer-lead { margin: 0 0 var(--s3); }
-.site-footer details { border-bottom: 1px solid var(--line); }
-.site-footer summary {
-  display: flex; align-items: center; justify-content: space-between;
-  min-height: var(--tap);
-  color: var(--text); font-weight: 600; cursor: pointer;
-  list-style: none;
-}
-.site-footer summary::-webkit-details-marker { display: none; }
-.site-footer summary::after { content: "+"; font-size: 1.2rem; color: var(--muted); }
-.site-footer details[open] summary::after { content: "−"; }
-.site-footer ul { margin: 0 0 var(--s4); padding-left: 1.1rem; }
-.site-footer li + li { margin-top: var(--s2); }
-.footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); margin: var(--s3) 0 0; }
-.footer-links a { display: inline-flex; align-items: center; min-height: var(--tap); }
+.site-footer p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s2); }
+.site-footer .link-btn { padding: 0; font-size: inherit; }
 
 /* ---------- Movimento ridotto ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- Fine stagione (in cima a Gare) ---------- */
+.season-end {
+  display: grid; gap: var(--s2);
+  margin: var(--s3) 0 var(--s4); padding: var(--s4) var(--s4) var(--s2);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: inset 4px 0 0 var(--series);
+}
+.season-end .se-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.season-end p { margin: 0; }
+.se-label { color: var(--muted); font-size: .85rem; }
+.se-champ { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem var(--s3); margin-top: -.3rem !important; }
+.se-champ b { flex-basis: 100%; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.015em; }
+.se-champ span { color: var(--muted); font-size: .9rem; }
+.se-champ span + span::before { content: "·"; margin-right: var(--s3); }
+.se-next { display: flex; align-items: center; gap: var(--s3); padding-top: var(--s2); border-top: 1px solid var(--line); font-size: .95rem; }
+.se-flag .flag { width: 1.75rem; height: 1.3rem; }
+.season-end .link-btn { justify-self: start; padding-left: 0; }

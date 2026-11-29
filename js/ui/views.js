@@ -74,12 +74,12 @@
       }).join('');
     },
 
-    /** "Dati: Jolpica · aggiornati alle 17:42" */
-    source(source, updatedAt) {
+    /** "Dati: Jolpica · aggiornati alle 17:42" (verb: "aggiornati", "scaricati") */
+    source(source, updatedAt, verb = 'aggiornati') {
       if (!source && !updatedAt) return '';
       const parts = [];
       if (source) parts.push(`Dati: ${esc(source)}`);
-      if (updatedAt) parts.push(`aggiornati ${updatedAt.toDateString() === new Date().toDateString() ? 'alle' : 'il ' + esc(U.fmtDayMonth(updatedAt)) + ' alle'} ${U.fmtTime(updatedAt)}`);
+      if (updatedAt) parts.push(`${verb} ${updatedAt.toDateString() === new Date().toDateString() ? 'alle' : 'il ' + esc(U.fmtDayMonth(updatedAt)) + ' alle'} ${U.fmtTime(updatedAt)}`);
       return `<p class="source">${parts.join(' · ')}</p>`;
     },
 
@@ -88,7 +88,7 @@
     /**
      * @param o.live     [{ series, weekend, session, key }]  sessioni in corso
      * @param o.items    [{ series, weekend, session, key }]  da oggi a domenica, in ordine (anche le concluse di oggi)
-     * @param o.later    [{ series, weekend }]  campionati senza sessioni questa settimana, con il prossimo weekend
+     * @param o.later    [{ series, title, sub }]  campionati senza sessioni questa settimana: il prossimo weekend o la prossima stagione
      * @param o.failed   [series]  campionati non caricati
      */
     upcoming(o) {
@@ -135,7 +135,7 @@
             <li><div class="later-row">
               ${seriesBadge(l.series)}
               <span class="up-main">
-                <span class="name">${esc(l.weekend.name)}</span><span class="up-sub">${esc(U.dateRange(l.weekend))}</span>
+                <span class="name">${esc(l.title)}</span><span class="up-sub">${esc(l.sub)}</span>
               </span>
             </div></li>`).join('')}
           </ul>
@@ -198,7 +198,9 @@
       };
 
       // Sessioni raggruppate per giorno: si legge "venerdì → sabato → domenica"
-      const list = o.visible.length
+      const list = !w.sessions.length
+        ? `<div class="card">${this.message('Orari non ancora pubblicati', `Il weekend è in programma ${U.dateRange(w) ? 'il ' + U.dateRange(w) : 'più avanti'}: gli orari delle sessioni arrivano di solito qualche settimana prima.`)}</div>`
+        : o.visible.length
         ? byDay(o.visible, i => w.sessions[i].start).map(d => `
             <section class="group">
               <h2 class="group-head">${esc(fmtDayHead(d.date))}</h2>
@@ -227,6 +229,7 @@
         : '';
 
       return `
+        ${o.seasonEnd ? this.seasonEnd(o.seasonEnd) : ''}
         <nav class="round-nav" aria-label="Weekend">
           <button type="button" class="arrow" data-go="-1" ${o.index === 0 ? 'disabled' : ''} aria-label="Weekend precedente">‹</button>
           <button type="button" class="round-btn" data-open-season aria-haspopup="dialog">
@@ -246,7 +249,30 @@
         ${winners}
         ${nextUp}
         ${list}
-        ${note}`;
+        ${note}
+        ${this.source(o.source, o.fetchedAt, 'scaricati')}`;
+    },
+
+    /**
+     * Riepilogo di fine stagione, in cima a Gare.
+     * @param e { season, champion?: { name, team, points }, championOf, next?: { season, start, weekendName, rounds, flag }, nextSeason }
+     */
+    seasonEnd(e) {
+      const c = e.champion;
+      const champ = c ? `
+        <p class="se-label">${esc(e.championOf === 'Piloti' || !e.championOf ? 'Campione del mondo' : `Campione del mondo · ${e.championOf}`)}</p>
+        <p class="se-champ"><b>${esc(c.name)}</b>${c.team ? `<span>${esc(c.team)}</span>` : ''}<span>${U.points(c.points)} punti</span></p>` : '';
+      const n = e.next;
+      const next = n
+        ? `<p class="se-next">${n.flag ? `<span class="se-flag" aria-hidden="true">${n.flag}</span>` : ''}<span>Stagione ${esc(n.season)}: si riparte <b>${esc(U.fmtLong(n.start))}</b>${n.weekendName ? ` · ${esc(n.weekendName)}` : ''}${n.rounds ? ` · ${n.rounds} round` : ''}</span></p>`
+        : `<p class="se-next"><span>Il calendario ${esc(e.nextSeason)} non è ancora stato pubblicato.</span></p>`;
+      return `
+        <section class="season-end" aria-labelledby="season-end-title">
+          <h2 id="season-end-title" class="se-title">Stagione ${esc(e.season)} conclusa</h2>
+          ${champ}
+          ${next}
+          <button type="button" class="link-btn" data-goto-standings>Classifica finale</button>
+        </section>`;
     },
 
     /* ---------------- Calendario della stagione ---------------- */
@@ -254,8 +280,8 @@
     seasonList({ weekends, index, currentIndex, season, seriesName }) {
       const now = new Date();
       const items = weekends.map((w, i) => {
-        const last = w.sessions[w.sessions.length - 1];
-        const done = last && last.end < now;
+        const end = U.weekendEnd(w);
+        const done = !!end && end < now;
         let info = '';
         if (w.winners?.length) {
           info = w.winners.map(x => `${w.winners.length > 1 ? esc(x.label) + ': ' : ''}${esc(x.name)}`).join(' · ');

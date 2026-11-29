@@ -64,6 +64,9 @@ export async function motogpCalendar({ year, fetchJSON, classId = 'motogp' }) {
       country: iso2(e.country || e.circuit?.iso_code),
       city: e.circuit?.city || '',
       circuit: e.circuit?.name || '',
+      // Giorni del weekend (data locale del circuito): servono quando gli orari non sono ancora pubblicati
+      dateStart: String(e.date_start || '').slice(0, 10),
+      dateEnd: String(e.date_end || e.date_start || '').slice(0, 10),
       sessions: Object.values(byId).sort((a, b) => a.start.localeCompare(b.start)),
     };
   });

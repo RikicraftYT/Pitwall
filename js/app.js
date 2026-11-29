@@ -77,7 +77,7 @@
       Math.abs(firstStart(w) - wanted.start) < Math.abs(firstStart(d.weekends[best]) - wanted.start) ? j : best, 0);
   }
 
-  const firstStart = w => w.sessions[0]?.start.getTime() ?? 0;
+  const firstStart = w => U.weekendStart(w)?.getTime() ?? 0;
 
   function chooseWeekend(i) {
     const d = current();
@@ -130,19 +130,25 @@
 
   /* ---------------- Caricamento dati ---------------- */
 
-  /** Il weekend da mostrare: il primo la cui ultima sessione è finita da meno di un giorno */
+  /** Il weekend da mostrare: il primo finito da meno di un giorno (anche se gli orari non ci sono ancora) */
   function pickWeekend(weekends) {
     const now = Date.now();
-    const i = weekends.findIndex(w => w.sessions.length && w.sessions[w.sessions.length - 1].end.getTime() + DAY > now);
+    const i = weekends.findIndex(w => (U.weekendEnd(w)?.getTime() ?? 0) + DAY > now);
     return i === -1 ? weekends.length - 1 : i;
   }
 
+  /** Stagione finita: l'ultimo weekend è concluso */
+  const seasonOver = d => {
+    const end = U.weekendEnd(d.weekends[d.weekends.length - 1]);
+    return !!end && end.getTime() < Date.now();
+  };
+
   async function ensureCalendar(id = seriesId(), force = false) {
     if (state.data[id] && !force) return;
-    const { season, weekends, updatedAt } = await Paddock.series[id].getCalendar();
+    const { season, weekends, updatedAt, fetchedAt, next } = await Paddock.series[id].getCalendar();
     if (!weekends.length) throw new Error('Calendario vuoto');
     const index = pickWeekend(weekends);
-    state.data[id] = { season, weekends, index, currentIndex: index, updatedAt };
+    state.data[id] = { season, weekends, index, currentIndex: index, updatedAt, fetchedAt, next: next || null };
   }
 
   async function ensureStandings(force) {
@@ -259,13 +265,43 @@
         const it = { series: s, weekend: w, session: sess, key: `${id}:${wi}:${si}` };
         (t0 <= now && t1 > now ? live : items).push(it);
       }));
-      // Niente questa settimana: il prossimo weekend; a stagione finita il campionato non compare
-      const next = !found && d.weekends.find(w => w.sessions.some(x => x.start.getTime() > week.end));
-      if (next) later.push({ series: s, weekend: next });
+      if (found) return;
+      // Niente questa settimana: il prossimo weekend; a stagione finita, quando riparte la prossima
+      const next = d.weekends.find(w => (firstStart(w) || 0) > week.end);
+      if (next) later.push({ series: s, title: next.name, sub: U.dateRange(next), at: firstStart(next) });
+      else if (seasonOver(d)) later.push(nextSeasonItem(s, d));
     });
 
     items.sort((a, b) => a.session.start - b.session.start);
+    later.sort((a, b) => a.at - b.at);
     $app.innerHTML = V.upcoming({ live, items, later, failed });
+  }
+
+  /** Riga di "Più avanti" per un campionato a stagione finita */
+  function nextSeasonItem(s, d) {
+    const n = d.next;
+    if (!n) return { series: s, title: `Stagione ${Number(d.season) + 1}`, sub: 'Calendario non ancora pubblicato', at: Infinity };
+    return {
+      series: s,
+      title: `Stagione ${n.season}`,
+      sub: `Dal ${U.fmtDayMonth(n.start)}${n.weekendName ? ' · ' + n.weekendName : ''}`,
+      at: n.start.getTime(),
+    };
+  }
+
+  /** Riepilogo di fine stagione (in Gare): campione e quando si riparte */
+  function seasonEndInfo(d) {
+    if (!seasonOver(d)) return null;
+    const st = state.standings[seriesId()];
+    const sameSeason = st && (!st.season || String(st.season) === String(d.season));
+    const top = sameSeason ? st.tables[0]?.rows?.[0] : null;
+    return {
+      season: d.season,
+      champion: top && String(top.pos) === '1' ? top : null,
+      championOf: sameSeason ? st.tables[0].label : '',
+      next: d.next,
+      nextSeason: String(Number(d.season) + 1),
+    };
   }
 
   function renderRaces() {
@@ -292,6 +328,9 @@
       hiddenCount: w.sessions.length - visible.length,
       selected: detailIdx,
       isCurrent: d.index === d.currentIndex,
+      seasonEnd: d.index === d.currentIndex ? seasonEndInfo(d) : null,
+      source: series().source,
+      fetchedAt: d.fetchedAt,
     });
 
     if (!isWide()) {
@@ -395,6 +434,8 @@
     try {
       await ensureCalendar(seriesId(), force);
       if (state.view === 'standings') await ensureStandings(force);
+      // A stagione finita Gare mostra il campione: serve la classifica (se non arriva, pazienza)
+      else if (seasonOver(current())) await ensureStandings(force).catch(err => console.warn(err));
       if (token === showToken) render();
     } catch (err) {
       console.error(err);
@@ -525,6 +566,14 @@
 
     if (e.target.closest('[data-open-settings]')) { openSettings(); return; }
 
+    if (e.target.closest('[data-goto-standings]')) {
+      state.view = 'standings';
+      state.sessionIdx = null;
+      window.scrollTo(0, 0);
+      show().then(() => focusEl('#page-title'));
+      return;
+    }
+
     const tab = e.target.closest('[data-table]');
     if (tab) {
       state.standingsTab[seriesId()] = tab.dataset.table;
@@ -577,6 +626,15 @@
 
   /* ---------------- Impostazioni: filtro sessioni e tema ---------------- */
   document.getElementById('open-settings').addEventListener('click', openSettings);
+
+  // Riga in fondo alla pagina: apre le Impostazioni direttamente su "Informazioni"
+  document.getElementById('footer').addEventListener('click', e => {
+    if (!e.target.closest('[data-open-about]')) return;
+    openSettings();
+    const about = document.getElementById('about');
+    about.scrollIntoView({ block: 'start' });
+    about.querySelector('summary')?.focus();
+  });
 
   function openSettings() {
     $dialog.querySelectorAll('#filter-set input').forEach(i => { i.checked = !!state.filter[i.name]; });

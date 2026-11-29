@@ -28,7 +28,12 @@ import { sbkCalendar, sbkResultsReader, sbkStandings } from './sources/sbk.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'data');
-const YEAR = Number(process.env.YEAR) || new Date().getUTCFullYear();
+const FORCED_YEAR = Number(process.env.YEAR) || null;
+
+// La stagione nuova prende il posto della vecchia 14 giorni prima del primo weekend.
+// Fino ad allora l'app mostra la stagione appena finita (con il campione e la classifica
+// finale) e, se il calendario è già uscito, quando riparte quella nuova.
+const SWITCH_BEFORE_MS = 14 * 24 * 3600e3;
 const ONLY = process.env.SERIES ? process.env.SERIES.split(',') : null;
 
 // Una classifica di sessione si considera definitiva 3 ore dopo la fine:
@@ -134,22 +139,70 @@ function mergeTeams(rows, teamOf) {
     .map((r, i) => ({ ...r, pos: i + 1, points: Math.round(r.points * 10) / 10 }));
 }
 
+/* ---------------- Quale stagione ---------------- */
+
+/** Inizio del primo weekend: la prima sessione, o il giorno di inizio se gli orari non ci sono ancora */
+function seasonStart(cal) {
+  const times = cal.weekends.map(w => w.sessions[0]?.start || (w.dateStart && `${w.dateStart}T00:00:00Z`)).filter(Boolean);
+  return times.length ? times.sort()[0] : null;
+}
+
+/** Calendario leggero di un anno, o null se non c'è (non ancora pubblicato o errore) */
+async function lightCalendar(def, year) {
+  try {
+    const cal = await def.calendar({ year, fetchJSON, light: true });
+    return cal.weekends.length ? cal : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Sceglie la stagione da mostrare: la più recente già iniziata, o che inizia entro 14 giorni.
+ * A gennaio, prima che esca il calendario nuovo, resta quella dell'anno prima.
+ * Restituisce anche un riassunto della stagione successiva, se il suo calendario è già uscito.
+ */
+async function pickSeason(def) {
+  const now = Date.now();
+  let year = FORCED_YEAR;
+  if (!year) {
+    const y = new Date().getUTCFullYear();
+    for (const cand of [y + 1, y, y - 1]) {
+      const cal = await lightCalendar(def, cand);
+      const start = cal && seasonStart(cal);
+      if (start && new Date(start).getTime() - SWITCH_BEFORE_MS <= now) { year = cand; break; }
+    }
+    if (!year) year = y;
+  }
+  const calendar = await def.calendar({ year, fetchJSON });
+  const nextCal = await lightCalendar(def, year + 1);
+  const first = nextCal?.weekends[0];
+  const next = first ? {
+    season: String(year + 1),
+    rounds: nextCal.weekends.length,
+    start: seasonStart(nextCal),
+    first: { name: first.name, country: first.country, dateStart: first.dateStart, dateEnd: first.dateEnd },
+  } : null;
+  return { year, calendar, next };
+}
+
 async function updateSeries(id, def) {
   const dir = join(DATA, id);
   const now = Date.now();
   const log = (...a) => console.log(`[${id}]`, ...a);
 
   /* Calendario */
-  const calendar = await def.calendar({ year: YEAR, fetchJSON });
+  const { year, calendar, next: nextSeason } = await pickSeason(def);
   if (!calendar.weekends.length) throw new Error('calendario vuoto');
+  log(`stagione ${year}${nextSeason ? `, prossima ${nextSeason.season} dal ${nextSeason.start.slice(0, 10)}` : ''}`);
 
   const teamOf = def.teams
-    ? await def.teams({ year: YEAR, fetchJSON }).catch(err => { log('elenco squadre non disponibile:', err.message); return null; })
+    ? await def.teams({ year, fetchJSON }).catch(err => { log('elenco squadre non disponibile:', err.message); return null; })
     : null;
   const colorOf = teamOf && (name => teamOf(name)?.color);
 
   /* Classifiche di sessione */
-  const read = def.reader({ year: YEAR, fetchJSON });
+  const read = def.reader({ year, fetchJSON });
   let recentRace = false;
   const winners = {};       // weekend -> [{ label, name }], per il calendario della stagione
   const raceRows = [];      // classifiche di gare e sprint, per il Mondiale costruttori
@@ -194,6 +247,7 @@ async function updateSeries(id, def) {
      Quello pubblico non ha bisogno dei codici interni usati per le classifiche. */
   const publicCal = {
     ...calendar,
+    next: nextSeason,
     weekends: calendar.weekends.map(({ code, ...w }) => ({
       ...w,
       ...(winners[w.id]?.length ? { winners: winners[w.id] } : {}),
@@ -209,8 +263,8 @@ async function updateSeries(id, def) {
   const periodic = t.getUTCHours() % 6 === 0 && t.getUTCMinutes() < 15;
   if (recentRace || periodic || !(await readJSON(standingsPath))) {
     try {
-      const st = await def.standings({ year: YEAR, fetchJSON });
-      if (await writeIfChanged(standingsPath, { series: id, season: String(YEAR), ...st })) log('mondiale aggiornato');
+      const st = await def.standings({ year, fetchJSON });
+      if (await writeIfChanged(standingsPath, { series: id, season: String(year), ...st })) log('mondiale aggiornato');
     } catch (err) {
       log('classifica mondiale non disponibile:', err.message);
     }

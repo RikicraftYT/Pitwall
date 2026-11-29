@@ -18,9 +18,21 @@
   Paddock.makeRobotSeries = function (info) {
     async function getCalendar() {
       const cal = await data.calendar(info.id, 10 * MIN);
+      const n = cal.next;
+      const nc = n?.first && U.countryByCode(n.first.country);
       return {
         season: cal.season,
         updatedAt: cal.updatedAt ? new Date(cal.updatedAt) : null,
+        fetchedAt: Paddock.cache.fetchedAt(cal),
+        // Stagione successiva, se il calendario è già uscito
+        next: n ? {
+          season: n.season,
+          rounds: n.rounds,
+          start: U.localDay(n.first?.dateStart) || new Date(n.start),
+          weekendName: n.first?.name || '',
+          country: nc?.name || '',
+          flag: nc?.flag || '',
+        } : null,
         weekends: cal.weekends.map(w => {
           const c = U.countryByCode(w.country);
           return {
@@ -31,6 +43,8 @@
             flag: c.flag,
             city: w.city,
             circuit: w.circuit,
+            dateStart: w.dateStart || null,
+            dateEnd: w.dateEnd || null,
             winners: w.winners || [],
             sessions: w.sessions.map(s => ({
               id: s.id,
@@ -56,7 +70,7 @@
 
     async function getStandings() {
       const st = await data.standings(info.id, 10 * MIN);
-      return { tables: st.tables || [], source: st.source || null, updatedAt: st.updatedAt ? new Date(st.updatedAt) : null };
+      return { season: st.season || null, tables: st.tables || [], source: st.source || null, updatedAt: st.updatedAt ? new Date(st.updatedAt) : null };
     }
 
     return { ...info, getCalendar, getResults, getStandings };

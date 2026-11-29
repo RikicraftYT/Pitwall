@@ -63,10 +63,29 @@
     fmtLong: d => d.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'long' }),
     fmtDayMonth: d => d.toLocaleDateString(locale, { day: 'numeric', month: 'long' }),
 
+    /** "2027-03-05" -> Date a mezzanotte, ora locale (giorno di calendario, senza orario) */
+    localDay(s) {
+      const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || '');
+      return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+    },
+
+    /** Inizio del weekend: la prima sessione, o il primo giorno se gli orari non ci sono ancora */
+    weekendStart(w) {
+      return w.sessions[0]?.start || this.localDay(w.dateStart);
+    },
+
+    /** Fine del weekend: la fine dell'ultima sessione, o la fine dell'ultimo giorno */
+    weekendEnd(w) {
+      if (w.sessions.length) return w.sessions[w.sessions.length - 1].end;
+      const d = this.localDay(w.dateEnd || w.dateStart);
+      return d ? new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1) : null;
+    },
+
     /** Date del weekend: "24–26 ottobre", "31 ottobre – 2 novembre" */
     dateRange(w) {
-      if (!w.sessions.length) return '';
-      const a = w.sessions[0].start, b = w.sessions[w.sessions.length - 1].start;
+      const a = this.weekendStart(w);
+      const b = w.sessions.length ? w.sessions[w.sessions.length - 1].start : this.localDay(w.dateEnd || w.dateStart);
+      if (!a || !b) return '';
       const month = d => d.toLocaleDateString(locale, { month: 'long' });
       if (a.toDateString() === b.toDateString()) return this.fmtDayMonth(a);
       if (a.getMonth() === b.getMonth()) return `${a.getDate()}–${b.getDate()} ${month(b)}`;

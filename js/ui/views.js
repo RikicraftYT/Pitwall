@@ -145,13 +145,12 @@
         const s = it.session;
         const st = U.sessionStatus(s, now);
         const live = st === 'live', done = st === 'done';
-        // Sessione conclusa: il vincitore se è una gara, altrimenti il paese del weekend
-        const win = done ? (it.weekend.winners || []).find(x => x.label === s.label) : null;
-        const sub = `${it.weekend.country || it.weekend.name}${win ? ` · vince ${win.name}` : ''}`;
+        // Sessione conclusa: solo "terminata", niente vincitore (i risultati sono a un tocco, senza spoiler)
+        const sub = `${it.weekend.country || it.weekend.name}${done ? ' · terminata' : ''}`;
         const when = live ? 'in corso' : `${U.fmtLong(s.start)}, ore ${U.fmtTime(s.start)}${done ? ', conclusa' : ''}`;
         return `<li>
           <a class="up-row${s.kind === 'race' ? ' is-race' : ''}${live ? ' live' : ''}${done ? ' done' : ''}" href="${esc(it.href)}" data-nav
-            aria-label="${esc(`${it.series.fullName}, ${s.label}, ${it.weekend.name}, ${when}${win ? ', vince ' + win.name : ''}`)}">
+            aria-label="${esc(`${it.series.fullName}, ${s.label}, ${it.weekend.name}, ${when}`)}">
             <span class="time" aria-hidden="true">${live ? 'Live' : s.tbc ? 'da def.' : U.fmtTime(s.start)}</span>
             <span class="up-main" aria-hidden="true">
               <span class="up-title">${seriesBadge(it.series)}<span class="name">${esc(s.label)}</span></span>
@@ -308,13 +307,11 @@
           <span class="now-main"><b class="now-t">${esc(f.label)}</b><span class="now-count" data-until="${f.start.getTime()}">${esc(U.until(f.start - now))}</span></span>
           <span class="now-sub">${esc(U.fmtLong(f.start))}${f.tbc ? '' : ' · ore ' + U.fmtTime(f.start)}</span>
         </section>`;
-      } else if (over && w.winners?.length) {
-        const one = w.winners.length === 1;
+      } else if (over) {
+        // Niente vincitore qui: i risultati si aprono dalla sessione, senza spoiler
         nowCard = `<section class="now" aria-label="Weekend concluso">
           <h2 class="now-k">Weekend concluso</h2>
-          ${one
-            ? `<span class="now-main"><b class="now-t">${esc(w.winners[0].name)}</b><span class="now-sub">vince la gara</span></span>`
-            : w.winners.map(x => `<span class="now-main"><b class="now-t">${esc(x.name)}</b><span class="now-sub">vince ${esc(x.label.toLowerCase())}</span></span>`).join('')}
+          <span class="now-sub">Tutte le sessioni sono terminate: tocca una sessione per la classifica.</span>
         </section>`;
       }
 

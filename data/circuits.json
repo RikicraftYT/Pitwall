@@ -1,0 +1,1437 @@
+{
+ "sources": {
+  "outlines": {
+   "f1-circuits": "f1-circuits di Tomislav Bacinger (MIT)",
+   "openstreetmap": "© OpenStreetMap contributors (ODbL)"
+  },
+  "text": "Wikipedia (CC BY-SA 4.0)"
+ },
+ "circuits": [
+  {
+   "id": "adelaide-street-circuit",
+   "name": "Adelaide Street Circuit",
+   "names": [
+    "Adelaide Street Circuit"
+   ],
+   "country": "AU",
+   "lat": -34.9284989,
+   "lng": 138.6007456,
+   "wikidata": "Q83234",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Adelaide",
+   "facts": {
+    "length": 3219,
+    "width": 10,
+    "longestStraight": 640,
+    "cornersLeft": 7,
+    "cornersRight": 9,
+    "opened": null,
+    "designer": null,
+    "source": "MotoGP.com"
+   },
+   "outline": null,
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Adelaide",
+    "extract": "Il circuito di Adelaide è un circuito cittadino che si trova nell'omonima città, all'interno del Parco della Vittoria, in Australia. Ha ospitato undici edizioni del Gran Premio d'Australia di Formula 1.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Adelaide"
+   }
+  },
+  {
+   "id": "albert-park-grand-prix-circuit",
+   "name": "Albert Park Grand Prix Circuit",
+   "names": [
+    "Albert Park Grand Prix Circuit"
+   ],
+   "country": null,
+   "lat": -37.8497,
+   "lng": 144.968,
+   "wikidata": "Q171288",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_Albert_Park",
+   "facts": {
+    "length": 5278,
+    "opened": 1953,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 83 100",
+    "d": "M33.7 71.9L33.7 71.9Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito Albert Park",
+    "extract": "Il circuito Albert Park è un circuito cittadino non permanente che si snoda nel centro della città di Melbourne, in Australia e a partire dal 1996 ospita il Gran Premio d'Australia di Formula 1.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_Albert_Park"
+   }
+  },
+  {
+   "id": "autodromo-hermanos-rodriguez",
+   "name": "Autódromo Hermanos Rodríguez",
+   "names": [
+    "Autódromo Hermanos Rodríguez"
+   ],
+   "country": null,
+   "lat": 19.4042,
+   "lng": -99.0907,
+   "wikidata": "Q173099",
+   "wikiPage": "https://it.wikipedia.org/wiki/Autodromo_Hermanos_Rodr%C3%ADguez",
+   "facts": {
+    "length": 4304,
+    "opened": 1959,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 100 74",
+    "d": "M20.8 5.3L20.8 5.3Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Autodromo Hermanos Rodríguez",
+    "extract": "L'Autódromo Hermanos Rodríguez è un circuito automobilistico permanente posto in un parco alla periferia di Città del Messico, che ha ospitato il Gran Premio del Messico di Formula 1 dal 1963 al 1970, dal 1986 al 1992 e dal 2015 al 2019. Dal 2021 ospita il Gran Premio di Città del Messico.",
+    "url": "https://it.wikipedia.org/wiki/Autodromo_Hermanos_Rodr%C3%ADguez"
+   }
+  },
+  {
+   "id": "autodromo-internacional-de-goiania-ayrton-senna",
+   "name": "Autódromo Internacional de Goiânia – Ayrton Senna",
+   "names": [
+    "Autódromo Internacional de Goiânia – Ayrton Senna"
+   ],
+   "country": "BR",
+   "lat": -16.7191219,
+   "lng": -49.1920544,
+   "wikidata": "Q789407",
+   "wikiPage": "https://it.wikipedia.org/wiki/Aut%C3%B3dromo_Internacional_Ayrton_Senna",
+   "facts": {
+    "length": 3835,
+    "width": 12,
+    "longestStraight": 994,
+    "cornersLeft": 5,
+    "cornersRight": 9,
+    "opened": 1974,
+    "designer": null,
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 95 100",
+    "d": "M75 52.6L75 52.6Z",
+    "source": "openstreetmap"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Autódromo Internacional Ayrton Senna",
+    "extract": "L'Autódromo Internacional Ayrton Senna o Autódromo Internacional de Goiânia è un circuito motoristico permanente situato a Goiânia, in Brasile. Inaugurato nel 1974, dopo che nel 2011 ne era stata ventilata la demolizione, nel 2014 è stato sottoposto a un rifacimento e ospita competizioni automobilistiche locali e internazionali.",
+    "url": "https://it.wikipedia.org/wiki/Aut%C3%B3dromo_Internacional_Ayrton_Senna"
+   }
+  },
+  {
+   "id": "autodromo-internacional-do-algarve",
+   "name": "Autódromo Internacional do Algarve",
+   "names": [
+    "Autódromo Internacional do Algarve",
+    "Portimão",
+    "Autòdromo Internacional do Algarve"
+   ],
+   "country": "PT",
+   "lat": 37.2315321,
+   "lng": -8.6301912,
+   "wikidata": "Q789427",
+   "wikiPage": "https://it.wikipedia.org/wiki/Aut%C3%B3dromo_Internacional_do_Algarve",
+   "facts": {
+    "length": 4592,
+    "width": 18,
+    "longestStraight": 970,
+    "cornersLeft": 6,
+    "cornersRight": 9,
+    "opened": 2008,
+    "designer": "Ricardo Pina Arquitectos",
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 62 100",
+    "d": "M12.7 42.6L12.7 42.6Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Autódromo Internacional do Algarve",
+    "extract": "L'autódromo internacional do Algarve è un circuito per competizioni automobilistiche e motociclistiche situato nella omonima regione nel sud del Portogallo, nei pressi della località di Portimão.",
+    "url": "https://it.wikipedia.org/wiki/Aut%C3%B3dromo_Internacional_do_Algarve"
+   }
+  },
+  {
+   "id": "autodromo-internazionale-del-mugello",
+   "name": "Autodromo Internazionale del Mugello",
+   "names": [
+    "Autodromo Internazionale del Mugello"
+   ],
+   "country": "IT",
+   "lat": 43.9960588,
+   "lng": 11.3710716,
+   "wikidata": "Q782455",
+   "wikiPage": "https://it.wikipedia.org/wiki/Autodromo_internazionale_del_Mugello",
+   "facts": {
+    "length": 5245,
+    "width": 14,
+    "longestStraight": 1141,
+    "cornersLeft": 6,
+    "cornersRight": 9,
+    "opened": 1974,
+    "designer": "Uff. Tec. Ferrari s.p.a.",
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 73 100",
+    "d": "M36.1 48.6L36.1 48.6Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Autodromo internazionale del Mugello",
+    "extract": "L'autodromo internazionale del Mugello, noto anche come Mugello Circuit, è un circuito automobilistico e motociclistico italiano. Si trova nel comune di Scarperia e San Piero, nella città metropolitana di Firenze, ed è di proprietà della Ferrari. Il tracciato della pista è lungo 5245 m, e si snoda attraverso 15 curve.",
+    "url": "https://it.wikipedia.org/wiki/Autodromo_internazionale_del_Mugello"
+   }
+  },
+  {
+   "id": "autodromo-jose-carlos-pace",
+   "name": "Autódromo José Carlos Pace",
+   "names": [
+    "Autódromo José Carlos Pace"
+   ],
+   "country": null,
+   "lat": -23.7036,
+   "lng": -46.6997,
+   "wikidata": "Q171387",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Interlagos",
+   "facts": {
+    "length": 4309,
+    "opened": 1940,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 66 100",
+    "d": "M9.6 70L9.6 70Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Interlagos",
+    "extract": "L'autódromo José Carlos Pace è un circuito automobilistico di San Paolo del Brasile, noto anche come circuito di Interlagos dal nome della zona cittadina in cui sorge.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Interlagos"
+   }
+  },
+  {
+   "id": "autodromo-nazionale-di-monza",
+   "name": "Autodromo Nazionale di Monza",
+   "names": [
+    "Autodromo Nazionale di Monza"
+   ],
+   "country": null,
+   "lat": 45.6156,
+   "lng": 9.28111,
+   "wikidata": "Q171417",
+   "wikiPage": "https://it.wikipedia.org/wiki/Autodromo_nazionale_di_Monza",
+   "facts": {
+    "length": 5793,
+    "opened": 1922,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 61 100",
+    "d": "M5.7 62.4L5.7 62.4Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Autodromo nazionale di Monza",
+    "extract": "L'Autodromo nazionale di Monza è un circuito automobilistico italiano, situato all'interno del parco di Monza.",
+    "url": "https://it.wikipedia.org/wiki/Autodromo_nazionale_di_Monza"
+   }
+  },
+  {
+   "id": "autodromo-oscar-y-juan-galvez",
+   "name": "Autódromo Oscar y Juan Gálvez",
+   "names": [
+    "Autódromo Oscar y Juan Gálvez"
+   ],
+   "country": "AR",
+   "lat": -34.6978302,
+   "lng": -58.4688815,
+   "wikidata": "Q173116",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Buenos_Aires",
+   "facts": {
+    "length": 4350,
+    "width": null,
+    "longestStraight": null,
+    "cornersLeft": null,
+    "cornersRight": null,
+    "opened": null,
+    "designer": null,
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 100 89",
+    "d": "M43.9 35.9L43.9 35.9Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Buenos Aires",
+    "extract": "L'autodromo Juan e Oscar Gálvez è un circuito situato in Argentina, alla periferia sud della capitale Buenos Aires. Ha ospitato tutte le venti edizioni del Gran Premio d'Argentina di Formula 1 e dieci del Gran Premio d'Argentina del Motomondiale.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Buenos_Aires"
+   }
+  },
+  {
+   "id": "baku-city-circuit",
+   "name": "Baku City Circuit",
+   "names": [
+    "Baku City Circuit"
+   ],
+   "country": null,
+   "lat": 40.3725,
+   "lng": 49.8533,
+   "wikidata": "Q17004958",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Baku",
+   "facts": {
+    "length": 6003,
+    "opened": null,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 100 76",
+    "d": "M88.6 21.2L88.6 21.2Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Baku",
+    "extract": "Il circuito di Baku è un circuito cittadino non permanente sito a Baku, capitale dell'Azerbaigian, nella zona della città vecchia.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Baku"
+   }
+  },
+  {
+   "id": "balaton-park",
+   "name": "Balaton Park",
+   "names": [
+    "Balaton Park",
+    "Balaton Park Circuit",
+    "Balaton"
+   ],
+   "country": "HU",
+   "lat": 47.0074027,
+   "lng": 18.1975649,
+   "wikidata": "Q118511681",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_del_Balaton_Park",
+   "facts": {
+    "length": 4075,
+    "width": 12,
+    "longestStraight": 665,
+    "cornersLeft": 10,
+    "cornersRight": 7,
+    "opened": 2023,
+    "designer": null,
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 100 84",
+    "d": "M15.3 58.5L15.3 58.5Z",
+    "source": "openstreetmap"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito del Balaton Park",
+    "extract": "Il circuito del Balaton Park è un circuito situato a Balatonfőkajár, Ungheria. Aperto nel maggio del 2023, ospita il TCR Eastern Europe Trophy e dal 2025 ospita il Gran Premio motociclistico d'Ungheria nel Motomondiale e una tappa del Campionato Superbike.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_del_Balaton_Park"
+   }
+  },
+  {
+   "id": "chang-international-circuit",
+   "name": "Chang International Circuit",
+   "names": [
+    "Chang International Circuit"
+   ],
+   "country": "TH",
+   "lat": 14.9578931,
+   "lng": 103.0848277,
+   "wikidata": "Q16307503",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_internazionale_di_Buriram",
+   "facts": {
+    "length": 4554,
+    "width": 12,
+    "longestStraight": 1000,
+    "cornersLeft": 5,
+    "cornersRight": 7,
+    "opened": 2014,
+    "designer": "Tilke",
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 47 100",
+    "d": "M40.8 95.8L40.8 95.8Z",
+    "source": "openstreetmap"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito internazionale di Buriram",
+    "extract": "Il circuito internazionale di Buriram è un circuito per competizioni motociclistiche e automobilistiche situato nella città di Buriram, in Thailandia. Costruito nel 2014, dal 2015 al 2019 ha fatto parte del calendario del Campionato mondiale Superbike e dal 2018 è la sede del Gran Premio motociclistico di Thailandia.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_internazionale_di_Buriram"
+   }
+  },
+  {
+   "id": "circuit-de-barcelona-catalunya",
+   "name": "Circuit de Barcelona-Catalunya",
+   "names": [
+    "Circuit de Barcelona-Catalunya"
+   ],
+   "country": "ES",
+   "lat": 41.5693871,
+   "lng": 2.2578028,
+   "wikidata": "Q171404",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Barcellona-Catalogna",
+   "facts": {
+    "length": 4657,
+    "width": 12,
+    "longestStraight": 1047,
+    "cornersLeft": 6,
+    "cornersRight": 8,
+    "opened": 1991,
+    "designer": "RACC, J. Nogues (TN)",
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 83 100",
+    "d": "M63.2 45.1L63.2 45.1Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Barcellona-Catalogna",
+    "extract": "Il circuito di Barcellona-Catalogna è un tracciato per competizioni automobilistiche e motociclistiche situato in via Mas Moreneta a Montmeló, venti chilometri a nord-est di Barcellona, in Catalogna. Fino all'accordo del 2013 con il consiglio comunale della capitale della comunità autonoma spagnola era noto semplicemente come Circuit de Catalunya. Per via del comune ove risiede è noto colloquialmente anche come circuito di Montmeló.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Barcellona-Catalogna"
+   }
+  },
+  {
+   "id": "circuit-de-monaco",
+   "name": "Circuit de Monaco",
+   "names": [
+    "Circuit de Monaco"
+   ],
+   "country": null,
+   "lat": 43.7347,
+   "lng": 7.42056,
+   "wikidata": "Q171400",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Monte_Carlo",
+   "facts": {
+    "length": 3337,
+    "opened": null,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 77 100",
+    "d": "M49.4 22L49.4 22Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Monte Carlo",
+    "extract": "Il circuito di Monte Carlo è il circuito cittadino non permanente sulle strade del Principato di Monaco su cui si svolge l'annuale Gran Premio di Monaco di Formula 1 e le gare di contorno come la Formula 2 e la Porsche Supercup. Dal 2015 vi si tiene anche l'ePrix di Monaco valevole per il Campionato Mondiale FIA di Formula E.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Monte_Carlo"
+   }
+  },
+  {
+   "id": "circuit-de-spa-francorchamps",
+   "name": "Circuit de Spa-Francorchamps",
+   "names": [
+    "Circuit de Spa-Francorchamps"
+   ],
+   "country": null,
+   "lat": 50.4372,
+   "lng": 5.97139,
+   "wikidata": "Q172851",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Spa-Francorchamps",
+   "facts": {
+    "length": 7004,
+    "opened": 1924,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 65 100",
+    "d": "M21.1 13.8L21.1 13.8Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Spa-Francorchamps",
+    "extract": "Il circuito di Spa-Francorchamps è il più antico e famoso autodromo del Belgio. Situato nelle vicinanze di Francorchamps, una cittadina della municipalità di Stavelot ai confini con la municipalità di Spa, nelle Ardenne, il circuito è sede del Gran Premio del Belgio di Formula 1, la cui prima edizione si svolse nel 1924, e inoltre della 24 Ore di Spa e di altre gare del calendario internazionale.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Spa-Francorchamps"
+   }
+  },
+  {
+   "id": "circuit-gilles-villeneuve",
+   "name": "Circuit Gilles Villeneuve",
+   "names": [
+    "Circuit Gilles Villeneuve"
+   ],
+   "country": null,
+   "lat": 45.5,
+   "lng": -73.5228,
+   "wikidata": "Q172860",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Montr%C3%A9al",
+   "facts": {
+    "length": 4361,
+    "opened": 1978,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 38 100",
+    "d": "M29 70.6L29 70.6Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Montréal",
+    "extract": "Il circuito di Montréal, intitolato a Gilles Villeneuve, è un circuito cittadino semipermanente che sorge nel Parc Jean-Drapeau sull'Isola Notre-Dame, costruita per le Olimpiadi del 1976 nell'estuario del fiume San Lorenzo.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Montr%C3%A9al"
+   }
+  },
+  {
+   "id": "circuit-of-the-americas",
+   "name": "Circuit Of The Americas",
+   "names": [
+    "Circuit Of The Americas",
+    "Circuit of the Americas"
+   ],
+   "country": "US",
+   "lat": 30.1327391,
+   "lng": -97.6404102,
+   "wikidata": "Q59626",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_delle_Americhe",
+   "facts": {
+    "length": 5513,
+    "width": 15,
+    "longestStraight": 1200,
+    "cornersLeft": 11,
+    "cornersRight": 9,
+    "opened": 2012,
+    "designer": "Tilke",
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 100 61",
+    "d": "M22.5 47.1L22.5 47.1Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito delle Americhe",
+    "extract": "Il circuito delle Americhe di Austin, in Texas, è un circuito motoristico statunitense, sede dal 2012 del Gran Premio degli Stati Uniti d'America di Formula 1 e dal 2013 parte del calendario del Motomondiale ospitando il Gran Premio motociclistico delle Americhe e il Gran Premio motociclistico degli Stati Uniti d'America.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_delle_Americhe"
+   }
+  },
+  {
+   "id": "circuit-park-zandvoort",
+   "name": "Circuit Park Zandvoort",
+   "names": [
+    "Circuit Park Zandvoort"
+   ],
+   "country": null,
+   "lat": 52.3888,
+   "lng": 4.54092,
+   "wikidata": "Q173083",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Zandvoort",
+   "facts": {
+    "length": 4259,
+    "opened": 1948,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 100 86",
+    "d": "M15.2 39.8L15.2 39.8Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Zandvoort",
+    "extract": "Il circuito di Zandvoort è un tracciato per competizioni automobilistiche che si trova nelle vicinanze dell'omonima cittadina, stazione balneare sulla costa olandese del Mare del Nord.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Zandvoort"
+   }
+  },
+  {
+   "id": "circuit-ricardo-tormo",
+   "name": "Circuit Ricardo Tormo",
+   "names": [
+    "Circuit Ricardo Tormo",
+    "Circuito Ricardo Tormo"
+   ],
+   "country": "ES",
+   "lat": 39.4848428,
+   "lng": -0.6265042,
+   "wikidata": "Q786577",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Valencia",
+   "facts": {
+    "length": 4005,
+    "width": 12,
+    "longestStraight": 876,
+    "cornersLeft": 9,
+    "cornersRight": 5,
+    "opened": 1999,
+    "designer": "Antonio Risueño Galindo",
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 91 100",
+    "d": "M42.3 49.6L42.3 49.6Z",
+    "source": "openstreetmap"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Valencia",
+    "extract": "Il circuito Ricardo Tormo è un circuito motoristico posizionato a Cheste, vicino a Valencia, in Spagna, dedicato al pilota spagnolo deceduto nel 1998.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Valencia"
+   }
+  },
+  {
+   "id": "circuito-de-jerez-angel-nieto",
+   "name": "Circuito de Jerez - Ángel Nieto",
+   "names": [
+    "Circuito de Jerez - Ángel Nieto",
+    "Circuito de Jerez - Ángel Nieto, Andalucía",
+    "Jerez"
+   ],
+   "country": "ES",
+   "lat": 36.7104122,
+   "lng": -6.0328725,
+   "wikidata": "Q172884",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Jerez_de_la_Frontera",
+   "facts": {
+    "length": 4423,
+    "width": 11,
+    "longestStraight": 607,
+    "cornersLeft": 5,
+    "cornersRight": 8,
+    "opened": 1986,
+    "designer": "Ayesa",
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 99 100",
+    "d": "M5.8 71.1L5.8 71.1Z",
+    "source": "openstreetmap"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Jerez de la Frontera",
+    "extract": "Il circuito de Jerez-Ángel Nieto è un autodromo situato in Spagna, nelle vicinanze di Cadice, in Andalusia. È intitolato alla memoria di Ángel Nieto, motociclista spagnolo scomparso nel 2017.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Jerez_de_la_Frontera"
+   }
+  },
+  {
+   "id": "creditas-autodrom-brno",
+   "name": "CREDITAS Autodrom Brno",
+   "names": [
+    "CREDITAS Autodrom Brno",
+    "Most",
+    "Most Autodrom",
+    "Autodrom Most"
+   ],
+   "country": "CZ",
+   "lat": 49.2035779,
+   "lng": 16.4441283,
+   "wikidata": "Q222686",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Brno",
+   "facts": {
+    "length": 5403,
+    "width": 15,
+    "longestStraight": 636,
+    "cornersLeft": 6,
+    "cornersRight": 8,
+    "opened": 1987,
+    "designer": "Jaroslav Suchý",
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 100 50",
+    "d": "M54 7.3L54 7.3Z",
+    "source": "openstreetmap"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Brno",
+    "extract": "Il circuito di Brno è la sede storica del Gran Premio motociclistico della Repubblica Ceca ed è situato a Brno della Repubblica Ceca.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Brno"
+   }
+  },
+  {
+   "id": "cremona",
+   "name": "Cremona",
+   "names": [
+    "Cremona",
+    "Cremona Circuit"
+   ],
+   "country": "IT",
+   "lat": 45.085433333,
+   "lng": 10.312013888,
+   "wikidata": "Q123411911",
+   "wikiPage": "https://it.wikipedia.org/wiki/Cremona_Circuit",
+   "facts": {
+    "length": 3768,
+    "opened": 2011,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 100 36",
+    "d": "M8.2 29L8.2 29Z",
+    "source": "openstreetmap"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Cremona Circuit",
+    "extract": "Il Cremona Circuit \"Angelo Bergamonti\" è un circuito motoristico italiano ubicato nel comune di San Martino del Lago, in provincia di Cremona, adibito principalmente alle competizioni motociclistiche. Dista circa 26 km dal capoluogo provinciale.",
+    "url": "https://it.wikipedia.org/wiki/Cremona_Circuit"
+   }
+  },
+  {
+   "id": "donington-park",
+   "name": "Donington Park",
+   "names": [
+    "Donington Park",
+    "Donington Park Circuit"
+   ],
+   "country": "GB",
+   "lat": 52.829166666,
+   "lng": -1.375,
+   "wikidata": "Q173202",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Donington_Park",
+   "facts": {
+    "length": 4023,
+    "opened": 1931,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 100 43",
+    "d": "M8.8 23.5L8.8 23.5Z",
+    "source": "openstreetmap"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Donington Park",
+    "extract": "Donington Park è un autodromo inglese ubicato a Castle Donington, nelle Midlands Orientali, nei pressi della foresta di Sherwood. Ha ospitato il Gran Premio d'Europa di Formula 1 nel 1993, ventitré edizioni del Gran Premio di Gran Bretagna del Motomondiale e attualmente ospita, anche se con alcune pause, il Gran Premio di Gran Bretagna di Superbike.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Donington_Park"
+   }
+  },
+  {
+   "id": "estoril",
+   "name": "Estoril",
+   "names": [
+    "Estoril",
+    "Circuito Estoril"
+   ],
+   "country": "PT",
+   "lat": 38.750833333,
+   "lng": -9.394166666,
+   "wikidata": "Q172890",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Estoril",
+   "facts": {
+    "length": 4182,
+    "opened": 1972,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 61 100",
+    "d": "M35.6 63.2L35.6 63.2Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Estoril",
+    "extract": "Il circuito di Estoril è un circuito automobilistico e motociclistico del Portogallo, situato nella freguesia di Alcabideche nel municipio di Cascais.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Estoril"
+   }
+  },
+  {
+   "id": "hungaroring",
+   "name": "Hungaroring",
+   "names": [
+    "Hungaroring"
+   ],
+   "country": null,
+   "lat": 47.5789,
+   "lng": 19.2486,
+   "wikidata": "Q171356",
+   "wikiPage": "https://it.wikipedia.org/wiki/Hungaroring",
+   "facts": {
+    "length": 4381,
+    "opened": 1986,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 89 100",
+    "d": "M24.3 73.3L24.3 73.3Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Hungaroring",
+    "extract": "L'Hungaroring è un circuito automobilistico costruito a Mogyoród per ospitare il Gran Premio d'Ungheria di Formula 1 a partire dal 1986. Per l'epoca rappresentò una conquista politica e simbolica molto importante poiché, con la guerra fredda ancora in essere, consentiva alla Formula 1 di entrare per la prima volta nel blocco orientale.",
+    "url": "https://it.wikipedia.org/wiki/Hungaroring"
+   }
+  },
+  {
+   "id": "jeddah-corniche-circuit",
+   "name": "Jeddah Corniche Circuit",
+   "names": [
+    "Jeddah Corniche Circuit"
+   ],
+   "country": null,
+   "lat": 21.6319,
+   "lng": 39.1044,
+   "wikidata": "Q102141307",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Gedda",
+   "facts": {
+    "length": 6175,
+    "opened": null,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 28 100",
+    "d": "M18.6 74.8L18.6 74.8Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Gedda",
+    "extract": "Il circuito di Gedda, ufficialmente Jeddah Corniche Circuit, progettato dall'ingegnere tedesco Hermann Tilke, è un tracciato urbano semipermanente situato a Gedda, in Arabia Saudita.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Gedda"
+   }
+  },
+  {
+   "id": "las-vegas-strip-street-circuit",
+   "name": "Las Vegas Strip Street Circuit",
+   "names": [
+    "Las Vegas Strip Street Circuit"
+   ],
+   "country": null,
+   "lat": 36.1147,
+   "lng": -115.173,
+   "wikidata": "Q786639",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_del_Caesars_Palace",
+   "facts": {
+    "length": 6201,
+    "opened": null,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 63 100",
+    "d": "M54.5 85.7L54.5 85.7Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito del Caesars Palace",
+    "extract": "Il circuito del Caesars Palace è stato un tracciato urbano non permanente ubicato nel parcheggio dell'omonimo hotel casinò situato a Paradise, città adiacente a Las Vegas, in Nevada, negli Stati Uniti d'America.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_del_Caesars_Palace"
+   }
+  },
+  {
+   "id": "le-mans",
+   "name": "Le Mans",
+   "names": [
+    "Le Mans"
+   ],
+   "country": "FR",
+   "lat": 48.00611,
+   "lng": 0.199556,
+   "wikidata": null,
+   "wikiPage": null,
+   "facts": {
+    "length": 4185,
+    "width": 13,
+    "longestStraight": 674,
+    "cornersLeft": 5,
+    "cornersRight": 9,
+    "opened": 1966,
+    "designer": "Charles de Cortanze",
+    "source": "MotoGP.com"
+   },
+   "outline": null,
+   "wiki": null
+  },
+  {
+   "id": "lusail-international-circuit",
+   "name": "Lusail International Circuit",
+   "names": [
+    "Lusail International Circuit"
+   ],
+   "country": "QA",
+   "lat": 25.4862831,
+   "lng": 51.4528912,
+   "wikidata": "Q547535",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Lusail",
+   "facts": {
+    "length": 5380,
+    "width": 12,
+    "longestStraight": 1068,
+    "cornersLeft": 6,
+    "cornersRight": 10,
+    "opened": 2004,
+    "designer": "QMMF",
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 86 100",
+    "d": "M17.7 59.7L17.7 59.7Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Lusail",
+    "extract": "Il Lusail International Circuit, noto fino al 2021 come Losail International Circuit, è un circuito posizionato vicino al centro abitato di Lusail che sorge circa 23 km a nord del centro della città di Doha nello Stato del Qatar.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Lusail"
+   }
+  },
+  {
+   "id": "madring",
+   "name": "Madring",
+   "names": [
+    "Madring"
+   ],
+   "country": null,
+   "lat": 40.46528,
+   "lng": -3.61528,
+   "wikidata": "Q126193406",
+   "wikiPage": "https://it.wikipedia.org/wiki/Madring",
+   "facts": {
+    "length": 5474,
+    "opened": null,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 65 100",
+    "d": "M40.2 90.9L40.2 90.9Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Madring",
+    "extract": "Il Madring, ufficialmente Circuito de Madring, è un circuito cittadino progettato attorno al centro espositivo IFEMA di Madrid, in Spagna. Dal Gran Premio di Spagna di Formula 1 del 2026 sostituisce il circuito di Barcellona-Catalogna, sede della gara dal 1991. La capienza prevista è di 110 000 spettatori, ampliabile a 140 000.",
+    "url": "https://it.wikipedia.org/wiki/Madring"
+   }
+  },
+  {
+   "id": "magny-cours",
+   "name": "Magny-Cours",
+   "names": [
+    "Magny-Cours",
+    "Circuit de Nevers Magny-Cours"
+   ],
+   "country": "FR",
+   "lat": 46.86395,
+   "lng": 3.16231,
+   "wikidata": "Q172876",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Nevers_Magny-Cours",
+   "facts": {
+    "length": 4411,
+    "opened": 1960,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 70 100",
+    "d": "M28.7 46.8L28.7 46.8Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Nevers Magny-Cours",
+    "extract": "Il circuito di Nevers Magny-Cours, quasi sempre chiamato semplicemente Magny-Cours, è un circuito automobilistico nella campagna francese, vicino alle cittadine di Magny-Cours e Nevers, nel dipartimento della Nièvre in Borgogna. Ha ospitato diciotto edizioni del Gran Premio di Francia di Formula 1, il Gran Premio di Francia del Motomondiale nel 1992 e la Bol d'Or di Motociclismo fino al 2014.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Nevers_Magny-Cours"
+   }
+  },
+  {
+   "id": "marina-bay-street-circuit",
+   "name": "Marina Bay Street Circuit",
+   "names": [
+    "Marina Bay Street Circuit"
+   ],
+   "country": null,
+   "lat": 1.2914,
+   "lng": 103.864,
+   "wikidata": "Q171390",
+   "wikiPage": "https://it.wikipedia.org/wiki/Singapore_Street_Circuit",
+   "facts": {
+    "length": 4928,
+    "opened": 2008,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 100 68",
+    "d": "M94 26.7L94 26.7Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Singapore Street Circuit",
+    "extract": "Il Singapore Street Circuit, anche denominato Marina Bay Street Circuit, è il circuito cittadino non permanente sito a Marina Bay, Singapore, che ospita il Gran Premio di Singapore di Formula 1. Il senso di marcia è antiorario, come a Baku, Interlagos, Abu Dhabi ed Austin. La pista attraversa alcune delle parti più belle e suggestive della città, come avviene per quello del Principato di Monaco.",
+    "url": "https://it.wikipedia.org/wiki/Singapore_Street_Circuit"
+   }
+  },
+  {
+   "id": "miami-international-autodrome",
+   "name": "Miami International Autodrome",
+   "names": [
+    "Miami International Autodrome"
+   ],
+   "country": null,
+   "lat": 25.9581,
+   "lng": -80.2389,
+   "wikidata": "Q106544792",
+   "wikiPage": "https://it.wikipedia.org/wiki/Miami_International_Autodrome",
+   "facts": {
+    "length": 5412,
+    "opened": null,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 100 45",
+    "d": "M49.4 14.2L49.4 14.2Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Miami International Autodrome",
+    "extract": "Il Miami International Autodrome è un circuito cittadino non permanente situato a Miami Gardens, in Florida, negli Stati Uniti d'America.",
+    "url": "https://it.wikipedia.org/wiki/Miami_International_Autodrome"
+   }
+  },
+  {
+   "id": "misano-world-circuit-marco-simoncelli",
+   "name": "Misano World Circuit Marco Simoncelli",
+   "names": [
+    "Misano World Circuit Marco Simoncelli",
+    "Misano",
+    "Misano Circuit Sic 58"
+   ],
+   "country": "SM",
+   "lat": 43.9613671,
+   "lng": 12.685955,
+   "wikidata": "Q1347804",
+   "wikiPage": "https://it.wikipedia.org/wiki/Misano_World_Circuit_Marco_Simoncelli",
+   "facts": {
+    "length": 4226,
+    "width": 12,
+    "longestStraight": 530,
+    "cornersLeft": 6,
+    "cornersRight": 10,
+    "opened": 1972,
+    "designer": "Ing. Cavazzuti",
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 100 73",
+    "d": "M94.8 16.1L94.8 16.1Z",
+    "source": "openstreetmap"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Misano World Circuit Marco Simoncelli",
+    "extract": "Il Misano World Circuit Marco Simoncelli è un circuito motociclistico situato nel comune italiano di Misano Adriatico, in provincia di Rimini, precisamente nella frazione di Santa Monica e vicino al bacino del Conca. È intitolato alla memoria di Marco Simoncelli, pilota motociclistico italiano deceduto nel 2011.",
+    "url": "https://it.wikipedia.org/wiki/Misano_World_Circuit_Marco_Simoncelli"
+   }
+  },
+  {
+   "id": "mobility-resort-motegi",
+   "name": "Mobility Resort Motegi",
+   "names": [
+    "Mobility Resort Motegi"
+   ],
+   "country": "JP",
+   "lat": 36.531954,
+   "lng": 140.2253966,
+   "wikidata": "Q1420895",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Motegi",
+   "facts": {
+    "length": 4801,
+    "width": 15,
+    "longestStraight": 762,
+    "cornersLeft": 6,
+    "cornersRight": 8,
+    "opened": 1997,
+    "designer": "Twin Ring Motegi",
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 100 78",
+    "d": "M76.5 42.5L76.5 42.5Z",
+    "source": "openstreetmap"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Motegi",
+    "extract": "Il circuito di Motegi è un circuito giapponese costruito nel 1997 nelle vicinanze della città di Motegi.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Motegi"
+   }
+  },
+  {
+   "id": "motorland-aragon",
+   "name": "MotorLand Aragón",
+   "names": [
+    "MotorLand Aragón",
+    "Aragón",
+    "Motorland Aragón",
+    "MotorLand Aragon"
+   ],
+   "country": "ES",
+   "lat": 41.0803413,
+   "lng": -0.20437,
+   "wikidata": "Q1321650",
+   "wikiPage": "https://it.wikipedia.org/wiki/Ciudad_del_Motor_de_Arag%C3%B3n",
+   "facts": {
+    "length": 5077,
+    "width": 15,
+    "longestStraight": 968,
+    "cornersLeft": 10,
+    "cornersRight": 7,
+    "opened": 2009,
+    "designer": "Tilke",
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 100 72",
+    "d": "M42.3 33.5L42.3 33.5Z",
+    "source": "openstreetmap"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Ciudad del Motor de Aragón",
+    "extract": "La Ciudad del Motor de Aragón, nota anche come Motorland Aragón, è un circuito motoristico situato ad Alcañiz, località della comunità autonoma spagnola dell'Aragona.",
+    "url": "https://it.wikipedia.org/wiki/Ciudad_del_Motor_de_Arag%C3%B3n"
+   }
+  },
+  {
+   "id": "pertamina-mandalika-international-circuit",
+   "name": "Pertamina Mandalika International Circuit",
+   "names": [
+    "Pertamina Mandalika International Circuit"
+   ],
+   "country": "ID",
+   "lat": -8.650979,
+   "lng": 116.3249438,
+   "wikidata": null,
+   "wikiPage": null,
+   "facts": {
+    "length": 4301,
+    "width": 15,
+    "longestStraight": 723,
+    "cornersLeft": 6,
+    "cornersRight": 11,
+    "opened": 2021,
+    "designer": null,
+    "source": "MotoGP.com"
+   },
+   "outline": null,
+   "wiki": null
+  },
+  {
+   "id": "petronas-sepang-international-circuit",
+   "name": "Petronas Sepang International Circuit",
+   "names": [
+    "Petronas Sepang International Circuit",
+    "Sepang International Circuit"
+   ],
+   "country": "MY",
+   "lat": 2.76101,
+   "lng": 101.7369094,
+   "wikidata": "Q172738",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Sepang",
+   "facts": {
+    "length": 5543,
+    "width": 16,
+    "longestStraight": 920,
+    "cornersLeft": 5,
+    "cornersRight": 10,
+    "opened": 1998,
+    "designer": "TILKE GmbH",
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 100 83",
+    "d": "M30.9 44.8L30.9 44.8Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Sepang",
+    "extract": "Il circuito di Sepang è la sede del Gran Premio della Malesia del Motomondiale, ma è anche usato per altre competizioni di motociclismo e automobilismo, come la Formula 1 che ha corso qui dal 1999 al 2017 e nel 2026. Sorge a breve distanza dalla capitale della Malaysia Kuala Lumpur, nel distretto di Sepang dello stato del Selangor.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Sepang"
+   }
+  },
+  {
+   "id": "phillip-island",
+   "name": "Phillip Island",
+   "names": [
+    "Phillip Island",
+    "Phillip Island Grand Prix Circuit",
+    "Phillip Island Gran Prix Circuit"
+   ],
+   "country": "AU",
+   "lat": -38.4898703,
+   "lng": 145.2038278,
+   "wikidata": null,
+   "wikiPage": null,
+   "facts": {
+    "length": 4448,
+    "width": 13,
+    "longestStraight": 900,
+    "cornersLeft": 7,
+    "cornersRight": 5,
+    "opened": 1956,
+    "designer": "Alan J. Brown",
+    "source": "MotoGP.com"
+   },
+   "outline": null,
+   "wiki": null
+  },
+  {
+   "id": "red-bull-ring-spielberg",
+   "name": "Red Bull Ring - Spielberg",
+   "names": [
+    "Red Bull Ring - Spielberg",
+    "Red Bull Ring"
+   ],
+   "country": "AT",
+   "lat": 47.2196684,
+   "lng": 14.7651131,
+   "wikidata": "Q171566",
+   "wikiPage": "https://it.wikipedia.org/wiki/Red_Bull_Ring",
+   "facts": {
+    "length": 4348,
+    "width": 12,
+    "longestStraight": 810,
+    "cornersLeft": 3,
+    "cornersRight": 8,
+    "opened": 1997,
+    "designer": null,
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 100 66",
+    "d": "M65.3 56L65.3 56Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Red Bull Ring",
+    "extract": "Il Red Bull Ring è un circuito automobilistico e motociclistico situato a Spielberg bei Knittelfeld, in Stiria (Austria).",
+    "url": "https://it.wikipedia.org/wiki/Red_Bull_Ring"
+   }
+  },
+  {
+   "id": "sachsenring",
+   "name": "Sachsenring",
+   "names": [
+    "Sachsenring"
+   ],
+   "country": "DE",
+   "lat": 50.7897506,
+   "lng": 12.6953879,
+   "wikidata": "Q567770",
+   "wikiPage": "https://it.wikipedia.org/wiki/Sachsenring",
+   "facts": {
+    "length": 3671,
+    "width": 12,
+    "longestStraight": 700,
+    "cornersLeft": 10,
+    "cornersRight": 3,
+    "opened": 1996,
+    "designer": "ADAC Sachsen e. V.",
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 100 54",
+    "d": "M4.3 20.8L4.3 20.8Z",
+    "source": "openstreetmap"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Sachsenring",
+    "extract": "Il Sachsenring è un circuito motoristico tedesco situato alla periferia di Hohenstein-Ernstthal, nel Land della Sassonia, a circa cento chilometri dalla capitale regionale Dresda. Fino al 1990 esso ricadeva nel territorio dell'allora Repubblica Democratica Tedesca, ospitandone il Gran Premio motociclistico per anni.",
+    "url": "https://it.wikipedia.org/wiki/Sachsenring"
+   }
+  },
+  {
+   "id": "shanghai-international-circuit",
+   "name": "Shanghai International Circuit",
+   "names": [
+    "Shanghai International Circuit",
+    "Shanghai"
+   ],
+   "country": "CN",
+   "lat": 31.3389,
+   "lng": 121.22,
+   "wikidata": "Q171358",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Shanghai",
+   "facts": {
+    "length": 5451,
+    "opened": 2004,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 100 89",
+    "d": "M28.4 76.2L28.4 76.2Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Shanghai",
+    "extract": "Il circuito di Shanghai (上海奥迪国际赛车场) è un autodromo situato nella periferia della metropoli cinese di Shanghai, sede del Gran Premio di Cina di Formula 1. Circuito costruito nel 2003, le sue strutture ebbero caratteristiche innovative per l'epoca, come le fondamenta in polistirene impiegate per far fronte al terreno paludoso.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Shanghai"
+   }
+  },
+  {
+   "id": "silverstone-circuit",
+   "name": "Silverstone Circuit",
+   "names": [
+    "Silverstone Circuit"
+   ],
+   "country": "GB",
+   "lat": 52.0692786,
+   "lng": -1.0213986,
+   "wikidata": "Q171402",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Silverstone",
+   "facts": {
+    "length": 5900,
+    "width": 15,
+    "longestStraight": 770,
+    "cornersLeft": 8,
+    "cornersRight": 10,
+    "opened": 1948,
+    "designer": "Royal Automobile Club",
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 63 100",
+    "d": "M36.8 4.9L36.8 4.9Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Silverstone",
+    "extract": "Il circuito di Silverstone è un tracciato per competizioni automobilistiche situato a breve distanza dal villaggio omonimo nella contea di Northamptonshire in Inghilterra. Fu su questo circuito che si svolse, il 13 maggio 1950, la prima gara del campionato del mondo di Formula 1. È la sede storica del Gran Premio di Gran Bretagna di Formula 1.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Silverstone"
+   }
+  },
+  {
+   "id": "suzuka-circuit",
+   "name": "Suzuka Circuit",
+   "names": [
+    "Suzuka Circuit"
+   ],
+   "country": null,
+   "lat": 34.8431,
+   "lng": 136.541,
+   "wikidata": "Q174170",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Suzuka",
+   "facts": {
+    "length": 5807,
+    "opened": 1962,
+    "designer": null,
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 100 57",
+    "d": "M82.6 30.2L82.6 30.2Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Suzuka",
+    "extract": "Il circuito di Suzuka è un autodromo giapponese, tra i più importanti e originali al mondo, grazie ad alcune caratteristiche che l'hanno reso inconfondibile. È la sede del Gran Premio del Giappone di Formula 1 dal 1987, con l'eccezione dei campionati 2007 e 2008 in cui è stato sostituito dal rinnovato Fuji Speedway.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Suzuka"
+   }
+  },
+  {
+   "id": "tt-circuit-assen",
+   "name": "TT Circuit Assen",
+   "names": [
+    "TT Circuit Assen",
+    "TT Assen"
+   ],
+   "country": "NL",
+   "lat": 52.9583015,
+   "lng": 6.522342,
+   "wikidata": "Q843925",
+   "wikiPage": "https://it.wikipedia.org/wiki/TT_Circuit_Assen",
+   "facts": {
+    "length": 4542,
+    "width": 14,
+    "longestStraight": 487,
+    "cornersLeft": 6,
+    "cornersRight": 12,
+    "opened": 1955,
+    "designer": "M. Board TT Circuit",
+    "source": "MotoGP.com"
+   },
+   "outline": {
+    "viewBox": "0 0 100 98",
+    "d": "M50.6 40.3L50.6 40.3Z",
+    "source": "openstreetmap"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "TT Circuit Assen",
+    "extract": "Il TT Circuit Assen è il tracciato dove si svolge dal 1925 il Gran Premio motociclistico d'Olanda, che fa parte del motomondiale sin dall'istituzione di tale titolo.",
+    "url": "https://it.wikipedia.org/wiki/TT_Circuit_Assen"
+   }
+  },
+  {
+   "id": "yas-marina-circuit",
+   "name": "Yas Marina Circuit",
+   "names": [
+    "Yas Marina Circuit"
+   ],
+   "country": null,
+   "lat": 24.4672,
+   "lng": 54.6031,
+   "wikidata": "Q172869",
+   "wikiPage": "https://it.wikipedia.org/wiki/Circuito_di_Yas_Marina",
+   "facts": {
+    "length": 5281,
+    "opened": 2009,
+    "designer": "Hermann Tilke",
+    "source": "Wikidata"
+   },
+   "outline": {
+    "viewBox": "0 0 51 100",
+    "d": "M25.1 55.5L25.1 55.5Z",
+    "source": "f1-circuits"
+   },
+   "wiki": {
+    "lang": "it",
+    "title": "Circuito di Yas Marina",
+    "extract": "Il circuito Yas Marina è un circuito automobilistico degli Emirati Arabi Uniti entrato a far parte del calendario del mondiale di Formula 1 a partire dalla stagione 2009; dal 2014 ospita la gara conclusiva della stagione. Il tracciato, disegnato dall'architetto tedesco Hermann Tilke, è posto sull'Isola Yas, a circa 30 minuti dalla città di Abu Dhabi, e si snoda tra campi da golf, parchi a tema e hotel extralusso.",
+    "url": "https://it.wikipedia.org/wiki/Circuito_di_Yas_Marina"
+   }
+  }
+ ],
+ "updatedAt": "2026-11-29T14:02:07.695Z"
+}

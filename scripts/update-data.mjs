@@ -161,6 +161,7 @@ const pickSeason = def => chooseSeason(def, { fetchJSON, forcedYear: FORCED_YEAR
  * @returns { active, standingsAt }  active = c'è un weekend in corso o vicino
  */
 async function updateSeries(id, def, prev = {}) {
+  const prevStatus = prev;
   const dir = join(DATA, id);
   const now = Date.now();
   const log = (...a) => console.log(`[${id}]`, ...a);
@@ -196,7 +197,11 @@ async function updateSeries(id, def, prev = {}) {
       const old = prev.sessions[s.id];
       const missing = def.constructors && isRace(s) && old?.rows?.length > 0 && !('maker' in old.rows[0]);
       const stale = old?.final && old.v !== ROWS_VERSION;
-      if (old?.final && !missing && !stale) continue;
+      // Classifica ufficiale cambiata dopo le gare (squalifiche, penalità): si riscaricano
+      // gare e sprint dei weekend finiti negli ultimi 7 giorni (prev.recheck, da data/status.json)
+      const lastEnd = Math.max(...w.sessions.map(x => new Date(x.end).getTime()));
+      const recheck = prevStatus.recheck && isRace(s) && old?.final && now - lastEnd < 7 * 24 * 3600e3;
+      if (old?.final && !missing && !stale && !recheck) continue;
       if (stale && !missing && staleBudget-- <= 0) continue;
       if (s.kind === 'race' || s.kind === 'sprint') recentRace = true;
       try {
@@ -279,18 +284,28 @@ async function updateSeries(id, def, prev = {}) {
 
   /* Andamento del Mondiale piloti (grafico e scheda del pilota nell'app) */
   const progress = buildProgress(progressRounds, id === 'sbk');
-  if (await writeIfChanged(join(dir, 'progress.json'), { series: id, season: String(year), ...progress })) log('andamento aggiornato');
-  // Controllo: i punti sommati gara per gara dovrebbero coincidere con la classifica ufficiale
+
+  // Controllo: i punti sommati gara per gara coincidono con la classifica ufficiale?
+  // Se sì, la classifica contiene esattamente le gare di cui abbiamo i risultati: l'app lo usa
+  // per sapere quante gare restano (titolo deciso, chi è ancora in corsa) senza aspettare.
+  // Le gare finite da più di 3 giorni senza risultati (annullate) contano come già fatte.
   const official = (await readJSON(standingsPath))?.tables?.[0]?.rows || [];
-  official.slice(0, 3).forEach(o => {
-    const mine = progress.riders.find(r => r.name === o.name);
-    if (mine && Math.abs(mine.points - Number(o.points)) > 0.01) log(`andamento: ${o.name} ${mine.points} punti, in classifica ${o.points}`);
-  });
+  const byName = new Map(progress.riders.map(r => [r.name, r.points]));
+  const wrong = official.filter(o => Math.abs((byName.get(o.name) ?? 0) - (Number(o.points) || 0)) > 0.01);
+  wrong.slice(0, 3).forEach(o => log(`andamento: ${o.name} ${byName.get(o.name) ?? 0} punti, in classifica ${o.points}`));
+  const includes = official.length && !wrong.length
+    ? progressRounds.flatMap(r => r.sessions
+        .map((s, k) => ({ s, k, src: calendar.weekends.find(w => w.id === r.id)?.sessions.filter(isRace)[k] }))
+        .filter(({ s, src }) => s.rows?.length || (src && now - new Date(src.end).getTime() > GIVE_UP_AFTER_MS))
+        .map(({ src }) => `${r.id}:${src.id}`))
+    : null;
+  if (await writeIfChanged(join(dir, 'progress.json'), { series: id, season: String(year), ...progress, includes })) log('andamento aggiornato');
 
   // Weekend in corso o vicino (da un giorno e mezzo prima a un giorno dopo): il robot salva lo stato più spesso
   const active = calendar.weekends.some(w => w.sessions.some(s =>
     now > new Date(s.start).getTime() - 36 * 3600e3 && now < new Date(s.end).getTime() + 24 * 3600e3));
-  return { active, standingsAt };
+  // Somme diverse dalla classifica ufficiale: al prossimo giro si ricontrollano le ultime gare
+  return { active, standingsAt, recheck: !!(official.length && wrong.length) };
 }
 
 /* ---------------- Stato del robot (data/status.json) ---------------- */
@@ -306,7 +321,7 @@ const HEARTBEAT_IDLE_MS = 12 * 3600e3;
 async function writeStatus(prev, next) {
   const path = join(DATA, 'status.json');
   // Confronto senza gli orari: conta solo se qualcosa è andato in errore o è tornato a posto
-  const shape = s => JSON.stringify(Object.entries(s.series || {}).map(([id, x]) => [id, x.error || null]).sort());
+  const shape = s => JSON.stringify(Object.entries(s.series || {}).map(([id, x]) => [id, x.error || null, !!x.recheck]).sort());
   const age = prev.run ? Date.now() - new Date(prev.run).getTime() : Infinity;
   const due = age >= (next.active ? HEARTBEAT_ACTIVE_MS : HEARTBEAT_IDLE_MS) - 5 * 60e3;   // 5 minuti di tolleranza
   if (!wroteData && !due && shape(prev) === shape(next)) return false;
@@ -327,9 +342,9 @@ const status = { run: runAt, active: false, series: { ...(prevStatus.series || {
 for (const id of ids) {
   const before = status.series[id] || {};
   try {
-    const { active, standingsAt } = await updateSeries(id, SOURCES[id], before);
+    const { active, standingsAt, recheck } = await updateSeries(id, SOURCES[id], before);
     status.active ||= active;
-    status.series[id] = { ok: runAt, error: null, failingSince: null, standingsAt };
+    status.series[id] = { ok: runAt, error: null, failingSince: null, standingsAt, ...(recheck ? { recheck: true } : {}) };
   } catch (err) {
     failures++;
     console.error(`[${id}] ERRORE:`, err.message);

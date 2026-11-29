@@ -34,6 +34,13 @@ test('nessun giro entro la tolleranza: nessuna sagoma', () => {
   assert.equal(bestLoop(buildGraph(ways), 10000), null);
 });
 
+test('un giro chiuso resta un giro, non diventa un punto', () => {
+  // Cerchio di 200 punti che si chiude sul primo
+  const pts = Array.from({ length: 201 }, (_, i) => ({ lat: 0.01 * Math.sin(i / 100 * Math.PI), lon: 0.01 * Math.cos(i / 100 * Math.PI) }));
+  const { d } = toSvgPath(pts);
+  assert.ok(d.split('L').length > 12, `troppo pochi punti: ${d}`);
+});
+
 test('disegno SVG con proporzioni vere', () => {
   const { viewBox, d } = toSvgPath([{ lat: 0, lon: 0 }, { lat: 0, lon: 0.018 }, { lat: 0.009, lon: 0.018 }, { lat: 0.009, lon: 0 }]);
   assert.equal(viewBox, '0 0 100 54');

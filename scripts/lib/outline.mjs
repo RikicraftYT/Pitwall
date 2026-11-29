@@ -135,9 +135,12 @@ export function simplify(pts, eps) {
   if (pts.length < 3) return pts;
   const [a, b] = [pts[0], pts[pts.length - 1]];
   let maxD = -1, idx = 0;
-  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+  const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy);
   for (let i = 1; i < pts.length - 1; i++) {
-    const d = Math.abs(dy * pts[i].x - dx * pts[i].y + b.x * a.y - b.y * a.x) / len;
+    // Distanza dalla retta a-b; se a e b coincidono (giro chiuso), distanza dal punto a
+    const d = len < 1e-9
+      ? Math.hypot(pts[i].x - a.x, pts[i].y - a.y)
+      : Math.abs(dy * pts[i].x - dx * pts[i].y + b.x * a.y - b.y * a.x) / len;
     if (d > maxD) { maxD = d; idx = i; }
   }
   if (maxD <= eps) return [a, b];

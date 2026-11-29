@@ -30,6 +30,9 @@ const OUT = join(ROOT, 'data', 'circuits.json');
 const FORCE = process.env.FORCE === '1';
 const UA = 'Pitwall personal app (https://github.com/RikicraftYT/Pitwall)';
 const SAME_PLACE_M = 3000;       // due nomi a meno di 3 km sono lo stesso circuito
+// Versione del disegno delle sagome: se cambia il modo di disegnarle (scripts/lib/outline.mjs),
+// si aumenta e le sagome già salvate vengono ricalcolate
+const OUTLINE_VERSION = 2;
 
 const F1_GEOJSON = 'https://raw.githubusercontent.com/bacinger/f1-circuits/master/f1-circuits.geojson';
 const OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
@@ -183,8 +186,44 @@ async function osmOutline(g, target) {
 
 /* ---------------- Wikidata e Wikipedia ---------------- */
 
-async function wikidataInfo(g) {
-  const rows = await sparql(`SELECT ?item ?open ?inception ?archLabel ?it ?en ?dist WHERE {
+/** Autodromo su Wikidata cercato per nome; se è entro 50 km dalle coordinate note, le corregge */
+async function searchTrack(g, names) {
+  const queries = [...new Set(names.flatMap(n => [n, `${n} circuit`]))];
+  for (const q of queries) {
+    const rows = await sparql(`SELECT ?item ?loc WHERE {
+      SERVICE wikibase:mwapi { bd:serviceParam wikibase:api "EntitySearch"; wikibase:endpoint "www.wikidata.org";
+        mwapi:search ${JSON.stringify(q)}; mwapi:language "en"; mwapi:limit "10". ?item wikibase:apiOutputItem mwapi:item. }
+      ?item wdt:P625 ?loc . ?item wdt:P31/wdt:P279* wd:${RACE_TRACK} . } LIMIT 5`);
+    for (const r of rows) {
+      const m = /Point\(([-\d.]+) ([-\d.]+)\)/.exec(r.loc);
+      if (!m) continue;
+      const p = { lat: Number(m[2]), lon: Number(m[1]) };
+      if (distance(p, { lat: g.lat, lon: g.lng }) < 50000) return p;
+    }
+  }
+  return null;
+}
+
+/**
+ * Autodromo su Wikidata vicino al circuito. Le coordinate delle fonti a volte sono quelle
+ * della città (Le Mans, Mandalika): se vicino non c'è niente, lo si cerca per nome e,
+ * se è entro 50 km, si spostano le coordinate sull'autodromo (servono anche alla sagoma).
+ */
+async function wikidataInfo(g, names) {
+  let rows = await wikidataAround(g);
+  if (!rows.length) {
+    const p = await searchTrack(g, names);
+    if (p) {
+      console.log(`  coordinate corrette: ${g.lat},${g.lng} -> ${p.lat},${p.lon}`);
+      g.lat = p.lat; g.lng = p.lon;
+      rows = await wikidataAround(g);
+    }
+  }
+  return pick(rows);
+}
+
+async function wikidataAround(g) {
+  return sparql(`SELECT ?item ?open ?inception ?archLabel ?it ?en ?dist WHERE {
     SERVICE wikibase:around { ?item wdt:P625 ?loc . bd:serviceParam wikibase:center "Point(${g.lng} ${g.lat})"^^geo:wktLiteral;
       wikibase:radius "3"; wikibase:distance ?dist }
     ?item wdt:P31/wdt:P279* wd:${RACE_TRACK} .
@@ -192,6 +231,9 @@ async function wikidataInfo(g) {
     OPTIONAL { ?it schema:about ?item; schema:isPartOf <https://it.wikipedia.org/> }
     OPTIONAL { ?en schema:about ?item; schema:isPartOf <https://en.wikipedia.org/> }
     SERVICE wikibase:label { bd:serviceParam wikibase:language "it,en". } } ORDER BY ?dist LIMIT 1`);
+}
+
+function pick(rows) {
   const r = rows[0];
   if (!r) return null;
   const year = s => (s ? Number(s.slice(0, 4)) : null);
@@ -228,25 +270,28 @@ for (const g of groups) {
   const old = previous.find(c => c.id === id) || {};
   const mgp = g.entries.find(e => e.series === 'motogp');
   const length = mgp?.length || g.entries.find(e => e.length)?.length || null;
-  const c = { id, name: main.name, names, country: g.entries.find(e => e.country)?.country || null, lat: g.lat, lng: g.lng };
+  const c = { id, name: main.name, names, country: g.entries.find(e => e.country)?.country || null };
 
   // Dati tecnici: MotoGP.com, altrimenti Wikidata (più la lunghezza da SBK o f1-circuits)
   let wd = null;
   if (FORCE || !old.wikidata) {
-    try { wd = await wikidataInfo(g); } catch (err) { console.log(`[wikidata] ${c.name}: ${err.message}`); }
+    try { wd = await wikidataInfo(g, names); } catch (err) { console.log(`[wikidata] ${c.name}: ${err.message}`); }
   }
+  // Coordinate: quelle corrette da Wikidata in questo giro, o quelle già corrette in passato
+  if (!wd && old.lat != null && distance({ lat: old.lat, lon: old.lng }, { lat: g.lat, lon: g.lng }) < 50000) { g.lat = old.lat; g.lng = old.lng; }
+  c.lat = g.lat; c.lng = g.lng;
   c.wikidata = wd?.qid || old.wikidata || null;
   c.wikiPage = wd?.it || wd?.en || old.wikiPage || null;
 
   // Sagoma
-  let outline = !FORCE && old.outline ? old.outline : null;
+  let outline = !FORCE && old.outline?.v === OUTLINE_VERSION ? old.outline : null;
   if (!outline) {
     const f1 = await f1Outline(g);
-    if (f1) outline = { ...toSvgPath(f1.points), source: 'f1-circuits' };
+    if (f1) outline = { ...toSvgPath(f1.points), source: 'f1-circuits', v: OUTLINE_VERSION };
     else if (length) {
       const loop = await osmOutline(g, length);
-      if (loop) outline = { ...toSvgPath(loop.points), source: 'openstreetmap' };
-      else if (loop === undefined && old.outline) outline = old.outline;
+      if (loop) outline = { ...toSvgPath(loop.points), source: 'openstreetmap', v: OUTLINE_VERSION };
+      else if (loop === undefined && old.outline?.v === OUTLINE_VERSION) outline = old.outline;
     }
   }
   const f1len = outline?.source === 'f1-circuits' ? (await f1Outline(g))?.length : null;

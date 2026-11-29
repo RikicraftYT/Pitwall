@@ -49,6 +49,26 @@
   }
   prune();
 
+  // Servizi con un limite di richieste al secondo (Jolpica: 4): le richieste si mettono in fila,
+  // una ogni `gap` millisecondi; se il servizio rifiuta per troppe richieste (429) si riprova una volta
+  const lanes = {};
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  async function waitTurn(lane, gap) {
+    const now = Date.now();
+    const at = Math.max(now, lanes[lane] || 0);
+    lanes[lane] = at + gap;
+    if (at > now) await sleep(at - now);
+  }
+  async function fetchPolite(url, opts = {}) {
+    const { lane, gap = 300, ...fetchOptions } = opts;
+    for (let attempt = 0; ; attempt++) {
+      if (lane) await waitTurn(lane, gap);
+      const res = await fetch(url, fetchOptions);
+      if (res.status !== 429 || attempt >= 2) return res;
+      await sleep(1500 * (attempt + 1));
+    }
+  }
+
   // Ora in cui è stato scaricato ogni dato restituito (per "scaricati alle ...")
   const times = new WeakMap();
   const stamp = (data, t) => { if (data && typeof data === 'object') times.set(data, t); return data; };
@@ -66,7 +86,8 @@
      * Scarica un JSON usando la cache.
      * @param {string} url
      * @param {number} ttl  validità della copia salvata, in ms
-     * @param {object} [fetchOptions]  opzioni passate a fetch (es. { cache: 'no-cache' })
+     * @param {object} [fetchOptions]  opzioni passate a fetch (es. { cache: 'no-cache' });
+     *                                 lane/gap: richieste in fila per i servizi con un limite al secondo
      */
     async getJSON(url, ttl, fetchOptions) {
       const key = PREFIX + url;
@@ -74,7 +95,7 @@
       if (cached && Date.now() - cached.t < ttl) return stamp(cached.d, cached.t);
 
       try {
-        const res = await fetch(url, fetchOptions);
+        const res = await fetchPolite(url, fetchOptions);
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
         const isEmpty = Array.isArray(data) && data.length === 0;

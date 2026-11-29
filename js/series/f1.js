@@ -297,12 +297,14 @@
 
     // Andamento del Mondiale piloti: punti gara per gara (non indispensabile: se manca, niente grafico)
     const cal = await getCalendar().catch(() => null);
-    const progress = await f1Progress(season, cal).catch(err => { console.warn('[F1] andamento non disponibile', err); return null; });
+    let progressError = false;
+    const progress = await f1Progress(season, cal).catch(err => { console.warn('[F1] andamento non disponibile', err); progressError = true; return null; });
 
     return {
       season,
       includes,
       progress,
+      progressError,
       tables: [
         {
           id: 'drivers', label: 'Piloti',

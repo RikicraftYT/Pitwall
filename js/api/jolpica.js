@@ -9,7 +9,8 @@
 
 (function () {
   const BASE = Paddock.config.endpoints.jolpica;
-  const { getJSON } = Paddock.cache;
+  // Jolpica accetta al massimo 4 richieste al secondo: in fila, una ogni 300 ms
+  const getJSON = (url, ttl) => Paddock.cache.getJSON(url, ttl, { lane: 'jolpica', gap: 300 });
 
   Paddock.api.jolpica = {
     /** Calendario della stagione in corso */

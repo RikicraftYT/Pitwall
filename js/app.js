@@ -563,6 +563,7 @@
       champion: !!champions[t.id],
       summary, progress,
       chart: !!(entries?.length && st.progress.rounds.length > 1),
+      chartError: !st.progress && st.progressError,
       riderHref: progress ? name => Route.rider(id, name) : null,
       showAll: !!state.showAll[`${id}:${t.id}`],
       source: st.source,

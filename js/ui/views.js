@@ -657,7 +657,8 @@
       const chart = o.chart ? `
         <figure class="card progress" aria-label="Andamento dei punti dei primi quattro, gara per gara">
           <div class="progress-chart" data-chart="${esc(t.id)}"></div>
-        </figure>` : '';
+        </figure>` : o.chartError ? `
+        <div class="card">${this.message('Andamento non disponibile', 'Il servizio dei dati non ha risposto. Tocca Aggiorna in alto per riprovare.')}</div>` : '';
 
       return `
         <div class="page-head">

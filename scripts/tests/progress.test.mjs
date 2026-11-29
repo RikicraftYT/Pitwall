@@ -36,3 +36,15 @@ test('Superbike: punti dalla tabella del regolamento', () => {
   assert.equal(pointsOf({ pos: 1, out: true }, 'race', true), 0);
   assert.equal(pointsOf({ pos: 1, points: 12.5 }, 'race', false), 12.5);
 });
+
+test('squadre (somma) e costruttori (solo il meglio piazzato)', async () => {
+  const { buildTotals } = await import('../lib/progress.mjs');
+  const r = (pos, name, team, maker, points) => ({ pos, name, team, maker, points });
+  const rounds = [{ round: 1, id: 'A', name: 'A', sessions: [
+    { label: 'Gara', kind: 'race', rows: [r(1, 'Uno', 'T1', 'M1', 25), r(2, 'Due', 'T1', 'M1', 20), r(3, 'Tre', 'T2', 'M2', 16)] },
+  ] }];
+  const teams = Object.fromEntries(buildTotals(rounds, x => x.team, 'sum').map(g => [g.name, g.points]));
+  assert.deepEqual(teams, { T1: 45, T2: 16 });
+  const makers = Object.fromEntries(buildTotals(rounds, x => x.maker, 'best').map(g => [g.name, g.points]));
+  assert.deepEqual(makers, { M1: 25, M2: 16 });
+});

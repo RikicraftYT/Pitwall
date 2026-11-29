@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { motogpCalendar, motogpResultsReader, motogpStandings, motogpTeams, motogpConstructors } from './sources/motogp.mjs';
 import { makerColor } from './lib/format.mjs';
 import { chooseSeason } from './lib/season.mjs';
-import { buildProgress } from './lib/progress.mjs';
+import { buildProgress, buildTotals } from './lib/progress.mjs';
 import { sbkCalendar, sbkResultsReader, sbkStandings } from './sources/sbk.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -284,6 +284,22 @@ async function updateSeries(id, def, prev = {}) {
 
   /* Andamento del Mondiale piloti (grafico e scheda del pilota nell'app) */
   const progress = buildProgress(progressRounds, id === 'sbk');
+  // Squadre e costruttori, con le stesse regole delle classifiche del Mondiale (SBK: la fonte non dice
+  // che moto guida ogni pilota, quindi niente andamento per le case)
+  progress.groups = {};
+  const officialTables = (await readJSON(standingsPath))?.tables || [];
+  const officialOf = tid => officialTables.find(t => t.id === tid)?.rows || [];
+  if (teamOf && id !== 'sbk') {
+    // Il nome della squadra nelle gare cambia con gli sponsor ("Trackhouse MotoGP Team" →
+    // "SuperFile Trackhouse MotoGP Team"): si abbina alla squadra del Mondiale con più parole in comune
+    const official = officialOf('teams');
+    const keyOf = row => matchName(teamOf(row.team)?.name || row.team, official.map(r => r.name));
+    progress.groups.teams = alignToOfficial(buildTotals(progressRounds, keyOf, 'sum'), official, log, 'squadre');
+  }
+  if (def.constructors) {
+    progress.groups.constructors = alignToOfficial(buildTotals(progressRounds, row => row.maker || null, 'best'), officialOf('constructors'), log, 'costruttori')
+      .map(g => ({ ...g, color: makerColor(g.name) || g.color }));
+  }
 
   // Controllo: i punti sommati gara per gara coincidono con la classifica ufficiale?
   // Se sì, la classifica contiene esattamente le gare di cui abbiamo i risultati: l'app lo usa
@@ -306,6 +322,44 @@ async function updateSeries(id, def, prev = {}) {
     now > new Date(s.start).getTime() - 36 * 3600e3 && now < new Date(s.end).getTime() + 24 * 3600e3));
   // Somme diverse dalla classifica ufficiale: al prossimo giro si ricontrollano le ultime gare
   return { active, standingsAt, recheck: !!(official.length && wrong.length) };
+}
+
+/* ---------------- Andamento di squadre e costruttori ---------------- */
+
+const NAME_STOP = new Set(['team', 'racing', 'motogp', 'moto2', 'moto3', 'gp', 'the', 'factory']);
+const nameWords = s => new Set(String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+  .split(/[^a-z0-9]+/).filter(w => w.length > 1 && !NAME_STOP.has(w)));
+
+/** Il nome del Mondiale con più parole in comune (a pari merito o senza parole in comune: il nome com'è) */
+function matchName(name, officials) {
+  if (officials.includes(name)) return name;
+  const w = nameWords(name);
+  const scored = officials.map(o => ({ o, n: [...nameWords(o)].filter(x => w.has(x)).length })).sort((a, b) => b.n - a.n);
+  return scored[0]?.n > 0 && scored[0].n !== scored[1]?.n ? scored[0].o : name;
+}
+
+/**
+ * Allinea l'andamento al totale ufficiale. Piccole differenze (fino al 5%) vengono da piloti
+ * sostitutivi o wildcard che le classifiche di gara attribuiscono a un'altra squadra: la curva
+ * si riporta in proporzione sul totale ufficiale. Differenze più grandi: la squadra non si
+ * disegna (meglio niente linea che una linea sbagliata). Chi non è nel Mondiale (wildcard) si toglie.
+ */
+function alignToOfficial(groups, official, log, what) {
+  const out = [];
+  for (const g of groups) {
+    const o = official.find(r => r.name === g.name);
+    if (!o) continue;
+    const target = Number(o.points) || 0;
+    if (Math.abs(g.points - target) < 0.01) { out.push(g); continue; }
+    const diff = Math.abs(g.points - target) / Math.max(target, 1);
+    if (diff <= 0.05 && g.points > 0) {
+      const k = target / g.points;
+      out.push({ ...g, points: target, cum: g.cum.map(v => Math.round(v * k * 10) / 10), aligned: true });
+    } else {
+      log(`andamento ${what}: ${g.name} ${g.points} punti, nel Mondiale ${target}: non si disegna`);
+    }
+  }
+  return out;
 }
 
 /* ---------------- Stato del robot (data/status.json) ---------------- */

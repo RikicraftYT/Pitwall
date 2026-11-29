@@ -70,5 +70,36 @@
     };
   }
 
-  Paddock.progress = { build: buildProgress, pointsOf };
+  /**
+   * Andamento di squadre o costruttori: punti progressivi round per round.
+   * @param keyOf riga -> nome della squadra o del costruttore (come nella classifica del Mondiale)
+   * @param mode  'sum': somma dei punti di tutti i suoi piloti (squadre MotoGP, costruttori F1);
+   *              'best': solo il pilota meglio piazzato in ogni gara (costruttori MotoGP)
+   * @returns [{ name, color, points, cum }] dal primo all'ultimo
+   */
+  function buildTotals(rounds, keyOf, mode = 'sum', useTable = false) {
+    const done = rounds.filter(r => r.sessions.some(s => s.rows?.length));
+    const all = new Map();
+    done.forEach((round, i) => {
+      round.sessions.forEach(s => {
+        const best = new Map();
+        for (const row of s.rows || []) {
+          const k = keyOf(row);
+          if (!k) continue;
+          if (!all.has(k)) all.set(k, { name: k, color: row.color || null, total: 0, cum: [] });
+          const pts = pointsOf(row, s.kind, useTable);
+          if (mode === 'best') best.set(k, Math.max(best.get(k) || 0, pts));
+          else all.get(k).total += pts;
+        }
+        for (const [k, pts] of best) all.get(k).total += pts;
+      });
+      for (const g of all.values()) g.cum[i] = Math.round(g.total * 10) / 10;
+    });
+    for (const g of all.values()) for (let i = 0; i < done.length; i++) if (g.cum[i] == null) g.cum[i] = 0;
+    return [...all.values()]
+      .map(({ total, ...g }) => ({ ...g, points: Math.round(total * 10) / 10 }))
+      .sort((a, b) => b.points - a.points);
+  }
+
+  Paddock.progress = { build: buildProgress, totals: buildTotals, pointsOf };
 })();

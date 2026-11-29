@@ -78,6 +78,13 @@ for (const id of SERIES) {
       assert.equal(r.res.length, pr.rounds.length, `${r.name}: risultati incompleti`);
       assert.ok(r.cum.every((v, i) => Number.isFinite(v) && (i === 0 || v >= r.cum[i - 1])), `${r.name}: punti progressivi non crescenti`);
     }
+    // Squadre e costruttori: stessa lunghezza dei round, punti che non calano
+    for (const [tid, list] of Object.entries(pr.groups || {})) {
+      for (const g of list) {
+        assert.equal(g.cum.length, pr.rounds.length, `${tid} ${g.name}: andamento incompleto`);
+        assert.ok(g.cum.every((v, i) => Number.isFinite(v) && (i === 0 || v >= g.cum[i - 1])), `${tid} ${g.name}: punti non crescenti`);
+      }
+    }
     // Gare già in classifica: "weekend:sessione", o null se le somme non coincidono con la classifica
     if (pr.includes != null) assert.ok(Array.isArray(pr.includes) && pr.includes.every(x => /^[^:]+:[A-Z0-9]+$/.test(x)), 'includes non valido');
   });

@@ -399,14 +399,18 @@
      *   due compagni di squadra (colori uguali o quasi) si distinguono con la linea tratteggiata.
      * - Passando sopra (o toccando): linea verticale e punti sul round; i valori compaiono
      *   nel pannello sotto il grafico, che non copre mai le linee. Senza puntare: l'ultimo round.
+     * @param rounds    i round corsi [{ round, id, name }]
+     * @param entries   piloti, squadre o costruttori [{ name, color, cum }]
      * @param rows      i primi della classifica [{ name, color }]
      * @param roundName i -> nome breve del round (es. "Spagna")
+     * @param people    true per i piloti (in fondo alle linee il cognome), false per squadre e costruttori
      */
-    drawProgress(el, progress, rows, roundName = i => progress.rounds[i].name) {
+    drawProgress(el, rounds, entries, rows, roundName = i => rounds[i].name, people = true) {
+      const progress = { rounds };
       const W = Math.round(el.clientWidth);
       if (!W) return;
       const series = rows.map(r => {
-        const p = progress.riders.find(x => x.name === r.name);
+        const p = entries.find(x => x.name === r.name);
         return p ? { ...p, color: r.color || p.color } : null;
       }).filter(Boolean).slice(0, 4);
       const n = progress.rounds.length;
@@ -418,8 +422,12 @@
       // Stesso colore (o quasi) di uno già usato: linea tratteggiata
       series.forEach((s, k) => { s.dashed = series.slice(0, k).some(o => colorDistance(o.stroke, s.stroke) < 60); });
 
-      const surname = s => s.name.split(' ').slice(-1)[0];
-      const H = 200, m = { t: 10, r: Math.max(56, Math.max(...series.map(s => surname(s).length)) * 7 + 18), b: 24, l: 34 };
+      // In fondo alle linee: cognome del pilota, o nome breve della squadra
+      const surname = s => people ? s.name.split(' ').slice(-1)[0] : U.shortTeam(s.name);
+      // Etichette in fondo alle linee: per le squadre (nomi lunghi) solo se c'è spazio,
+      // altrimenti bastano il pannello sotto il grafico, il colore e il tratteggio
+      const ends_ = people || W >= 560;
+      const H = 200, m = { t: 10, r: ends_ ? Math.max(56, Math.max(...series.map(s => surname(s).length)) * 7 + 18) : 12, b: 24, l: 34 };
       const top = Math.max(...series.flatMap(s => s.cum));
       const step = [10, 20, 25, 50, 100, 200, 250].find(v => top / v <= 5) || 500;
       const maxY = Math.max(step, Math.ceil(top / step) * step);
@@ -440,7 +448,7 @@
       // Cognomi in fondo alle linee, distanziati perché non si sovrappongano
       const ends = series.map(s => ({ s, y: y(s.cum[n - 1]) })).sort((a, b) => a.y - b.y);
       for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 14);
-      const labels = ends.map(e => `<text class="end" x="${W - m.r + 8}" y="${e.y + 4}">${esc(surname(e.s))}</text>`).join('');
+      const labels = ends_ ? ends.map(e => `<text class="end" x="${W - m.r + 8}" y="${e.y + 4}">${esc(surname(e.s))}</text>`).join('') : '';
 
       const swatch = s => `<svg class="ro-swatch" viewBox="0 0 22 8" aria-hidden="true"><line x1="1" y1="4" x2="21" y2="4" stroke="${s.stroke}" stroke-width="3" stroke-linecap="round"${s.dashed ? ' stroke-dasharray="5 4"' : ''}/></svg>`;
 

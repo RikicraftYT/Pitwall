@@ -534,6 +534,8 @@
     const champions = Paddock.titles.champions(id, st, d);
     const contenders = Paddock.titles.contenders(id, st, d);
     const progress = first ? st.progress : null;
+    // Andamento: piloti per la prima classifica, squadre o costruttori per le altre (se calcolato)
+    const entries = first ? st.progress?.riders : st.progress?.groups?.[t.id];
     const season = d?.season || st.season || '';
 
     // In cima: il campione di questa classifica, o chi è ancora in corsa
@@ -560,7 +562,7 @@
       notices: healthNotices([id]),
       champion: !!champions[t.id],
       summary, progress,
-      chart: !!(progress && progress.rounds.length > 1),
+      chart: !!(entries?.length && st.progress.rounds.length > 1),
       riderHref: progress ? name => Route.rider(id, name) : null,
       showAll: !!state.showAll[`${id}:${t.id}`],
       source: st.source,
@@ -577,7 +579,8 @@
       const t = st.tables.find(x => x.id === el.dataset.chart);
       const weekends = current()?.weekends || [];
       const roundName = i => weekends.find(w => w.id === st.progress.rounds[i].id)?.country || st.progress.rounds[i].name;
-      if (t) V.drawProgress(el, st.progress, t.rows.slice(0, 4), roundName);
+      const entries = t === st.tables[0] ? st.progress.riders : st.progress.groups?.[t.id];
+      if (t && entries) V.drawProgress(el, st.progress.rounds, entries, t.rows.slice(0, 4), roundName, t === st.tables[0]);
     });
   }
 

@@ -11,3 +11,5 @@ vm.runInNewContext(readFileSync(new URL('../../js/core/progress.js', import.meta
 
 export const buildProgress = (rounds, useTable = false) => JSON.parse(JSON.stringify(ctx.Paddock.progress.build(rounds, useTable)));
 export const pointsOf = (...a) => ctx.Paddock.progress.pointsOf(...a);
+export const buildTotals = (rounds, keyOf, mode = 'sum', useTable = false) =>
+  JSON.parse(JSON.stringify(ctx.Paddock.progress.totals(rounds, keyOf, mode, useTable)));

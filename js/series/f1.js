@@ -356,7 +356,10 @@
         return { label: s.label, kind: s.kind, rows: list ? list.map(toRow) : undefined };
       }),
     }));
-    return Paddock.progress.build(rounds);
+    const progress = Paddock.progress.build(rounds);
+    // Costruttori: somma dei punti dei due piloti, come nella classifica
+    progress.groups = { constructors: Paddock.progress.totals(rounds, row => row.team || null, 'sum') };
+    return progress;
   }
 
   /* ---------------- Registrazione ---------------- */

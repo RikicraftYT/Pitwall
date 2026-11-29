@@ -3,6 +3,7 @@
  "sessions": {
   "FP1": {
    "final": true,
+   "v": 2,
    "source": "WorldSBK.com",
    "rows": [
     {
@@ -11,7 +12,9 @@
      "team": "Aruba.it Racing - Ducati",
      "color": "#C51E14",
      "value": "1:39.454",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -19,7 +22,9 @@
      "team": "Aruba.it Racing - Ducati",
      "color": "#C51E14",
      "value": "+0.243",
-     "out": false
+     "out": false,
+     "gapMs": 243,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -27,7 +32,9 @@
      "team": "ELF Marc VDS Racing Team",
      "color": null,
      "value": "+0.468",
-     "out": false
+     "out": false,
+     "gapMs": 468,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -35,7 +42,9 @@
      "team": "Team Goeleven",
      "color": null,
      "value": "+0.788",
-     "out": false
+     "out": false,
+     "gapMs": 788,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -43,7 +52,9 @@
      "team": "bimota by Kawasaki Racing Team",
      "color": "#C9C9C9",
      "value": "+0.962",
-     "out": false
+     "out": false,
+     "gapMs": 962,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -51,7 +62,9 @@
      "team": "Kawasaki WorldSBK Team",
      "color": "#5DBB46",
      "value": "+1.122",
-     "out": false
+     "out": false,
+     "gapMs": 1122,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -59,7 +72,9 @@
      "team": "ROKiT BMW Motorrad WorldSBK Team",
      "color": "#1C69D4",
      "value": "+1.139",
-     "out": false
+     "out": false,
+     "gapMs": 1139,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -67,7 +82,9 @@
      "team": "Barni Spark Racing Team",
      "color": null,
      "value": "+1.314",
-     "out": false
+     "out": false,
+     "gapMs": 1314,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -75,7 +92,9 @@
      "team": "MGM Optical Express Racing",
      "color": null,
      "value": "+1.428",
-     "out": false
+     "out": false,
+     "gapMs": 1428,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -83,7 +102,9 @@
      "team": "Pata Maxus Yamaha",
      "color": "#0033A0",
      "value": "+1.451",
-     "out": false
+     "out": false,
+     "gapMs": 1451,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -91,7 +112,9 @@
      "team": "bimota by Kawasaki Racing Team",
      "color": "#C9C9C9",
      "value": "+1.474",
-     "out": false
+     "out": false,
+     "gapMs": 1474,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -99,7 +122,9 @@
      "team": "Motocorsa Racing",
      "color": null,
      "value": "+1.507",
-     "out": false
+     "out": false,
+     "gapMs": 1507,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -107,7 +132,9 @@
      "team": "Pata Maxus Yamaha",
      "color": "#0033A0",
      "value": "+1.612",
-     "out": false
+     "out": false,
+     "gapMs": 1612,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -115,7 +142,9 @@
      "team": "Barni Spark Racing Team",
      "color": null,
      "value": "+1.758",
-     "out": false
+     "out": false,
+     "gapMs": 1758,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -123,7 +152,9 @@
      "team": "ROKiT BMW Motorrad WorldSBK Team",
      "color": "#1C69D4",
      "value": "+1.842",
-     "out": false
+     "out": false,
+     "gapMs": 1842,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -131,7 +162,9 @@
      "team": "GYTR GRT Yamaha WorldSBK Team",
      "color": "#0033A0",
      "value": "+1.907",
-     "out": false
+     "out": false,
+     "gapMs": 1907,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -139,7 +172,9 @@
      "team": "GYTR GRT Yamaha WorldSBK Team",
      "color": "#0033A0",
      "value": "+1.959",
-     "out": false
+     "out": false,
+     "gapMs": 1959,
+     "lapsBehind": 0
     },
     {
      "pos": 18,
@@ -147,7 +182,9 @@
      "team": "Motoxracing WorldSBK Team",
      "color": null,
      "value": "+2.017",
-     "out": false
+     "out": false,
+     "gapMs": 2017,
+     "lapsBehind": 0
     },
     {
      "pos": 19,
@@ -155,7 +192,9 @@
      "team": "Superbike Advocates",
      "color": null,
      "value": "+2.036",
-     "out": false
+     "out": false,
+     "gapMs": 2036,
+     "lapsBehind": 0
     },
     {
      "pos": 20,
@@ -163,7 +202,9 @@
      "team": "Motoxracing WorldSBK Team",
      "color": null,
      "value": "+2.612",
-     "out": false
+     "out": false,
+     "gapMs": 2612,
+     "lapsBehind": 0
     },
     {
      "pos": 21,
@@ -171,7 +212,9 @@
      "team": "Honda HRC",
      "color": "#D01012",
      "value": "+2.947",
-     "out": false
+     "out": false,
+     "gapMs": 2947,
+     "lapsBehind": 0
     },
     {
      "pos": 22,
@@ -179,12 +222,15 @@
      "team": "Honda HRC",
      "color": "#D01012",
      "value": "+3.971",
-     "out": false
+     "out": false,
+     "gapMs": 3971,
+     "lapsBehind": 0
     }
    ]
   },
   "FP2": {
    "final": true,
+   "v": 2,
    "source": "WorldSBK.com",
    "rows": [
     {
@@ -193,7 +239,9 @@
      "team": "Aruba.it Racing - Ducati",
      "color": "#C51E14",
      "value": "1:38.860",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -201,7 +249,9 @@
      "team": "Aruba.it Racing - Ducati",
      "color": "#C51E14",
      "value": "+0.103",
-     "out": false
+     "out": false,
+     "gapMs": 103,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -209,7 +259,9 @@
      "team": "ELF Marc VDS Racing Team",
      "color": null,
      "value": "+0.141",
-     "out": false
+     "out": false,
+     "gapMs": 141,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -217,7 +269,9 @@
      "team": "Team Goeleven",
      "color": null,
      "value": "+0.437",
-     "out": false
+     "out": false,
+     "gapMs": 437,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -225,7 +279,9 @@
      "team": "Motocorsa Racing",
      "color": null,
      "value": "+0.522",
-     "out": false
+     "out": false,
+     "gapMs": 522,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -233,7 +289,9 @@
      "team": "Barni Spark Racing Team",
      "color": null,
      "value": "+0.621",
-     "out": false
+     "out": false,
+     "gapMs": 621,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -241,7 +299,9 @@
      "team": "Barni Spark Racing Team",
      "color": null,
      "value": "+0.665",
-     "out": false
+     "out": false,
+     "gapMs": 665,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -249,7 +309,9 @@
      "team": "bimota by Kawasaki Racing Team",
      "color": "#C9C9C9",
      "value": "+0.724",
-     "out": false
+     "out": false,
+     "gapMs": 724,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -257,7 +319,9 @@
      "team": "ROKiT BMW Motorrad WorldSBK Team",
      "color": "#1C69D4",
      "value": "+0.824",
-     "out": false
+     "out": false,
+     "gapMs": 824,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -265,7 +329,9 @@
      "team": "bimota by Kawasaki Racing Team",
      "color": "#C9C9C9",
      "value": "+0.939",
-     "out": false
+     "out": false,
+     "gapMs": 939,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -273,7 +339,9 @@
      "team": "MGM Optical Express Racing",
      "color": null,
      "value": "+0.955",
-     "out": false
+     "out": false,
+     "gapMs": 955,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -281,7 +349,9 @@
      "team": "Superbike Advocates",
      "color": null,
      "value": "+1.075",
-     "out": false
+     "out": false,
+     "gapMs": 1075,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -289,7 +359,9 @@
      "team": "Pata Maxus Yamaha",
      "color": "#0033A0",
      "value": "+1.114",
-     "out": false
+     "out": false,
+     "gapMs": 1114,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -297,7 +369,9 @@
      "team": "Kawasaki WorldSBK Team",
      "color": "#5DBB46",
      "value": "+1.131",
-     "out": false
+     "out": false,
+     "gapMs": 1131,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -305,7 +379,9 @@
      "team": "ROKiT BMW Motorrad WorldSBK Team",
      "color": "#1C69D4",
      "value": "+1.304",
-     "out": false
+     "out": false,
+     "gapMs": 1304,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -313,7 +389,9 @@
      "team": "Pata Maxus Yamaha",
      "color": "#0033A0",
      "value": "+1.394",
-     "out": false
+     "out": false,
+     "gapMs": 1394,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -321,7 +399,9 @@
      "team": "GYTR GRT Yamaha WorldSBK Team",
      "color": "#0033A0",
      "value": "+1.405",
-     "out": false
+     "out": false,
+     "gapMs": 1405,
+     "lapsBehind": 0
     },
     {
      "pos": 18,
@@ -329,7 +409,9 @@
      "team": "GYTR GRT Yamaha WorldSBK Team",
      "color": "#0033A0",
      "value": "+1.560",
-     "out": false
+     "out": false,
+     "gapMs": 1560,
+     "lapsBehind": 0
     },
     {
      "pos": 19,
@@ -337,7 +419,9 @@
      "team": "Motoxracing WorldSBK Team",
      "color": null,
      "value": "+1.941",
-     "out": false
+     "out": false,
+     "gapMs": 1941,
+     "lapsBehind": 0
     },
     {
      "pos": 20,
@@ -345,7 +429,9 @@
      "team": "Honda HRC",
      "color": "#D01012",
      "value": "+2.054",
-     "out": false
+     "out": false,
+     "gapMs": 2054,
+     "lapsBehind": 0
     },
     {
      "pos": 21,
@@ -353,7 +439,9 @@
      "team": "Motoxracing WorldSBK Team",
      "color": null,
      "value": "+2.228",
-     "out": false
+     "out": false,
+     "gapMs": 2228,
+     "lapsBehind": 0
     },
     {
      "pos": 22,
@@ -361,12 +449,15 @@
      "team": "Honda HRC",
      "color": "#D01012",
      "value": "+3.261",
-     "out": false
+     "out": false,
+     "gapMs": 3261,
+     "lapsBehind": 0
     }
    ]
   },
   "FP3": {
    "final": true,
+   "v": 2,
    "source": "WorldSBK.com",
    "rows": [
     {
@@ -375,7 +466,9 @@
      "team": "Aruba.it Racing - Ducati",
      "color": "#C51E14",
      "value": "1:38.339",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -383,7 +476,9 @@
      "team": "Aruba.it Racing - Ducati",
      "color": "#C51E14",
      "value": "+0.134",
-     "out": false
+     "out": false,
+     "gapMs": 134,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -391,7 +486,9 @@
      "team": "Team Goeleven",
      "color": null,
      "value": "+0.264",
-     "out": false
+     "out": false,
+     "gapMs": 264,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -399,7 +496,9 @@
      "team": "Barni Spark Racing Team",
      "color": null,
      "value": "+0.427",
-     "out": false
+     "out": false,
+     "gapMs": 427,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -407,7 +506,9 @@
      "team": "ELF Marc VDS Racing Team",
      "color": null,
      "value": "+0.617",
-     "out": false
+     "out": false,
+     "gapMs": 617,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -415,7 +516,9 @@
      "team": "ROKiT BMW Motorrad WorldSBK Team",
      "color": "#1C69D4",
      "value": "+0.647",
-     "out": false
+     "out": false,
+     "gapMs": 647,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -423,7 +526,9 @@
      "team": "bimota by Kawasaki Racing Team",
      "color": "#C9C9C9",
      "value": "+0.807",
-     "out": false
+     "out": false,
+     "gapMs": 807,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -431,7 +536,9 @@
      "team": "Pata Maxus Yamaha",
      "color": "#0033A0",
      "value": "+0.838",
-     "out": false
+     "out": false,
+     "gapMs": 838,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -439,7 +546,9 @@
      "team": "Motocorsa Racing",
      "color": null,
      "value": "+0.884",
-     "out": false
+     "out": false,
+     "gapMs": 884,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -447,7 +556,9 @@
      "team": "MGM Optical Express Racing",
      "color": null,
      "value": "+1.034",
-     "out": false
+     "out": false,
+     "gapMs": 1034,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -455,7 +566,9 @@
      "team": "GYTR GRT Yamaha WorldSBK Team",
      "color": "#0033A0",
      "value": "+1.150",
-     "out": false
+     "out": false,
+     "gapMs": 1150,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -463,7 +576,9 @@
      "team": "Barni Spark Racing Team",
      "color": null,
      "value": "+1.184",
-     "out": false
+     "out": false,
+     "gapMs": 1184,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -471,7 +586,9 @@
      "team": "ROKiT BMW Motorrad WorldSBK Team",
      "color": "#1C69D4",
      "value": "+1.194",
-     "out": false
+     "out": false,
+     "gapMs": 1194,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -479,7 +596,9 @@
      "team": "bimota by Kawasaki Racing Team",
      "color": "#C9C9C9",
      "value": "+1.245",
-     "out": false
+     "out": false,
+     "gapMs": 1245,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -487,7 +606,9 @@
      "team": "Kawasaki WorldSBK Team",
      "color": "#5DBB46",
      "value": "+1.310",
-     "out": false
+     "out": false,
+     "gapMs": 1310,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -495,7 +616,9 @@
      "team": "Pata Maxus Yamaha",
      "color": "#0033A0",
      "value": "+1.484",
-     "out": false
+     "out": false,
+     "gapMs": 1484,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -503,7 +626,9 @@
      "team": "Superbike Advocates",
      "color": null,
      "value": "+1.596",
-     "out": false
+     "out": false,
+     "gapMs": 1596,
+     "lapsBehind": 0
     },
     {
      "pos": 18,
@@ -511,7 +636,9 @@
      "team": "GYTR GRT Yamaha WorldSBK Team",
      "color": "#0033A0",
      "value": "+1.635",
-     "out": false
+     "out": false,
+     "gapMs": 1635,
+     "lapsBehind": 0
     },
     {
      "pos": 19,
@@ -519,7 +646,9 @@
      "team": "Motoxracing WorldSBK Team",
      "color": null,
      "value": "+2.131",
-     "out": false
+     "out": false,
+     "gapMs": 2131,
+     "lapsBehind": 0
     },
     {
      "pos": 20,
@@ -527,7 +656,9 @@
      "team": "Honda HRC",
      "color": "#D01012",
      "value": "+2.408",
-     "out": false
+     "out": false,
+     "gapMs": 2408,
+     "lapsBehind": 0
     },
     {
      "pos": 21,
@@ -535,7 +666,9 @@
      "team": "Motoxracing WorldSBK Team",
      "color": null,
      "value": "+2.471",
-     "out": false
+     "out": false,
+     "gapMs": 2471,
+     "lapsBehind": 0
     },
     {
      "pos": 22,
@@ -543,12 +676,15 @@
      "team": "Honda HRC",
      "color": "#D01012",
      "value": "+3.099",
-     "out": false
+     "out": false,
+     "gapMs": 3099,
+     "lapsBehind": 0
     }
    ]
   },
   "SP": {
    "final": true,
+   "v": 2,
    "source": "WorldSBK.com",
    "rows": [
     {
@@ -557,7 +693,9 @@
      "team": "Aruba.it Racing - Ducati",
      "color": "#C51E14",
      "value": "1:38.094",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0
     },
     {
      "pos": 2,
@@ -565,7 +703,9 @@
      "team": "Team Goeleven",
      "color": null,
      "value": "+0.608",
-     "out": false
+     "out": false,
+     "gapMs": 608,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -573,7 +713,9 @@
      "team": "Barni Spark Racing Team",
      "color": null,
      "value": "+0.625",
-     "out": false
+     "out": false,
+     "gapMs": 625,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -581,7 +723,9 @@
      "team": "ROKiT BMW Motorrad WorldSBK Team",
      "color": "#1C69D4",
      "value": "+0.773",
-     "out": false
+     "out": false,
+     "gapMs": 773,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -589,7 +733,9 @@
      "team": "Aruba.it Racing - Ducati",
      "color": "#C51E14",
      "value": "+0.784",
-     "out": false
+     "out": false,
+     "gapMs": 784,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -597,7 +743,9 @@
      "team": "Pata Maxus Yamaha",
      "color": "#0033A0",
      "value": "+0.822",
-     "out": false
+     "out": false,
+     "gapMs": 822,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -605,7 +753,9 @@
      "team": "ELF Marc VDS Racing Team",
      "color": null,
      "value": "+0.844",
-     "out": false
+     "out": false,
+     "gapMs": 844,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -613,7 +763,9 @@
      "team": "Motocorsa Racing",
      "color": null,
      "value": "+0.957",
-     "out": false
+     "out": false,
+     "gapMs": 957,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -621,7 +773,9 @@
      "team": "Barni Spark Racing Team",
      "color": null,
      "value": "+1.108",
-     "out": false
+     "out": false,
+     "gapMs": 1108,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -629,7 +783,9 @@
      "team": "bimota by Kawasaki Racing Team",
      "color": "#C9C9C9",
      "value": "+1.258",
-     "out": false
+     "out": false,
+     "gapMs": 1258,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -637,7 +793,9 @@
      "team": "MGM Optical Express Racing",
      "color": null,
      "value": "+1.323",
-     "out": false
+     "out": false,
+     "gapMs": 1323,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -645,7 +803,9 @@
      "team": "Kawasaki WorldSBK Team",
      "color": "#5DBB46",
      "value": "+1.325",
-     "out": false
+     "out": false,
+     "gapMs": 1325,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -653,7 +813,9 @@
      "team": "ROKiT BMW Motorrad WorldSBK Team",
      "color": "#1C69D4",
      "value": "+1.439",
-     "out": false
+     "out": false,
+     "gapMs": 1439,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -661,7 +823,9 @@
      "team": "GYTR GRT Yamaha WorldSBK Team",
      "color": "#0033A0",
      "value": "+1.508",
-     "out": false
+     "out": false,
+     "gapMs": 1508,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -669,7 +833,9 @@
      "team": "bimota by Kawasaki Racing Team",
      "color": "#C9C9C9",
      "value": "+1.512",
-     "out": false
+     "out": false,
+     "gapMs": 1512,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -677,7 +843,9 @@
      "team": "Superbike Advocates",
      "color": null,
      "value": "+1.814",
-     "out": false
+     "out": false,
+     "gapMs": 1814,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -685,7 +853,9 @@
      "team": "Pata Maxus Yamaha",
      "color": "#0033A0",
      "value": "+2.110",
-     "out": false
+     "out": false,
+     "gapMs": 2110,
+     "lapsBehind": 0
     },
     {
      "pos": 18,
@@ -693,7 +863,9 @@
      "team": "Motoxracing WorldSBK Team",
      "color": null,
      "value": "+2.246",
-     "out": false
+     "out": false,
+     "gapMs": 2246,
+     "lapsBehind": 0
     },
     {
      "pos": 19,
@@ -701,7 +873,9 @@
      "team": "GYTR GRT Yamaha WorldSBK Team",
      "color": "#0033A0",
      "value": "+2.296",
-     "out": false
+     "out": false,
+     "gapMs": 2296,
+     "lapsBehind": 0
     },
     {
      "pos": 20,
@@ -709,7 +883,9 @@
      "team": "Motoxracing WorldSBK Team",
      "color": null,
      "value": "+2.637",
-     "out": false
+     "out": false,
+     "gapMs": 2637,
+     "lapsBehind": 0
     },
     {
      "pos": 21,
@@ -717,7 +893,9 @@
      "team": "Honda HRC",
      "color": "#D01012",
      "value": "+2.961",
-     "out": false
+     "out": false,
+     "gapMs": 2961,
+     "lapsBehind": 0
     },
     {
      "pos": 22,
@@ -725,12 +903,15 @@
      "team": "Honda HRC",
      "color": "#D01012",
      "value": "+3.102",
-     "out": false
+     "out": false,
+     "gapMs": 3102,
+     "lapsBehind": 0
     }
    ]
   },
   "RC1": {
    "final": true,
+   "v": 2,
    "source": "WorldSBK.com",
    "rows": [
     {
@@ -739,7 +920,10 @@
      "team": "Aruba.it Racing - Ducati",
      "color": "#C51E14",
      "value": "34:48.413",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0,
+     "fastest": true
     },
     {
      "pos": 2,
@@ -747,7 +931,9 @@
      "team": "Aruba.it Racing - Ducati",
      "color": "#C51E14",
      "value": "+2.538",
-     "out": false
+     "out": false,
+     "gapMs": 2538,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -755,7 +941,9 @@
      "team": "ROKiT BMW Motorrad WorldSBK Team",
      "color": "#1C69D4",
      "value": "+12.584",
-     "out": false
+     "out": false,
+     "gapMs": 12584,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -763,7 +951,9 @@
      "team": "Barni Spark Racing Team",
      "color": null,
      "value": "+14.077",
-     "out": false
+     "out": false,
+     "gapMs": 14077,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -771,7 +961,9 @@
      "team": "Barni Spark Racing Team",
      "color": null,
      "value": "+15.032",
-     "out": false
+     "out": false,
+     "gapMs": 15032,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -779,7 +971,9 @@
      "team": "bimota by Kawasaki Racing Team",
      "color": "#C9C9C9",
      "value": "+15.781",
-     "out": false
+     "out": false,
+     "gapMs": 15781,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -787,7 +981,9 @@
      "team": "Pata Maxus Yamaha",
      "color": "#0033A0",
      "value": "+21.559",
-     "out": false
+     "out": false,
+     "gapMs": 21559,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -795,7 +991,9 @@
      "team": "Motocorsa Racing",
      "color": null,
      "value": "+23.775",
-     "out": false
+     "out": false,
+     "gapMs": 23775,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -803,7 +1001,9 @@
      "team": "ELF Marc VDS Racing Team",
      "color": null,
      "value": "+25.308",
-     "out": false
+     "out": false,
+     "gapMs": 25308,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -811,7 +1011,9 @@
      "team": "Pata Maxus Yamaha",
      "color": "#0033A0",
      "value": "+28.578",
-     "out": false
+     "out": false,
+     "gapMs": 28578,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -819,7 +1021,9 @@
      "team": "ROKiT BMW Motorrad WorldSBK Team",
      "color": "#1C69D4",
      "value": "+28.643",
-     "out": false
+     "out": false,
+     "gapMs": 28643,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -827,7 +1031,9 @@
      "team": "MGM Optical Express Racing",
      "color": null,
      "value": "+29.057",
-     "out": false
+     "out": false,
+     "gapMs": 29057,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -835,7 +1041,9 @@
      "team": "Kawasaki WorldSBK Team",
      "color": "#5DBB46",
      "value": "+29.063",
-     "out": false
+     "out": false,
+     "gapMs": 29063,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -843,7 +1051,9 @@
      "team": "Superbike Advocates",
      "color": null,
      "value": "+29.873",
-     "out": false
+     "out": false,
+     "gapMs": 29873,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -851,7 +1061,9 @@
      "team": "GYTR GRT Yamaha WorldSBK Team",
      "color": "#0033A0",
      "value": "+31.917",
-     "out": false
+     "out": false,
+     "gapMs": 31917,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -859,7 +1071,9 @@
      "team": "GYTR GRT Yamaha WorldSBK Team",
      "color": "#0033A0",
      "value": "+34.722",
-     "out": false
+     "out": false,
+     "gapMs": 34722,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -867,7 +1081,9 @@
      "team": "bimota by Kawasaki Racing Team",
      "color": "#C9C9C9",
      "value": "+37.186",
-     "out": false
+     "out": false,
+     "gapMs": 37186,
+     "lapsBehind": 0
     },
     {
      "pos": 18,
@@ -875,7 +1091,9 @@
      "team": "Motoxracing WorldSBK Team",
      "color": null,
      "value": "+52.606",
-     "out": false
+     "out": false,
+     "gapMs": 52606,
+     "lapsBehind": 0
     },
     {
      "pos": 19,
@@ -883,7 +1101,9 @@
      "team": "Honda HRC",
      "color": "#D01012",
      "value": "+55.393",
-     "out": false
+     "out": false,
+     "gapMs": 55393,
+     "lapsBehind": 0
     },
     {
      "pos": 20,
@@ -891,7 +1111,9 @@
      "team": "Motoxracing WorldSBK Team",
      "color": null,
      "value": "+61.515",
-     "out": false
+     "out": false,
+     "gapMs": 61515,
+     "lapsBehind": 0
     },
     {
      "pos": 21,
@@ -899,7 +1121,9 @@
      "team": "Honda HRC",
      "color": "#D01012",
      "value": "+67.187",
-     "out": false
+     "out": false,
+     "gapMs": 67187,
+     "lapsBehind": 0
     },
     {
      "pos": 22,
@@ -907,12 +1131,19 @@
      "team": "Team Goeleven",
      "color": null,
      "value": "Ritirato",
-     "out": true
+     "out": true,
+     "laps": 1
     }
-   ]
+   ],
+   "fastestLap": {
+    "name": "Nicolo Bulega",
+    "time": "1:38.783",
+    "lap": 2
+   }
   },
   "SPRC": {
    "final": true,
+   "v": 2,
    "source": "WorldSBK.com",
    "rows": [
     {
@@ -921,7 +1152,10 @@
      "team": "Aruba.it Racing - Ducati",
      "color": "#C51E14",
      "value": "13:10.468",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0,
+     "fastest": true
     },
     {
      "pos": 2,
@@ -929,7 +1163,9 @@
      "team": "Aruba.it Racing - Ducati",
      "color": "#C51E14",
      "value": "+0.894",
-     "out": false
+     "out": false,
+     "gapMs": 894,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -937,7 +1173,9 @@
      "team": "Team Goeleven",
      "color": null,
      "value": "+5.103",
-     "out": false
+     "out": false,
+     "gapMs": 5103,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -945,7 +1183,9 @@
      "team": "Barni Spark Racing Team",
      "color": null,
      "value": "+7.955",
-     "out": false
+     "out": false,
+     "gapMs": 7955,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -953,7 +1193,9 @@
      "team": "Barni Spark Racing Team",
      "color": null,
      "value": "+8.674",
-     "out": false
+     "out": false,
+     "gapMs": 8674,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -961,7 +1203,9 @@
      "team": "Motocorsa Racing",
      "color": null,
      "value": "+9.323",
-     "out": false
+     "out": false,
+     "gapMs": 9323,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -969,7 +1213,9 @@
      "team": "bimota by Kawasaki Racing Team",
      "color": "#C9C9C9",
      "value": "+10.263",
-     "out": false
+     "out": false,
+     "gapMs": 10263,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -977,7 +1223,9 @@
      "team": "Kawasaki WorldSBK Team",
      "color": "#5DBB46",
      "value": "+11.248",
-     "out": false
+     "out": false,
+     "gapMs": 11248,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -985,7 +1233,9 @@
      "team": "MGM Optical Express Racing",
      "color": null,
      "value": "+13.631",
-     "out": false
+     "out": false,
+     "gapMs": 13631,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -993,7 +1243,9 @@
      "team": "Pata Maxus Yamaha",
      "color": "#0033A0",
      "value": "+15.186",
-     "out": false
+     "out": false,
+     "gapMs": 15186,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -1001,7 +1253,9 @@
      "team": "GYTR GRT Yamaha WorldSBK Team",
      "color": "#0033A0",
      "value": "+15.513",
-     "out": false
+     "out": false,
+     "gapMs": 15513,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -1009,7 +1263,9 @@
      "team": "Superbike Advocates",
      "color": null,
      "value": "+15.742",
-     "out": false
+     "out": false,
+     "gapMs": 15742,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -1017,7 +1273,9 @@
      "team": "Pata Maxus Yamaha",
      "color": "#0033A0",
      "value": "+15.906",
-     "out": false
+     "out": false,
+     "gapMs": 15906,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -1025,7 +1283,9 @@
      "team": "GYTR GRT Yamaha WorldSBK Team",
      "color": "#0033A0",
      "value": "+17.333",
-     "out": false
+     "out": false,
+     "gapMs": 17333,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -1033,7 +1293,9 @@
      "team": "bimota by Kawasaki Racing Team",
      "color": "#C9C9C9",
      "value": "+17.738",
-     "out": false
+     "out": false,
+     "gapMs": 17738,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -1041,7 +1303,9 @@
      "team": "ROKiT BMW Motorrad WorldSBK Team",
      "color": "#1C69D4",
      "value": "+18.736",
-     "out": false
+     "out": false,
+     "gapMs": 18736,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -1049,7 +1313,9 @@
      "team": "Motoxracing WorldSBK Team",
      "color": null,
      "value": "+22.225",
-     "out": false
+     "out": false,
+     "gapMs": 22225,
+     "lapsBehind": 0
     },
     {
      "pos": 18,
@@ -1057,7 +1323,9 @@
      "team": "Motoxracing WorldSBK Team",
      "color": null,
      "value": "+22.241",
-     "out": false
+     "out": false,
+     "gapMs": 22241,
+     "lapsBehind": 0
     },
     {
      "pos": 19,
@@ -1065,7 +1333,9 @@
      "team": "Honda HRC",
      "color": "#D01012",
      "value": "+25.373",
-     "out": false
+     "out": false,
+     "gapMs": 25373,
+     "lapsBehind": 0
     },
     {
      "pos": 20,
@@ -1073,7 +1343,9 @@
      "team": "ELF Marc VDS Racing Team",
      "color": null,
      "value": "+26.333",
-     "out": false
+     "out": false,
+     "gapMs": 26333,
+     "lapsBehind": 0
     },
     {
      "pos": 21,
@@ -1081,7 +1353,9 @@
      "team": "Honda HRC",
      "color": "#D01012",
      "value": "+29.476",
-     "out": false
+     "out": false,
+     "gapMs": 29476,
+     "lapsBehind": 0
     },
     {
      "pos": 22,
@@ -1089,12 +1363,19 @@
      "team": "ROKiT BMW Motorrad WorldSBK Team",
      "color": "#1C69D4",
      "value": "Ritirato",
-     "out": true
+     "out": true,
+     "laps": 0
     }
-   ]
+   ],
+   "fastestLap": {
+    "name": "Nicolo Bulega",
+    "time": "1:38.230",
+    "lap": 3
+   }
   },
   "RC2": {
    "final": true,
+   "v": 2,
    "source": "WorldSBK.com",
    "rows": [
     {
@@ -1103,7 +1384,10 @@
      "team": "Aruba.it Racing - Ducati",
      "color": "#C51E14",
      "value": "34:39.980",
-     "out": false
+     "out": false,
+     "gapMs": 0,
+     "lapsBehind": 0,
+     "fastest": true
     },
     {
      "pos": 2,
@@ -1111,7 +1395,9 @@
      "team": "Aruba.it Racing - Ducati",
      "color": "#C51E14",
      "value": "+2.557",
-     "out": false
+     "out": false,
+     "gapMs": 2557,
+     "lapsBehind": 0
     },
     {
      "pos": 3,
@@ -1119,7 +1405,9 @@
      "team": "Barni Spark Racing Team",
      "color": null,
      "value": "+11.970",
-     "out": false
+     "out": false,
+     "gapMs": 11970,
+     "lapsBehind": 0
     },
     {
      "pos": 4,
@@ -1127,7 +1415,9 @@
      "team": "Team Goeleven",
      "color": null,
      "value": "+12.478",
-     "out": false
+     "out": false,
+     "gapMs": 12478,
+     "lapsBehind": 0
     },
     {
      "pos": 5,
@@ -1135,7 +1425,9 @@
      "team": "Kawasaki WorldSBK Team",
      "color": "#5DBB46",
      "value": "+24.903",
-     "out": false
+     "out": false,
+     "gapMs": 24903,
+     "lapsBehind": 0
     },
     {
      "pos": 6,
@@ -1143,7 +1435,9 @@
      "team": "ELF Marc VDS Racing Team",
      "color": null,
      "value": "+26.510",
-     "out": false
+     "out": false,
+     "gapMs": 26510,
+     "lapsBehind": 0
     },
     {
      "pos": 7,
@@ -1151,7 +1445,9 @@
      "team": "Motocorsa Racing",
      "color": null,
      "value": "+30.043",
-     "out": false
+     "out": false,
+     "gapMs": 30043,
+     "lapsBehind": 0
     },
     {
      "pos": 8,
@@ -1159,7 +1455,9 @@
      "team": "MGM Optical Express Racing",
      "color": null,
      "value": "+32.647",
-     "out": false
+     "out": false,
+     "gapMs": 32647,
+     "lapsBehind": 0
     },
     {
      "pos": 9,
@@ -1167,7 +1465,9 @@
      "team": "GYTR GRT Yamaha WorldSBK Team",
      "color": "#0033A0",
      "value": "+35.768",
-     "out": false
+     "out": false,
+     "gapMs": 35768,
+     "lapsBehind": 0
     },
     {
      "pos": 10,
@@ -1175,7 +1475,9 @@
      "team": "GYTR GRT Yamaha WorldSBK Team",
      "color": "#0033A0",
      "value": "+35.842",
-     "out": false
+     "out": false,
+     "gapMs": 35842,
+     "lapsBehind": 0
     },
     {
      "pos": 11,
@@ -1183,7 +1485,9 @@
      "team": "Barni Spark Racing Team",
      "color": null,
      "value": "+38.515",
-     "out": false
+     "out": false,
+     "gapMs": 38515,
+     "lapsBehind": 0
     },
     {
      "pos": 12,
@@ -1191,7 +1495,9 @@
      "team": "Pata Maxus Yamaha",
      "color": "#0033A0",
      "value": "+41.864",
-     "out": false
+     "out": false,
+     "gapMs": 41864,
+     "lapsBehind": 0
     },
     {
      "pos": 13,
@@ -1199,7 +1505,9 @@
      "team": "Motoxracing WorldSBK Team",
      "color": null,
      "value": "+52.263",
-     "out": false
+     "out": false,
+     "gapMs": 52263,
+     "lapsBehind": 0
     },
     {
      "pos": 14,
@@ -1207,7 +1515,9 @@
      "team": "Motoxracing WorldSBK Team",
      "color": null,
      "value": "+52.506",
-     "out": false
+     "out": false,
+     "gapMs": 52506,
+     "lapsBehind": 0
     },
     {
      "pos": 15,
@@ -1215,7 +1525,9 @@
      "team": "Honda HRC",
      "color": "#D01012",
      "value": "+53.113",
-     "out": false
+     "out": false,
+     "gapMs": 53113,
+     "lapsBehind": 0
     },
     {
      "pos": 16,
@@ -1223,7 +1535,9 @@
      "team": "Honda HRC",
      "color": "#D01012",
      "value": "+63.573",
-     "out": false
+     "out": false,
+     "gapMs": 63573,
+     "lapsBehind": 0
     },
     {
      "pos": 17,
@@ -1231,7 +1545,8 @@
      "team": "bimota by Kawasaki Racing Team",
      "color": "#C9C9C9",
      "value": "Ritirato",
-     "out": true
+     "out": true,
+     "laps": 7
     },
     {
      "pos": 18,
@@ -1239,7 +1554,8 @@
      "team": "Superbike Advocates",
      "color": null,
      "value": "Ritirato",
-     "out": true
+     "out": true,
+     "laps": 5
     },
     {
      "pos": 19,
@@ -1247,7 +1563,8 @@
      "team": "bimota by Kawasaki Racing Team",
      "color": "#C9C9C9",
      "value": "Ritirato",
-     "out": true
+     "out": true,
+     "laps": 3
     },
     {
      "pos": 20,
@@ -1255,10 +1572,16 @@
      "team": "Pata Maxus Yamaha",
      "color": "#0033A0",
      "value": "Ritirato",
-     "out": true
+     "out": true,
+     "laps": 1
     }
-   ]
+   ],
+   "fastestLap": {
+    "name": "Nicolo Bulega",
+    "time": "1:38.569",
+    "lap": 2
+   }
   }
  },
- "updatedAt": "2026-10-28T17:36:29.244Z"
+ "updatedAt": "2026-11-29T16:30:18.426Z"
 }

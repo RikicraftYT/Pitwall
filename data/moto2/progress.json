@@ -5675,5 +5675,29 @@
    "points": 0
   }
  ],
- "updatedAt": "2026-11-29T16:16:25.177Z"
+ "includes": [
+  "2026-THA:RAC",
+  "2026-BRA:RAC",
+  "2026-USA:RAC",
+  "2026-SPA:RAC",
+  "2026-FRA:RAC",
+  "2026-CAT:RAC",
+  "2026-ITA:RAC",
+  "2026-HUN:RAC",
+  "2026-CZE:RAC",
+  "2026-NED:RAC",
+  "2026-GER:RAC",
+  "2026-GBR:RAC",
+  "2026-ARA:RAC",
+  "2026-RSM:RAC",
+  "2026-AUT:RAC",
+  "2026-JPN:RAC",
+  "2026-INA:RAC",
+  "2026-AUS:RAC",
+  "2026-MAL:RAC",
+  "2026-QAT:RAC",
+  "2026-POR:RAC",
+  "2026-VAL:RAC"
+ ],
+ "updatedAt": "2026-11-29T16:29:08.424Z"
 }

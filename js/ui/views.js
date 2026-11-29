@@ -351,6 +351,123 @@
         <ol class="list season-list" aria-labelledby="season-title">${items}</ol>`;
     },
 
+    /* ---------------- Mondiale: titolo, andamento, pilota ---------------- */
+
+    /** "In corsa per il titolo": chi può ancora raggiungere il primo */
+    titleRace(c) {
+      const what = [c.races ? `${c.races} ${c.races === 1 ? 'gara' : 'gare'}` : '', c.sprints ? `${c.sprints} ${c.sprints === 1 ? 'sprint' : 'sprint'}` : '']
+        .filter(Boolean).join(' e ');
+      const last = n => esc(String(n).split(' ').slice(-1)[0]);
+      return `
+        <div class="title-race">
+          <p class="tr-head">In corsa per il titolo</p>
+          <p class="tr-list">${c.list.map(x => `<span><b>${last(x.name)}</b> <span class="muted">a −${U.points(x.behind)}</span></span>`).join('')}</p>
+          <p class="tr-left">Restano ${U.points(c.points)} punti in palio: ${what}.</p>
+        </div>`;
+    },
+
+    /**
+     * Grafico dell'andamento: punti progressivi dei primi 4, gara per gara.
+     * Si disegna dopo che la pagina è a schermo, alla larghezza vera del riquadro.
+     * Colori: 4 posizioni fisse di una palette validata per daltonici (--c1..--c4),
+     * non i colori delle squadre (due compagni avrebbero lo stesso colore).
+     */
+    drawProgress(el, progress, names) {
+      const W = Math.round(el.clientWidth);
+      if (!W) return;
+      const series = names.map(n => progress.riders.find(r => r.name === n)).filter(Boolean).slice(0, 4);
+      const n = progress.rounds.length;
+      if (n < 2 || series.length < 2) { el.closest('.progress').hidden = true; return; }
+
+      const surname = s => s.name.split(' ').slice(-1)[0];
+      // Margine destro per le etichette in fondo alle linee: quanto il cognome più lungo
+      const H = 210, m = { t: 10, r: Math.max(64, Math.max(...series.map(s => surname(s).length)) * 7.4 + 24), b: 24, l: 36 };
+      const top = Math.max(...series.flatMap(s => s.cum));
+      const step = [10, 20, 25, 50, 100, 200, 250].find(x => top / x <= 5) || 500;
+      const maxY = Math.max(step, Math.ceil(top / step) * step);
+      const x = i => m.l + i * (W - m.l - m.r) / (n - 1);
+      const y = v => m.t + (1 - v / maxY) * (H - m.t - m.b);
+
+      const grid = [];
+      for (let v = 0; v <= maxY; v += step) {
+        grid.push(`<line class="grid" x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}"/><text class="axis" x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`);
+      }
+      const every = Math.ceil(n / 6);
+      // Numeri dei round sull'asse: uno ogni tanto, più l'ultimo (senza toccare il precedente)
+      const xs = progress.rounds.map((r, i) => ((i % every === 0 && n - 1 - i >= every / 2) || i === n - 1)
+        ? `<text class="axis" x="${x(i)}" y="${H - 6}" text-anchor="middle">${r.round}</text>` : '').join('');
+
+      const lines = series.map((s, k) =>
+        `<path class="line" style="stroke:var(--c${k + 1})" d="M${s.cum.map((v, i) => `${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join('L')}"/>`).join('');
+
+      // Etichette in fondo alle linee: cognome, distanziate perché non si sovrappongano
+      const ends = series.map((s, k) => ({ k, label: surname(s), y: y(s.cum[n - 1]) })).sort((a, b) => a.y - b.y);
+      for (let i = 1; i < ends.length; i++) ends[i].y = Math.max(ends[i].y, ends[i - 1].y + 14);
+      const labels = ends.map(e => `<text class="end" x="${W - m.r + 6}" y="${e.y + 4}"><tspan class="dot" style="fill:var(--c${e.k + 1})">●</tspan> ${esc(e.label)}</text>`).join('');
+
+      el.innerHTML = `
+        <svg width="${W}" height="${H}" role="img" aria-label="${esc('Punti dopo ogni round: ' + series.map(s => `${s.name} ${U.points(s.cum[n - 1])}`).join(', '))}">
+          ${grid.join('')}${xs}${lines}${labels}
+          <line class="cross" y1="${m.t}" y2="${H - m.b}" hidden/>
+          ${series.map((s, k) => `<circle class="hover-dot" r="4" style="fill:var(--c${k + 1})" hidden/>`).join('')}
+          <rect class="hit" x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H}"/>
+        </svg>
+        <div class="chart-tip" hidden></div>
+        <p class="chart-legend">${series.map((s, k) => `<span><i style="background:var(--c${k + 1})"></i>${esc(s.name)}</span>`).join('')}</p>
+        <p class="chart-axis-note">Punti dopo ogni round</p>`;
+
+      // Passando sopra (o toccando): linea verticale e punti di quel round
+      const svg = el.querySelector('svg'), cross = el.querySelector('.cross'), tip = el.querySelector('.chart-tip');
+      const dots = [...el.querySelectorAll('.hover-dot')];
+      const show = ev => {
+        const r = svg.getBoundingClientRect();
+        const i = Math.max(0, Math.min(n - 1, Math.round((ev.clientX - r.left - m.l) / ((W - m.l - m.r) / (n - 1)))));
+        cross.setAttribute('x1', x(i)); cross.setAttribute('x2', x(i)); cross.hidden = false;
+        dots.forEach((d, k) => { d.setAttribute('cx', x(i)); d.setAttribute('cy', y(series[k].cum[i])); d.hidden = false; });
+        const rows = series.map((s, k) => ({ s, k, v: s.cum[i] })).sort((a, b) => b.v - a.v);
+        tip.innerHTML = `<b>${progress.rounds[i].round}. ${esc(progress.rounds[i].name)}</b>` +
+          rows.map(o => `<span><i style="background:var(--c${o.k + 1})"></i>${esc(surname(o.s))} <b>${U.points(o.v)}</b></span>`).join('');
+        tip.hidden = false;
+        const left = Math.min(Math.max(x(i) - tip.offsetWidth / 2, 0), W - tip.offsetWidth);
+        tip.style.left = left + 'px';
+      };
+      const hide = () => { cross.hidden = true; dots.forEach(d => { d.hidden = true; }); tip.hidden = true; };
+      svg.addEventListener('pointermove', show);
+      svg.addEventListener('pointerdown', show);
+      svg.addEventListener('pointerleave', hide);
+    },
+
+    /** Scheda del pilota: risultati gara per gara */
+    riderSheet(p, row, rounds, weekendOf) {
+      const cell = r => r.p == null ? '<span class="muted">–</span>' : r.p === 'R' ? '<span class="muted">Rit.</span>' : r.p <= 3 ? `<b>${r.p}°</b>` : `${r.p}°`;
+      const list = rounds.map((rd, i) => {
+        const res = p.res[i] || [];
+        return `<li>
+          <span class="rs-flag" aria-hidden="true">${weekendOf(rd.id)?.flag || ''}</span>
+          <span class="rs-name">${esc(weekendOf(rd.id)?.country || rd.name)}</span>
+          <span class="rs-res">${res.map(r => `<span><small>${esc(r.l)}</small> ${cell(r)}</span>`).join('')}</span>
+          <span class="rs-pts">${U.points(p.cum[i])}</span>
+        </li>`;
+      }).reverse().join('');
+      return `
+        <div class="sheet-head">
+          <h2 id="rider-title">${esc(p.name)}</h2>
+          <button type="button" class="icon-btn" data-close aria-label="Chiudi">✕</button>
+        </div>
+        <div class="circuit-body">
+          <p class="rider-team">${esc(U.shortTeam(row?.team || p.team))}</p>
+          <dl class="facts facts-4">
+            <div><dt>Posizione</dt><dd>${esc(row?.pos ?? '–')}°</dd></div>
+            <div><dt>Punti</dt><dd>${U.points(row?.points ?? p.points)}</dd></div>
+            <div><dt>Vittorie</dt><dd>${p.wins}</dd></div>
+            <div><dt>Podi</dt><dd>${p.podiums}</dd></div>
+          </dl>
+          <h3 class="group-head">Gara per gara</h3>
+          <ol class="rider-rounds" reversed>${list}</ol>
+          <p class="circuit-sources">Ultimo round in alto. A destra i punti in classifica dopo il round.</p>
+        </div>`;
+    },
+
     /* ---------------- Scheda del circuito ---------------- */
 
     circuitSheet(c) {
@@ -472,7 +589,9 @@
 
     /* ---------------- Classifica mondiale ---------------- */
 
-    standings({ series, season, tables, source, updatedAt, active, notices, champions = {} }) {
+    standings({ series, season, tables, source, updatedAt, active, notices, champions = {}, contenders = {}, progress = null }) {
+      // Vittorie e podi dei piloti (dall'andamento gara per gara), per la prima tabella
+      const stats = new Map((progress?.riders || []).map(r => [r.name, r]));
       const tabs = tables.length > 1
         ? `<div class="seg seg-sub standings-tabs" role="group" aria-label="Tipo di classifica">
              ${this.seg(tables.map(t => ({ id: t.id, label: t.label })), active, 'table')}
@@ -486,16 +605,30 @@
           // Campione già matematico: riga in oro con la corona
           const champ = i === 0 && champions[t.id];
           const cls = [Number(r.pos) <= 3 ? 'podium' : '', champ ? 'champion' : ''].filter(Boolean).join(' ');
+          // Prima tabella (piloti): vittorie, podi e scheda del pilota
+          const p = t === tables[0] ? stats.get(r.name) : null;
+          const record = p && (p.wins || p.podiums)
+            ? `<small class="record">${p.wins ? `${p.wins} ${p.wins === 1 ? 'vittoria' : 'vittorie'}` : ''}${p.wins && p.podiums ? ' · ' : ''}${p.podiums ? `${p.podiums} ${p.podiums === 1 ? 'podio' : 'podi'}` : ''}</small>` : '';
+          const nameHtml = `${champ ? CROWN : ''}${esc(r.name)}${champ ? `<span class="sr-only">, campione del mondo ${esc(season)}</span>` : ''}`;
+          const name = p
+            ? `<button type="button" class="rider-btn" data-rider="${esc(r.name)}" aria-haspopup="dialog"><b>${nameHtml}</b></button>`
+            : `<b>${nameHtml}</b>`;
           return `
           <tr${cls ? ` class="${cls}"` : ''}>
             <td class="pos">${esc(r.pos)}</td>
-            <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}><b>${champ ? CROWN : ''}${esc(r.name)}${champ ? `<span class="sr-only">, campione del mondo ${esc(season)}</span>` : ''}</b>${champ ? `<span class="champ-label" aria-hidden="true">Campione del mondo</span>` : ''}${r.team ? `<small>${esc(U.shortTeam(r.team))}</small>` : ''}</td>
+            <td class="who"${r.color ? ` style="--team:${esc(r.color)}"` : ''}>${name}${champ ? `<span class="champ-label" aria-hidden="true">Campione del mondo</span>` : ''}${r.team ? `<small>${esc(U.shortTeam(r.team))}</small>` : ''}${record}</td>
             <td class="pts">${U.points(r.points)}${gap > 0 ? `<small class="gap"><span aria-hidden="true">−</span><span class="sr-only">a </span>${U.points(gap)}<span class="sr-only"> punti dal primo</span></small>` : ''}</td>
           </tr>`;
         }).join('');
         return `
           <section aria-labelledby="t-${esc(t.id)}" class="${t.id !== active ? 'is-off' : ''}">
             <h2 id="t-${esc(t.id)}" class="group-head">${esc(t.label)}</h2>
+            ${contenders[t.id] ? this.titleRace(contenders[t.id]) : ''}
+            ${t === tables[0] && progress?.rounds?.length > 1 ? `
+              <figure class="card progress" aria-label="Andamento dei punti dei primi quattro, gara per gara">
+                <figcaption class="progress-title">Andamento</figcaption>
+                <div class="progress-chart" data-chart="${esc(t.id)}"></div>
+              </figure>` : ''}
             <div class="card">
               <table class="board">
                 <thead><tr><th scope="col" class="pos">Pos.</th><th scope="col">Nome</th><th scope="col" class="pts">Punti</th></tr></thead>

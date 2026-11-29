@@ -38,6 +38,27 @@
       return out;
     },
 
+    /**
+     * Tutti i risultati di gare (kind 'results') o sprint ('sprint') di una stagione,
+     * a pagine da 100 righe: [{ round, raceName, Results | SprintResults }]
+     */
+    async seasonResults(season, kind, ttl) {
+      const byRound = new Map();
+      for (let offset = 0, total = 1; offset < total; offset += 100) {
+        const data = await getJSON(`${BASE}/${season}/${kind}.json?limit=100&offset=${offset}`, ttl);
+        total = Number(data.MRData.total) || 0;
+        for (const race of data.MRData.RaceTable.Races || []) {
+          const key = kind === 'sprint' ? 'SprintResults' : 'Results';
+          // Una gara può essere spezzata tra due pagine: si uniscono le righe
+          const prev = byRound.get(race.round);
+          if (prev) prev[key].push(...(race[key] || []));
+          else byRound.set(race.round, { ...race, [key]: [...(race[key] || [])] });
+        }
+        if (offset > 2000) break;     // per sicurezza
+      }
+      return [...byRound.values()];
+    },
+
     /** Risultati della sprint */
     async sprintResults(season, round, ttl) {
       return firstRace(await getJSON(`${BASE}/${season}/${round}/sprint.json?limit=100`, ttl));

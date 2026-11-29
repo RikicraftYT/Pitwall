@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const ctx = { Paddock: {} };
 vm.runInNewContext(readFileSync(new URL('../../js/core/titles.js', import.meta.url), 'utf8'), ctx);
-const { champions } = ctx.Paddock.titles;
+const { champions, contenders } = ctx.Paddock.titles;
 
 // Calendario con una gara e una sprint ancora da correre
 const cal = { season: '2026', weekends: [
@@ -41,4 +41,14 @@ test('a stagione finita basta un punto di vantaggio', () => {
 test('se non si sa cosa è in classifica, o la stagione è un\'altra: niente corona', () => {
   assert.deepEqual({ ...champions('motogp', { season: '2026', tables: [table('riders', 999, 0)] }, cal) }, {});
   assert.deepEqual({ ...champions('motogp', { season: '2025', includes, tables: [table('riders', 999, 0)] }, cal) }, {});
+});
+
+test('chi può ancora vincere: distacco non più grande dei punti in palio', () => {
+  const st = { season: '2026', includes, tables: [{ id: 'riders', rows: [
+    { pos: 1, name: 'A', points: 400 }, { pos: 2, name: 'B', points: 370 }, { pos: 3, name: 'C', points: 363 }, { pos: 4, name: 'D', points: 362 },
+  ] }] };
+  const c = contenders('motogp', st, cal).riders;          // in palio 37
+  assert.equal(c.points, 37);
+  assert.deepEqual(c.list.map(x => x.name), ['B', 'C']);    // D è a 38: fuori
+  assert.deepEqual({ ...contenders('motogp', { ...st, includes: () => true }, cal) }, {}, 'stagione finita: nessuno');
 });

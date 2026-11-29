@@ -26,6 +26,7 @@
   const $dialog = document.getElementById('settings');
   const $season = document.getElementById('season');
   const $circuit = document.getElementById('circuit');
+  const $rider = document.getElementById('rider');
 
   const wideMQ = window.matchMedia('(min-width: 960px)');
   const isWide = () => wideMQ.matches;
@@ -497,8 +498,45 @@
       active,
       notices: healthNotices([id]),
       champions: Paddock.titles.champions(id, st, current()),
+      contenders: Paddock.titles.contenders(id, st, current()),
+      progress: st.progress,
+    });
+    drawCharts();
+  }
+
+  /** Grafici dell'andamento: si disegnano a pagina pronta, alla larghezza vera */
+  function drawCharts() {
+    const st = state.standings[seriesId()];
+    if (!st?.progress) return;
+    document.querySelectorAll('[data-chart]').forEach(el => {
+      const t = st.tables.find(x => x.id === el.dataset.chart);
+      if (t) V.drawProgress(el, st.progress, t.rows.slice(0, 4).map(r => r.name));
     });
   }
+
+  // Finestra ridimensionata (computer): il grafico si ridisegna alla nuova larghezza
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (state.view === 'standings') drawCharts(); }, 150);
+  });
+
+  /** Scheda del pilota: risultati gara per gara */
+  function openRider(name) {
+    const st = state.standings[seriesId()];
+    const p = st?.progress?.riders.find(r => r.name === name);
+    if (!p) return;
+    const row = st.tables[0]?.rows.find(r => r.name === name);
+    const weekends = current()?.weekends || [];
+    const weekendOf = wid => weekends.find(w => w.id === wid) || null;
+    $rider.innerHTML = V.riderSheet(p, row, st.progress.rounds, weekendOf);
+    $rider.showModal();
+    $rider.querySelector('[data-close]')?.focus();
+  }
+
+  $rider.addEventListener('click', e => {
+    if (e.target === $rider || e.target.closest('[data-close]')) $rider.close();
+  });
 
   /** Carica ciò che serve alla sezione aperta e disegna */
   // Ogni show() ha un numero: se nel frattempo ne è partito un altro (hai cambiato
@@ -678,6 +716,9 @@
       focusEl(`[data-gap-mode="${state.gapMode}"]`);
       return;
     }
+
+    const rb = e.target.closest('[data-rider]');
+    if (rb) { openRider(rb.dataset.rider); return; }
 
     const tab = e.target.closest('[data-table]');
     if (tab) {

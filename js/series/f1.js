@@ -295,9 +295,14 @@
       weekend.round < round ||
       (weekend.round === round && (session.kind === 'race' ? raceIn : session.kind === 'sprint' ? sprintIn : true));
 
+    // Andamento del Mondiale piloti: punti gara per gara (non indispensabile: se manca, niente grafico)
+    const cal = await getCalendar().catch(() => null);
+    const progress = await f1Progress(season, cal).catch(err => { console.warn('[F1] andamento non disponibile', err); return null; });
+
     return {
       season,
       includes,
+      progress,
       tables: [
         {
           id: 'drivers', label: 'Piloti',
@@ -325,6 +330,33 @@
       ],
       source: 'Jolpica',
     };
+  }
+
+  /** Punti progressivi e risultati gara per gara (js/core/progress.js), dai risultati di Jolpica */
+  async function f1Progress(season, cal) {
+    if (!cal || cal.season !== String(season)) return null;
+    const [races, sprints] = await Promise.all([
+      jolpica.seasonResults(season, 'results', H),
+      jolpica.seasonResults(season, 'sprint', H),
+    ]);
+    const toRow = r => ({
+      pos: Number(r.position),
+      name: `${r.Driver.givenName} ${r.Driver.familyName}`,
+      team: r.Constructor?.name || '',
+      color: TEAM_COLORS[r.Constructor?.constructorId] || null,
+      points: Number(r.points) || 0,
+      out: !/^\d+$/.test(r.positionText || ''),       // R, D, W, N...: ritirato, squalificato, non partito
+    });
+    const raceBy = new Map(races.map(r => [Number(r.round), r.Results]));
+    const sprintBy = new Map(sprints.map(r => [Number(r.round), r.SprintResults]));
+    const rounds = cal.weekends.map(w => ({
+      round: w.round, id: w.id, name: w.name,
+      sessions: w.sessions.filter(s => s.kind === 'race' || s.kind === 'sprint').map(s => {
+        const list = (s.kind === 'race' ? raceBy : sprintBy).get(w.round);
+        return { label: s.label, kind: s.kind, rows: list ? list.map(toRow) : undefined };
+      }),
+    }));
+    return Paddock.progress.build(rounds);
   }
 
   /* ---------------- Registrazione ---------------- */

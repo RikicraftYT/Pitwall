@@ -28,6 +28,7 @@ const SHELL = [
   'js/core/utils.js',
   'js/core/cache.js',
   'js/core/titles.js',
+  'js/core/progress.js',
   'js/api/jolpica.js',
   'js/api/openf1.js',
   'js/api/paddock-data.js',

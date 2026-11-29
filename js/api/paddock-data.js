@@ -25,6 +25,11 @@
       return load(`${seriesId}/calendar`, ttl);
     },
 
+    /** data/<campionato>/progress.json (andamento del Mondiale gara per gara) */
+    async progress(seriesId, ttl) {
+      return load(`${seriesId}/progress`, ttl);
+    },
+
     /** data/<campionato>/standings.json (classifica mondiale) */
     async standings(seriesId, ttl) {
       return load(`${seriesId}/standings`, ttl);

@@ -17,8 +17,43 @@
     sbk: { riders: RIDERS, makers: RIDERS },     // Superpole Race = sprint (12 punti)
   };
 
+  /** Gare e sprint non ancora in classifica, o null se non si sa con certezza */
+  function remaining(st, d) {
+    if (!st?.includes || !d || String(st.season) !== String(d.season)) return null;
+    let races = 0, sprints = 0;
+    d.weekends.forEach(w => w.sessions.forEach(s => {
+      if (s.kind === 'race' && !st.includes(w, s)) races++;
+      if (s.kind === 'sprint' && !st.includes(w, s)) sprints++;
+    }));
+    return { races, sprints };
+  }
+
   Paddock.titles = {
     MAX_POINTS,
+
+    /**
+     * Chi può ancora vincere il titolo, per ogni classifica non ancora decisa:
+     * chi ha un distacco dal primo non più grande dei punti ancora in palio.
+     * @returns { [tableId]: { races, sprints, points, list: [{ name, behind }] } }
+     */
+    contenders(id, st, d) {
+      const max = MAX_POINTS[id];
+      const left = max && remaining(st, d);
+      if (!left || (!left.races && !left.sprints)) return {};
+      const out = {};
+      st.tables.forEach(t => {
+        const p = max[t.id];
+        const [a] = t.rows;
+        if (!p || !a || String(a.pos) !== '1') return;
+        const points = left.races * p.race + left.sprints * (p.sprint || 0);
+        const lead = Number(a.points) || 0;
+        const list = t.rows.slice(1)
+          .map(r => ({ name: r.name, behind: Math.round((lead - (Number(r.points) || 0)) * 10) / 10 }))
+          .filter(r => r.behind <= points);
+        if (list.length) out[t.id] = { ...left, points, list };   // nessuno può raggiungerlo = già campione
+      });
+      return out;
+    },
 
     /**
      * Classifiche in cui il primo è già campione.
@@ -31,12 +66,9 @@
      */
     champions(id, st, d) {
       const max = MAX_POINTS[id];
-      if (!max || !st?.includes || !d || String(st.season) !== String(d.season)) return {};
-      let races = 0, sprints = 0;
-      d.weekends.forEach(w => w.sessions.forEach(s => {
-        if (s.kind === 'race' && !st.includes(w, s)) races++;
-        if (s.kind === 'sprint' && !st.includes(w, s)) sprints++;
-      }));
+      const left = max && remaining(st, d);
+      if (!left) return {};
+      const { races, sprints } = left;
       const out = {};
       st.tables.forEach(t => {
         const p = max[t.id];

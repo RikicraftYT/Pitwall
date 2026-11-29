@@ -68,6 +68,19 @@ for (const id of SERIES) {
   });
 }
 
+for (const id of SERIES) {
+  test(`${id}: andamento del Mondiale`, () => {
+    const p = join(DATA, id, 'progress.json');
+    if (!existsSync(p)) return;
+    const pr = read(p);
+    for (const r of pr.riders) {
+      assert.equal(r.cum.length, pr.rounds.length, `${r.name}: punti progressivi incompleti`);
+      assert.equal(r.res.length, pr.rounds.length, `${r.name}: risultati incompleti`);
+      assert.ok(r.cum.every((v, i) => Number.isFinite(v) && (i === 0 || v >= r.cum[i - 1])), `${r.name}: punti progressivi non crescenti`);
+    }
+  });
+}
+
 test('stato del robot', () => {
   const p = join(DATA, 'status.json');
   if (!existsSync(p)) return;

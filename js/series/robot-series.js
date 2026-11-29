@@ -76,7 +76,9 @@
       const at = status?.series?.[info.id]?.standingsAt;
       const cut = at ? new Date(at).getTime() - 3 * 3600e3 : null;
       const includes = cut ? (weekend, session) => session.end.getTime() < cut : null;
-      return { season: st.season || null, tables: st.tables || [], source: st.source || null, updatedAt: st.updatedAt ? new Date(st.updatedAt) : null, includes };
+      // Andamento gara per gara (data/<campionato>/progress.json): se manca, niente grafico
+      const progress = await data.progress(info.id, 10 * MIN).catch(() => null);
+      return { season: st.season || null, tables: st.tables || [], source: st.source || null, updatedAt: st.updatedAt ? new Date(st.updatedAt) : null, includes, progress };
     }
 
     return { ...info, getCalendar, getResults, getStandings };

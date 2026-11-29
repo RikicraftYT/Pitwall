@@ -26,6 +26,7 @@ import { fileURLToPath } from 'node:url';
 import { motogpCalendar, motogpResultsReader, motogpStandings, motogpTeams, motogpConstructors } from './sources/motogp.mjs';
 import { makerColor } from './lib/format.mjs';
 import { chooseSeason } from './lib/season.mjs';
+import { buildProgress } from './lib/progress.mjs';
 import { sbkCalendar, sbkResultsReader, sbkStandings } from './sources/sbk.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -179,6 +180,7 @@ async function updateSeries(id, def, prev = {}) {
   let recentRace = false;
   const winners = {};       // weekend -> [{ label, name }], per il calendario della stagione
   const raceRows = [];      // classifiche di gare e sprint, per il Mondiale costruttori
+  const progressRounds = []; // gare e sprint di ogni weekend, per l'andamento del Mondiale
   const isRace = s => s.kind === 'race' || s.kind === 'sprint';
 
   for (const w of calendar.weekends) {
@@ -213,6 +215,8 @@ async function updateSeries(id, def, prev = {}) {
     if (await writeIfChanged(path, next)) log(`classifiche ${w.id} aggiornate`);
 
     w.sessions.filter(isRace).forEach(s => { if (next.sessions[s.id]) raceRows.push(next.sessions[s.id].rows || []); });
+    progressRounds.push({ round: w.round, id: w.id, name: w.name,
+      sessions: w.sessions.filter(isRace).map(s => ({ label: s.label, kind: s.kind, rows: next.sessions[s.id]?.rows })) });
 
     winners[w.id] = w.sessions
       .filter(s => s.kind === 'race')
@@ -272,6 +276,16 @@ async function updateSeries(id, def, prev = {}) {
     }
     if (await writeIfChanged(standingsPath, rest)) log('mondiale aggiornato');
   }
+
+  /* Andamento del Mondiale piloti (grafico e scheda del pilota nell'app) */
+  const progress = buildProgress(progressRounds, id === 'sbk');
+  if (await writeIfChanged(join(dir, 'progress.json'), { series: id, season: String(year), ...progress })) log('andamento aggiornato');
+  // Controllo: i punti sommati gara per gara dovrebbero coincidere con la classifica ufficiale
+  const official = (await readJSON(standingsPath))?.tables?.[0]?.rows || [];
+  official.slice(0, 3).forEach(o => {
+    const mine = progress.riders.find(r => r.name === o.name);
+    if (mine && Math.abs(mine.points - Number(o.points)) > 0.01) log(`andamento: ${o.name} ${mine.points} punti, in classifica ${o.points}`);
+  });
 
   // Weekend in corso o vicino (da un giorno e mezzo prima a un giorno dopo): il robot salva lo stato più spesso
   const active = calendar.weekends.some(w => w.sessions.some(s =>

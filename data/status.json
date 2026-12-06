@@ -1,31 +1,31 @@
 {
- "run": "2026-12-06T06:15:37.001Z",
+ "run": "2026-12-06T18:15:37.601Z",
  "active": false,
  "series": {
   "motogp": {
-   "ok": "2026-12-06T06:15:37.001Z",
+   "ok": "2026-12-06T18:15:37.601Z",
    "error": null,
    "failingSince": null,
    "standingsAt": "2026-12-02T06:15:38.854Z"
   },
   "moto2": {
-   "ok": "2026-12-06T06:15:37.001Z",
+   "ok": "2026-12-06T18:15:37.601Z",
    "error": null,
    "failingSince": null,
    "standingsAt": "2026-12-02T06:15:42.446Z",
    "recheck": true
   },
   "moto3": {
-   "ok": "2026-12-06T06:15:37.001Z",
+   "ok": "2026-12-06T18:15:37.601Z",
    "error": null,
    "failingSince": null,
    "standingsAt": "2026-12-02T06:15:44.546Z"
   },
   "sbk": {
-   "ok": "2026-12-06T06:15:37.001Z",
+   "ok": "2026-12-06T18:15:37.601Z",
    "error": null,
    "failingSince": null,
-   "standingsAt": "2026-12-06T06:15:58.910Z"
+   "standingsAt": "2026-12-06T18:15:52.276Z"
   }
  }
 }

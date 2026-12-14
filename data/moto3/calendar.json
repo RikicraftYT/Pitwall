@@ -1320,7 +1320,7 @@
  "next": {
   "season": "2027",
   "rounds": 22,
-  "start": "2027-03-05T00:00:00Z",
+  "start": "2027-03-05T03:15:00.000Z",
   "first": {
    "name": "Grand Prix of Thailand",
    "country": "TH",
@@ -1328,5 +1328,5 @@
    "dateEnd": "2027-03-07"
   }
  },
- "updatedAt": "2026-11-29T13:00:45.880Z"
+ "updatedAt": "2026-12-14T16:45:55.213Z"
 }
